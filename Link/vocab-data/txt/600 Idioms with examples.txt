@@ -1,0 +1,601 @@
+SL | Idiom | Meaning | Example
+1 | *A piece of cake* | Very easy | The math quiz was *a piece of cake* for Rina.
+2 | *Break the ice* | Start a conversation | He told a funny story to *break the ice* at the meeting.
+3 | *Call it a day* | Stop working | We've been editing for ten hours, so let's *call it a day*.
+4 | *Get out of hand* | Become uncontrollable | The party *got out of hand* when strangers started showing up.
+5 | *Take a rain check* | Postpone | I can't come tonight, but can I *take a rain check*?
+6 | *Cut to the chase* | Get to the point | I'm short on time, so let's *cut to the chase*.
+7 | *Hit the nail on the head* | Be exactly right | You *hit the nail on the head* when you said the plan lacks a budget.
+8 | *In the same boat* | In the same situation | Both of us failed the exam, so we're *in the same boat*.
+9 | *Let the cat out of the bag* | Reveal a secret | Tom *let the cat out of the bag* about the surprise party.
+10 | *Make a long story short* | Be brief | To *make a long story short*, we missed the flight.
+11 | *Nail it* | Do something perfectly | She *nailed it* in her job interview.
+12 | *Once in a blue moon* | Very rarely | We eat at a restaurant only *once in a blue moon*.
+13 | *Pay through the nose* | Pay a lot | They *paid through the nose* for tickets at the airport shop.
+14 | *Pull someone's leg* | Tease or joke | Relax, I'm just *pulling your leg*.
+15 | *Put all your eggs in one basket* | Take a risk | Don't invest all your savings in one stock; never *put all your eggs in one basket*.
+16 | *Raise the bar* | Set a higher standard | The new teacher *raised the bar* for homework quality.
+17 | *Run out of time* | Have no time left | I *ran out of time* and couldn't finish the last question.
+18 | *See eye to eye* | Agree | My brother and I rarely *see eye to eye* on politics.
+19 | *Song and dance* | Extra effort or show | He made such a *song and dance* about a small delay.
+20 | *Take the bull by the horns* | Face a problem bravely | She *took the bull by the horns* and confronted her manager.
+21 | *Turn a blind eye* | Ignore something | The guard *turned a blind eye* to the broken fence.
+22 | *Under the weather* | Not feeling well | I'm feeling a bit *under the weather* today.
+23 | *Up in the air* | Uncertain | Our holiday plans are still *up in the air*.
+24 | *A blessing in disguise* | Good in a bad situation | Losing that job was *a blessing in disguise*; I found a better one.
+25 | *A dime a dozen* | Very common | Cheap phone cases are *a dime a dozen* in this market.
+26 | *A hard nut to crack* | Difficult to solve | This puzzle is *a hard nut to crack*.
+27 | *A light at the end of the tunnel* | Hope | After months of debt, he finally saw *a light at the end of the tunnel*.
+28 | *A storm in a teacup* | A small problem | The argument over seating was just *a storm in a teacup*.
+29 | *Add fuel to the fire* | Make something worse | Shouting at him will only *add fuel to the fire*.
+30 | *All bark and no bite* | Tough but not real | Our boss sounds angry but he's *all bark and no bite*.
+31 | *At the drop of a hat* | Immediately | She'd travel anywhere *at the drop of a hat*.
+32 | *Back to square one* | Start again | The file was deleted, so we're *back to square one*.
+33 | *Beat around the bush* | Avoid the main point | Stop *beating around the bush* and tell me what happened.
+34 | *Better late than never* | It's good even if late | You finally paid the bill? Well, *better late than never*.
+35 | *Bite the bullet* | Endure something difficult | I had to *bite the bullet* and go to the dentist.
+36 | *Bring home the bacon* | Earn money | Her father works two jobs to *bring home the bacon*.
+37 | *By the book* | Follow the rules | The inspector does everything *by the book*.
+38 | *Chop and change* | Keep changing | Stop *chopping and changing* your mind about the menu.
+39 | *Close but no cigar* | Almost, but not quite | You guessed 49 and the answer is 50: *close but no cigar*.
+40 | *Cold feet* | Feel nervous before doing something | He got *cold feet* the night before the wedding.
+41 | *Cost an arm and a leg* | Be very expensive | That designer bag *cost an arm and a leg*.
+42 | *Cry over spilled milk* | Worry about something past | The match is over; there's no use *crying over spilled milk*.
+43 | *Cut corners* | Do something in a cheaper way | The builder *cut corners* and used weak materials.
+44 | *Dear diary* | Write a personal record | Every night she writes "*Dear diary*" and lists her thoughts.
+45 | *Deep pockets* | Have a lot of money | The company has *deep pockets* and can afford the lawsuit.
+46 | *Down to earth* | Practical and realistic | Despite being famous, he's very *down to earth*.
+47 | *Drink the Kool-Aid* | Believe something uncritically | Half the staff *drank the Kool-Aid* about the new strategy.
+48 | *Drive someone up the wall* | Annoy someone | The noisy construction is *driving me up the wall*.
+49 | *Easy does it* | Be careful and slow | *Easy does it*; the vase is very fragile.
+50 | *Fall apart* | Break down emotionally | She *fell apart* when she heard the bad news.
+51 | *Find your feet* | Become confident | It took him a few weeks to *find his feet* at the new school.
+52 | *Firm up* | Become stronger | We need to *firm up* the schedule before Friday.
+53 | *Follow your heart* | Do what you feel is right | If you love art, *follow your heart* and study it.
+54 | *For the birds* | Not valuable | This lecture is *for the birds*; it teaches nothing new.
+55 | *Get a taste of your own medicine* | Experience the same | He bullied others, then *got a taste of his own medicine*.
+56 | *Give someone the cold shoulder* | Ignore someone | She *gave me the cold shoulder* after our argument.
+57 | *Go the extra mile* | Do more than expected | The waiter *went the extra mile* to make our night special.
+58 | *Grasp at straws* | Try something impossible | With no evidence left, the lawyer was *grasping at straws*.
+59 | *Have a ball* | Enjoy yourself | The kids *had a ball* at the water park.
+60 | *Have your cake and eat it too* | Want two good things | You can't save money and spend it; you can't *have your cake and eat it too*.
+61 | *A bed of roses* | A very easy life | Life as a new immigrant isn't always *a bed of roses*.
+62 | *Take it or leave it* | Accept it or not | That's my final offer: *take it or leave it*.
+63 | *A bird in the hand* | Better than two in the bush | Take the job now; *a bird in the hand* is worth two in the bush.
+64 | *Break the ice* | Start a conversation | A simple "hello" can *break the ice* with new neighbors.
+65 | *Bring to light* | Make something known | The investigation *brought to light* several errors.
+66 | *By the skin of your teeth* | Just barely | We caught the train *by the skin of our teeth*.
+67 | *Call it a day* | Stop working | The rain started, so the workers *called it a day*.
+68 | *Can't make a silk purse* | Can't make good use of something bad | You *can't make a silk purse* out of a sow's ear; the design is just poor.
+69 | *Cast a shadow* | Leave an impression | His failure *cast a shadow* over the whole team.
+70 | *Catch someone red-handed* | Catch someone doing something wrong | The shopkeeper *caught the boy red-handed* stealing candy.
+71 | *Chase your dreams* | Work hard for your goals | Don't give up; keep *chasing your dreams*.
+72 | *Chip in* | Contribute something | Everyone *chipped in* to buy the teacher a gift.
+73 | *Clear the air* | Solve a problem | Let's talk and *clear the air* after yesterday's fight.
+74 | *Come out of nowhere* | Appear suddenly | The dog *came out of nowhere* and ran across the road.
+75 | *Cost an arm and a leg* | Be very expensive | Studying abroad can *cost an arm and a leg*.
+76 | *Cross the line* | Do something wrong | His joke *crossed the line* and offended everyone.
+77 | *Cut corners* | Take a shortcut | Don't *cut corners* on safety checks.
+78 | *Deal with it* | Handle something | You'll have to *deal with it*; nobody else can fix this.
+79 | *Deep pockets* | Have a lot of money | Investors with *deep pockets* backed the startup.
+80 | *Depend on* | Rely on someone | You can *depend on* me to finish the work.
+81 | *Die of laughter* | Laugh very hard | We nearly *died of laughter* at his impression of the principal.
+82 | *Dot your i's and cross your t's* | Be very careful | Before you submit the contract, *dot your i's and cross your t's*.
+83 | *Down to earth* | Practical and realistic | Her *down to earth* advice helped me budget better.
+84 | *Draw a line* | Set a limit | I like helping, but I have to *draw a line* somewhere.
+85 | *Eat humble pie* | Be very humble | After losing the bet, he had to *eat humble pie*.
+86 | *End of the road* | The final point | After ten years, the old factory has reached the *end of the road*.
+87 | *Face the music* | Accept the consequences | He broke the window, so he must *face the music*.
+88 | *Feel under the weather* | Not feeling well | I *feel under the weather*, so I'll stay home.
+89 | *Find your way* | Discover a solution | Don't worry; you'll *find your way* through this problem.
+90 | *Fire away* | Start speaking or asking freely | "Can I ask you something?" "Sure, *fire away*."
+91 | *Fit the bill* | Be suitable | This laptop *fits the bill* for my video editing needs.
+92 | *Fool's gold* | Something that is not real | The quick profits turned out to be *fool's gold*.
+93 | *Give and take* | A fair exchange | Marriage is all about *give and take*.
+94 | *Go the extra mile* | Do more than expected | Good teachers *go the extra mile* for their students.
+95 | *Have a heart of gold* | Be very kind | Our neighbor *has a heart of gold* and helps everyone.
+96 | *Hit the nail on the head* | Be exactly right | Your analysis *hit the nail on the head*.
+97 | *Hold your horses* | Be patient | *Hold your horses*; we haven't read the instructions yet.
+98 | *Home and dry* | Safe and sound | Once we crossed the border, we were *home and dry*.
+99 | *In a nutshell* | In a few words | *In a nutshell*, the project was a success.
+100 | *In the same boat* | In the same situation | We're all *in the same boat* when prices rise.
+101 | *Jump to conclusions* | Decide too quickly | Don't *jump to conclusions* before you hear his side.
+102 | *Keep your chin up* | Stay positive | *Keep your chin up*; better days are coming.
+103 | *Kick the bucket* | Die | The old tree finally *kicked the bucket* after the storm.
+104 | *Knock on wood* | Say it to avoid bad luck | I've never had an accident, *knock on wood*.
+105 | *Know the ropes* | Be experienced | Ask Maya; she *knows the ropes* around here.
+106 | *Lay your cards on the table* | Be honest | Let me *lay my cards on the table*: I don't like the offer.
+107 | *Let bygones be bygones* | Forget the past | We argued years ago, but *let bygones be bygones*.
+108 | *Like chalk and cheese* | Completely different | The twins are *like chalk and cheese* in personality.
+109 | *Make a long story short* | Say it briefly | *Make a long story short*: we lost the game.
+110 | *Mind your own business* | Don't interfere | It's my decision, so please *mind your own business*.
+111 | *Not my cup of tea* | Not what I like | Horror movies are *not my cup of tea*.
+112 | *Out of the blue* | Suddenly | He called me *out of the blue* after ten years.
+113 | *Pull someone's leg* | Tease someone | Are you *pulling my leg*, or did you really win?
+114 | *Quantity over quality* | Focus on quantity, not quality | Their strategy is *quantity over quality*, and customers notice.
+115 | *Read between the lines* | Understand the real meaning | If you *read between the lines*, she wants to quit.
+116 | *See eye to eye* | Agree | The partners finally *see eye to eye* on pricing.
+117 | *Sit on the fence* | Not take a side | Stop *sitting on the fence* and choose one option.
+118 | *Spill the beans* | Reveal a secret | Someone *spilled the beans* about the new product.
+119 | *Take a rain check* | Postpone something | I'll *take a rain check* on dinner; I'm exhausted.
+120 | *Take the bull by the horns* | Face a problem bravely | He *took the bull by the horns* and fixed the broken process.
+121 | *See the light* | Understand the truth | After years of smoking, he finally *saw the light* and quit.
+122 | *Take a back seat* | Give up your position | After the merger, she *took a back seat* in management.
+123 | *Take the bull by the horns* | Face a problem bravely | *Take the bull by the horns* and apologize first.
+124 | *Tear someone down* | Criticize harshly | Some people enjoy *tearing others down* online.
+125 | *Tell it like it is* | Speak honestly | I'll *tell it like it is*: the report isn't ready.
+126 | *The ball is in your court* | It's your turn to act | I've sent my offer; now *the ball is in your court*.
+127 | *The best of both worlds* | Two good things together | Working from home gives me *the best of both worlds*.
+128 | *The grass is always greener* | Others seem happier | He envies his friends, but *the grass is always greener* on the other side.
+129 | *The last straw* | The final problem | Her rude reply was *the last straw*, and I left.
+130 | *The more the merrier* | More people, more fun | Bring your friends along; *the more the merrier*!
+131 | *There's no place like home* | Home is the best | After the long trip, *there's no place like home*.
+132 | *Think on your feet* | Respond quickly | A good presenter can *think on their feet* during questions.
+133 | *Throw in the towel* | Give up | After three failed attempts, he *threw in the towel*.
+134 | *Time heals all wounds* | Pain fades with time | Be patient; *time heals all wounds*.
+135 | *To be in the same boat* | In the same situation | Don't worry; we're all *in the same boat* on this deadline.
+136 | *To be on cloud nine* | Very happy | She's *on cloud nine* after getting the scholarship.
+137 | *To call it a night* | Go to bed | It's late, so I'm going to *call it a night*.
+138 | *To cut corners* | Do something in a cheaper way | The company *cut corners* and lost customer trust.
+139 | *To get a taste of* | Experience something briefly | The internship gave me *a taste of* office life.
+140 | *To go the extra mile* | Do more than expected | If you want the promotion, *go the extra mile*.
+141 | *To have a change of heart* | Decide differently | He *had a change of heart* and decided to stay.
+142 | *To have a whale of a time* | Have a great time | We *had a whale of a time* at the beach.
+143 | *To keep someone in the dark* | Not tell the truth | They *kept the staff in the dark* about the layoffs.
+144 | *To lose your head* | Become confused | Don't *lose your head* in an emergency.
+145 | *To make ends meet* | Manage with little money | With rising rent, it's hard to *make ends meet*.
+146 | *To make a long story short* | Say it briefly | To *make a long story short*, I got the job.
+147 | *To take a breather* | Rest for a while | Let's *take a breather* before the next round.
+148 | *To take the plunge* | Do something risky | After years of dating, they *took the plunge* and got married.
+149 | *To turn a blind eye* | Ignore something | Teachers can't *turn a blind eye* to cheating.
+150 | *To weather the storm* | Survive a difficult time | The small shop *weathered the storm* of the recession.
+151 | *A penny for your thoughts* | What are you thinking? | You look lost in thought; *a penny for your thoughts*?
+152 | *Against the clock* | Under time pressure | We worked *against the clock* to finish the report.
+153 | *Bite off more than you can chew* | Take on too much | He *bit off more than he could chew* by joining five clubs.
+154 | *Bring to the table* | Offer something valuable | She *brings years of experience to the table*.
+155 | *By the book* | Follow the rules | The referee played the match strictly *by the book*.
+156 | *Come rain or shine* | In any situation | I'll be at the market every Friday, *come rain or shine*.
+157 | *Cost an arm and a leg* | Be very expensive | Hospital bills can *cost an arm and a leg*.
+158 | *Cut to the chase* | Get to the point | Let me *cut to the chase*: you're hired.
+159 | *Draw a line* | Set a limit | Parents must *draw a line* between play and study time.
+160 | *Drop in on someone* | Visit unexpectedly | I'll *drop in on Grandma* on my way home.
+161 | *Eat like a bird* | Eat very little | She *eats like a bird*, just a few bites per meal.
+162 | *Fall into place* | Happen naturally | Once the funding came, everything *fell into place*.
+163 | *Get cold feet* | Feel nervous before doing something | Don't *get cold feet* now; the interview is tomorrow.
+164 | *Give someone the cold shoulder* | Ignore someone | He *gave his old friend the cold shoulder* at the party.
+165 | *Have a lot on your plate* | Be very busy | I *have a lot on my plate* this week.
+166 | *Hit the nail on the head* | Be exactly right | The coach *hit the nail on the head* about our weaknesses.
+167 | *In the same league* | Equal in ability or status | As a chef, he isn't *in the same league* as his teacher.
+168 | *Keep your chin up* | Stay positive | *Keep your chin up*; you did your best.
+169 | *Let the cat out of the bag* | Reveal a secret | Please don't *let the cat out of the bag* about my promotion.
+170 | *Make a mountain out of a molehill* | Exaggerate a problem | It's only a small scratch; don't *make a mountain out of a molehill*.
+171 | *Miss the boat* | Lose an opportunity | He waited too long to apply and *missed the boat*.
+172 | *Move the goalposts* | Change the rules | The client keeps *moving the goalposts* after every revision.
+173 | *Not my cup of tea* | Not what I like | Spicy food is *not my cup of tea*.
+174 | *See eye to eye* | Agree | We don't always *see eye to eye*, but we respect each other.
+175 | *Shoot for the stars* | Aim high | *Shoot for the stars* and apply to the best universities.
+176 | *Take it or leave it* | Accept or reject | The price is fixed; *take it or leave it*.
+177 | *Under the weather* | Not feeling well | She's *under the weather* and won't join us.
+178 | *Up in the air* | Uncertain | The final decision is still *up in the air*.
+179 | *Wear your heart on your sleeve* | Show your feelings openly | He *wears his heart on his sleeve*, so you always know how he feels.
+180 | *When in Rome* | Do as the Romans do | We removed our shoes at the temple; *when in Rome*, do as the Romans do.
+181 | *Give someone the benefit of the doubt* | Assume good intention | He's late, but let's *give him the benefit of the doubt*.
+182 | *Get down to business* | Start working seriously | Enough chatting; let's *get down to business*.
+183 | *Get in touch* | Contact someone | Please *get in touch* if you need any help.
+184 | *Get over it* | Recover from something | It took her months to *get over* the breakup.
+185 | *Get rid of* | Remove something | We need to *get rid of* these old boxes.
+186 | *Give back* | Return something | Please *give back* the book when you finish it.
+187 | *Go ahead* | Proceed | "May I start?" "Yes, *go ahead*."
+188 | *Go against the grain* | Do the opposite | Choosing art over medicine *went against the grain* in his family.
+189 | *Go with the flow* | Accept things as they are | I don't mind the plan; I'll just *go with the flow*.
+190 | *Hand in* | Submit something | Students must *hand in* their essays by Monday.
+191 | *Hang in there* | Keep going | *Hang in there*; the exams end next week.
+192 | *Have a heart* | Be kind | *Have a heart* and give him another chance.
+193 | *Have a word* | Speak to someone | Can I *have a word* with you after class?
+194 | *Have your say* | Express your opinion | Everyone will get a chance to *have their say*.
+195 | *Head over heels* | Very much in love | He's *head over heels* for his new girlfriend.
+196 | *Help out* | Give assistance | My cousins always *help out* at the family shop.
+197 | *Hit the books* | Study hard | I have to *hit the books* tonight for tomorrow's test.
+198 | *Hold your tongue* | Keep quiet | She wanted to argue, but she *held her tongue*.
+199 | *Home sweet home* | Your home is the best place | After two weeks abroad, it's *home sweet home*.
+200 | *Hope for the best* | Expect the best result | We'll prepare well and *hope for the best*.
+201 | *Horse around* | Play around | The boys were *horsing around* in the pool.
+202 | *In a nutshell* | In a few words | *In a nutshell*, the lesson is about teamwork.
+203 | *In the long run* | Eventually | Exercise will pay off *in the long run*.
+204 | *In the same boat* | In the same situation | Many freelancers are *in the same boat* during slow months.
+205 | *In the blink of an eye* | Very quickly | The magician made the coin vanish *in the blink of an eye*.
+206 | *In the heat of the moment* | When emotional | *In the heat of the moment*, I said things I regret.
+207 | *In the nick of time* | Just in time | The ambulance arrived *in the nick of time*.
+208 | *Jack of all trades* | Good at many things | Our handyman is a *jack of all trades*.
+209 | *Keep an eye on* | Watch carefully | Can you *keep an eye on* my bag for a minute?
+210 | *Keep your chin up* | Stay positive | Even when losing, she *kept her chin up*.
+211 | *Keep your nose clean* | Avoid trouble | He's on probation, so he needs to *keep his nose clean*.
+212 | *Kick the habit* | Stop a bad habit | It took him years to *kick the habit* of smoking.
+213 | *Kill two birds with one stone* | Achieve two things at once | I'll *kill two birds with one stone* by shopping on the way to work.
+214 | *Knock at the door* | Try to get something | Opportunity is *knocking at the door*; don't ignore it.
+215 | *Lay your cards on the table* | Be honest | In negotiations, it's best to *lay your cards on the table*.
+216 | *Let bygones be bygones* | Forget the past | They shook hands and *let bygones be bygones*.
+217 | *Let the cat out of the bag* | Reveal a secret | The email *let the cat out of the bag* about the merger.
+218 | *Like chalk and cheese* | Completely different | City life and village life are *like chalk and cheese*.
+219 | *Look before you leap* | Think before you act | *Look before you leap*; read the contract first.
+220 | *Make a mountain out of a molehill* | Exaggerate a problem | A typo isn't a disaster; stop *making a mountain out of a molehill*.
+221 | *Make ends meet* | Manage with little money | She works nights to *make ends meet*.
+222 | *Mind your own business* | Don't interfere | *Mind your own business* and let them solve it.
+223 | *Miss the boat* | Lose an opportunity | If you don't register today, you'll *miss the boat*.
+224 | *Move the goalposts* | Change the rules | It isn't fair to *move the goalposts* in the middle of the game.
+225 | *Not my cup of tea* | Not what I like | Camping is *not my cup of tea*.
+226 | *Off the beaten track* | Away from the usual path | We stayed in a village *off the beaten track*.
+227 | *Once in a blue moon* | Very rarely | My uncle visits *once in a blue moon*.
+228 | *On the same page* | Agree with someone | Before we start, let's make sure we're *on the same page*.
+229 | *Out of the blue* | Suddenly | The offer came *out of the blue*.
+230 | *Pull someone's leg* | Tease someone | He was only *pulling her leg* about the exam being cancelled.
+231 | *Read between the lines* | Understand the real meaning | *Reading between the lines*, the letter is a warning.
+232 | *See eye to eye* | Agree | Parents and teenagers don't always *see eye to eye*.
+233 | *Set the record straight* | Correct a wrong idea | I want to *set the record straight* about what happened.
+234 | *Take it or leave it* | Accept or reject | It's a fair deal; *take it or leave it*.
+235 | *Take the bull by the horns* | Face a problem bravely | *Take the bull by the horns* and ask for a raise.
+236 | *The ball is in your court* | It's your turn to act | We've done our part; *the ball is in your court* now.
+237 | *The early bird catches the worm* | Be early | I arrived at six; *the early bird catches the worm*.
+238 | *The proof is in the pudding* | Results matter | The app looks great, but *the proof is in the pudding*.
+239 | *There's no place like home* | Home is the best | Hotels are nice, but *there's no place like home*.
+240 | *Time heals all wounds* | Pain fades with time | Grief is hard now, but *time heals all wounds*.
+241 | *Take the plunge* | Make a bold decision | They *took the plunge* and opened their own bakery.
+242 | *Talk the talk* | Say the right words, but not do it | He *talks the talk*, but he never delivers.
+243 | *Talk shop* | Discuss work or business | Let's not *talk shop* at dinner.
+244 | *Tease someone* | Make fun of someone playfully | Kids love to *tease their* siblings.
+245 | *The ball is in your court* | It's your turn to act | I've replied to the client; *the ball is in your court*.
+246 | *The bottom line* | The most important point | *The bottom line* is that we need more staff.
+247 | *The cold shoulder* | Ignore someone on purpose | She got *the cold shoulder* from her coworkers.
+248 | *The devil is in the details* | Small things matter | Check the fine print; *the devil is in the details*.
+249 | *The early bird catches the worm* | Be early to succeed | Start work early; *the early bird catches the worm*.
+250 | *The end is near* | Something is about to happen | The exams are almost over; *the end is near*.
+251 | *The grass is always greener* | Others seem happier | Don't switch jobs just because *the grass is always greener* elsewhere.
+252 | *The heart wants what it wants* | You want what you desire | I know it's unwise, but *the heart wants what it wants*.
+253 | *The icing on the cake* | Something extra, a bonus | Winning a prize was *the icing on the cake*.
+254 | *The last straw* | The final problem | When the bus broke down again, it was *the last straw*.
+255 | *The light at the end of the tunnel* | Hope | With one exam left, I can see *the light at the end of the tunnel*.
+256 | *The more the merrier* | More people, more fun | You're welcome to join us; *the more the merrier*.
+257 | *The proof is in the pudding* | Results matter | Let's test the product; *the proof is in the pudding*.
+258 | *The sky's the limit* | There are no limits | With hard work, *the sky's the limit*.
+259 | *The third time's a charm* | The third time is lucky | I passed on my third try; *the third time's a charm*.
+260 | *The tip of the iceberg* | Only a small part | The complaints we saw were just *the tip of the iceberg*.
+261 | *There's no place like home* | Home is the best | After college, she realized *there's no place like home*.
+262 | *They hit the nail on the head* | Say the right thing | The speakers *hit the nail on the head* about climate change.
+263 | *Think outside the box* | Be creative | To solve this, we need to *think outside the box*.
+264 | *This too shall pass* | A difficult time won't last | When things feel hard, remember *this too shall pass*.
+265 | *Throw in the towel* | Give up | Don't *throw in the towel* yet; you're so close.
+266 | *Tighten your belt* | Spend less money | We must *tighten our belts* this winter.
+267 | *Time heals all wounds* | Pain fades with time | He misses her, but *time heals all wounds*.
+268 | *To each his own* | Everyone has their own choice | I don't like pineapple on pizza, but to *each his own*.
+269 | *To be or not to be* | A question of choice | Should I quit or stay? To *be or not to be*.
+270 | *To err is human* | Everyone makes mistakes | Don't be so hard on yourself; to *err is human*.
+271 | *To follow suit* | Do the same as others | One bank cut fees, and the others *followed suit*.
+272 | *To get a taste of* | Experience a little of something | The trial class gave me *a taste of* yoga.
+273 | *To go the extra mile* | Make extra effort | He always *goes the extra mile* for clients.
+274 | *To have a finger in the pie* | Be involved in something | The mayor has *a finger in every pie* in town.
+275 | *To have a heart of gold* | Be very kind | Despite her tough look, she *has a heart of gold*.
+276 | *To have your cake and eat it too* | Want two good things | You want a high salary and no work? You can't *have your cake and eat it too*.
+277 | *To keep your chin up* | Stay positive | Try to *keep your chin up* during the hard weeks.
+278 | *To know the ropes* | Be experienced | New hires should learn from those who *know the ropes*.
+279 | *To lay down the law* | Give strict rules | The coach *laid down the law* about being on time.
+280 | *To make a long story short* | Say it briefly | To *make a long story short*, we got lost.
+281 | *To put all your eggs in one basket* | Take a risk | Applying to only one college is *putting all your eggs in one basket*.
+282 | *To take it easy* | Relax | The doctor told him to *take it easy* this week.
+283 | *To take the bull by the horns* | Face a problem bravely | It's time to *take the bull by the horns* and fix the budget.
+284 | *To wrap things up* | Finish something | Let's *wrap things up* and go home.
+285 | *Top of the world* | Very happy | After the good news, I felt on *top of the world*.
+286 | *Turn a blind eye* | Ignore something | Management *turned a blind eye* to the late reports.
+287 | *Turn the tables* | Change the situation | The underdogs *turned the tables* in the second half.
+288 | *Under the weather* | Not feeling well | He's *under the weather* with a cold.
+289 | *Up in the air* | Uncertain | The wedding date is still *up in the air*.
+290 | *Use your head* | Think carefully | *Use your head* before making such a big purchase.
+291 | *Vise grip* | A very tight control | The dictator kept a *vise grip* on the media.
+292 | *Walk on eggshells* | Be very careful | I *walk on eggshells* around my boss when he's angry.
+293 | *Watch your step* | Be careful | *Watch your step*; the floor is wet.
+294 | *Wild goose chase* | A pointless effort | The directions were wrong, so it was a *wild goose chase*.
+295 | *With open arms* | Welcome someone warmly | The village welcomed the visitors *with open arms*.
+296 | *Word of mouth* | Information from people | Our bakery grew mostly through *word of mouth*.
+297 | *Wrap your head around* | Understand something | I can't *wrap my head around* this physics concept.
+298 | *You reap what you sow* | Get what you give | He cheated others, but *you reap what you sow*.
+299 | *Zero in on* | Focus on something | The detective *zeroed in on* one suspect.
+300 | *A piece of cake* | Very easy | Fixing the bike chain was *a piece of cake*.
+301 | *In the nick of time* | Just in time | The firefighters arrived *in the nick of time*.
+302 | *Keep your chin up* | Stay positive | *Keep your chin up* after the loss; there's always next season.
+303 | *Let bygones be bygones* | Forget the past | *Let bygones be bygones* and start fresh.
+304 | *Make a long story short* | Be brief | *Make a long story short*: the shop is closing.
+305 | *Take it easy* | Relax | It's Sunday, so *take it easy*.
+306 | *Hit the nail on the head* | Be exactly right | The reviewer *hit the nail on the head* about the film's pacing.
+307 | *Break the ice* | Start a conversation | A game is a great way to *break the ice* at a party.
+308 | *Bring home the bacon* | Earn money | She *brings home the bacon* while he looks after the kids.
+309 | *Have your cake and eat it too* | Want two good things | He wants freedom and a stable salary, but you can't *have your cake and eat it too*.
+310 | *Cut to the chase* | Get to the point | *Cut to the chase* and give me the numbers.
+311 | *Cry over spilled milk* | Worry about something past | The money is gone; there's no use *crying over spilled milk*.
+312 | *Learn the ropes* | Learn the basics | It took me a month to *learn the ropes* at the call center.
+313 | *Pull someone's leg* | Tease someone | Stop *pulling my leg*; I know you're joking.
+314 | *A piece of cake* | Very easy | Making tea is *a piece of cake*.
+315 | *Under the weather* | Not feeling well | The whole family has been *under the weather* this week.
+316 | *Out of the blue* | Suddenly | *Out of the blue*, the lights went off.
+317 | *In the same boat* | In the same situation | Don't complain to me; we're *in the same boat*.
+318 | *Take the bull by the horns* | Face a problem bravely | *Take the bull by the horns* and talk to your landlord.
+319 | *Let the cat out of the bag* | Reveal a secret | My sister *let the cat out of the bag* about the gift.
+320 | *Cost an arm and a leg* | Be very expensive | Repairing the roof will *cost an arm and a leg*.
+321 | *Over the moon* | Very happy | She was *over the moon* about her exam results.
+322 | *Once in a blue moon* | Very rarely | It snows here *once in a blue moon*.
+323 | *Top of the world* | Extremely happy | Winning the race made him feel on *top of the world*.
+324 | *A hard nut to crack* | Difficult to solve | This client is *a hard nut to crack*.
+325 | *Beating around the bush* | Avoid the main point | Stop *beating around the bush* and say what you want.
+326 | *Bring to light* | Make known | The reporter *brought to light* a secret deal.
+327 | *Lose your head* | Get angry or excited | He *lost his head* and shouted at the referee.
+328 | *Take a rain check* | Postpone | Can we *take a rain check* on lunch?
+329 | *On the same page* | Agree with someone | Let's confirm we're *on the same page* before the launch.
+330 | *Play it by ear* | Decide at the moment | We have no schedule, so we'll *play it by ear*.
+331 | *Under your nose* | Right in front of you | The keys were right *under your nose* the whole time.
+332 | *Turn a blind eye* | Ignore something | The coach *turned a blind eye* to the players' lateness.
+333 | *A dime a dozen* | Very common | Good ideas are *a dime a dozen*; execution matters.
+334 | *In hot water* | In trouble | He's *in hot water* for missing the deadline.
+335 | *Go the extra mile* | Do more than expected | The nurse *went the extra mile* to comfort the patient.
+336 | *Hang in there* | Keep going | *Hang in there*; help is on the way.
+337 | *Have a field day* | Enjoy a lot | The kids *had a field day* in the mud.
+338 | *Cut corners* | Do something in a cheaper way | They *cut corners* on the paint and it peeled in a month.
+339 | *By the skin of your teeth* | Just barely | She passed the test *by the skin of her teeth*.
+340 | *Get out of hand* | Become uncontrollable | Things *got out of hand* when the crowd rushed the gate.
+341 | *Hold your horses* | Be patient | *Hold your horses*; dinner isn't ready yet.
+342 | *Keep a low profile* | Stay unnoticed | After the scandal, he *kept a low profile*.
+343 | *Take the high road* | Act morally | She *took the high road* and didn't respond to the insult.
+344 | *Throw in the towel* | Give up | The boxer *threw in the towel* after round six.
+345 | *Jump to conclusions* | Decide too quickly | Let's not *jump to conclusions* about who broke it.
+346 | *Throw the book at* | Punish someone | The judge *threw the book at* the repeat offender.
+347 | *Make ends meet* | Manage with little money | Many families struggle to *make ends meet*.
+348 | *Knock on wood* | Say it to avoid bad luck | My car has never broken down, *knock on wood*.
+349 | *Break down emotionally* | Lose control of feelings | He *broke down emotionally* at the funeral.
+350 | *Drive someone up the wall* | Annoy someone | The constant barking *drives me up the wall*.
+351 | *Get a taste of your own medicine* | Experience the same | The prankster *got a taste of his own medicine*.
+352 | *See eye to eye* | Agree | The two leaders finally *saw eye to eye*.
+353 | *Set the record straight* | Correct a wrong idea | The company issued a statement to *set the record straight*.
+354 | *Take it or leave it* | Accept or reject | *Take it or leave it*, this is my best price.
+355 | *Under the table* | Secretly | He was paid *under the table* to avoid taxes.
+356 | *Keep your word* | Be trustworthy | A good friend always *keeps their word*.
+357 | *No pain, no gain* | Effort brings success | Running is tough, but *no pain, no gain*.
+358 | *The ball is in your court* | It's your turn to act | I've made my suggestion; *the ball is in your court*.
+359 | *Time heals all wounds* | Pain fades with time | It still hurts, but *time heals all wounds*.
+360 | *You reap what you sow* | Get what you give | If you work hard now, *you reap what you sow* later.
+361 | *In the same boat* | In the same situation | Students and teachers are *in the same boat* during exams.
+362 | *Out of the question* | Not possible | Going out in this storm is *out of the question*.
+363 | *Keep your fingers crossed* | Hope for the best | *Keep your fingers crossed* that I get the job.
+364 | *Take a rain check* | Postpone it | I'll *take a rain check* on the movie tonight.
+365 | *Bite the bullet* | Face a difficult situation | I *bit the bullet* and told her the truth.
+366 | *At the drop of a hat* | Immediately | He'll help you *at the drop of a hat*.
+367 | *Back to square one* | Start again | The test failed, so it's *back to square one*.
+368 | *Break the ice* | Start a conversation | A compliment is an easy way to *break the ice*.
+369 | *Bring to light* | Make something known | New evidence *brought the truth to light*.
+370 | *Call it a day* | Stop working | The shop owner *called it a day* at nine.
+371 | *Can't make a silk purse* | Can't make good use of something bad | Rewriting a weak plan won't work; you *can't make a silk purse* out of a sow's ear.
+372 | *Cast a shadow* | Leave an impression | The war *cast a shadow* over their childhood.
+373 | *Catch someone red-handed* | Catch someone doing something wrong | Police *caught the thief red-handed*.
+374 | *Chase your dreams* | Work hard for your goals | She left her village to *chase her dreams* in the city.
+375 | *Chip in* | Contribute something | Could you *chip in* for the pizza?
+376 | *Clear the air* | Solve a problem | A quick chat *cleared the air* between the neighbors.
+377 | *Come out of nowhere* | Appear suddenly | The car *came out of nowhere* and nearly hit us.
+378 | *Cost an arm and a leg* | Be very expensive | Concert tickets *cost an arm and a leg* these days.
+379 | *Cross the line* | Do something wrong | Reading her private messages *crossed the line*.
+380 | *Cut corners* | Take a shortcut | You can't *cut corners* when baking bread.
+381 | *Deal with it* | Handle something | I'll *deal with it* after lunch.
+382 | *Deep pockets* | Have a lot of money | Only a firm with *deep pockets* can buy the stadium.
+383 | *Depend on* | Rely on someone | The whole village *depends on* the river.
+384 | *Die of laughter* | Laugh very hard | I almost *died of laughter* at that comedy show.
+385 | *Dot your i's and cross your t's* | Be very careful | Lawyers must *dot every i and cross every t*.
+386 | *Down to earth* | Practical and realistic | Our new boss is friendly and *down to earth*.
+387 | *Draw a line* | Set a limit | We need to *draw a line* at working weekends.
+388 | *Eat humble pie* | Be very humble | The expert had to *eat humble pie* after his prediction failed.
+389 | *End of the road* | The final point | The injury meant the *end of the road* for his football career.
+390 | *Face the music* | Accept the consequences | She cheated on the test and now must *face the music*.
+391 | *Feel under the weather* | Not feeling well | If you *feel under the weather*, take a day off.
+392 | *Find your way* | Discover a solution | With patience, you'll *find your way* through this course.
+393 | *Fire away* | Start speaking or asking freely | I'm ready for your questions, so *fire away*.
+394 | *Fit as a fiddle* | In good health | Grandpa is 80 but still *fit as a fiddle*.
+395 | *Get a taste of* | Experience a little of something | Visit the market to *get a taste of* local life.
+396 | *Get down to business* | Start working seriously | It's nine o'clock; time to *get down to business*.
+397 | *Give and take* | A fair exchange | Good teamwork needs some *give and take*.
+398 | *Go the extra mile* | Do more than expected | *Go the extra mile* and double-check the data.
+399 | *Have a heart of gold* | Be very kind | The old shopkeeper *has a heart of gold*.
+400 | *Hit the nail on the head* | Be exactly right | You *hit the nail on the head* with that suggestion.
+401 | *Hold your horses* | Be patient | *Hold your horses*; the bus hasn't arrived yet.
+402 | *Home and dry* | Safe and sound | We reached the shelter and felt *home and dry*.
+403 | *In a nutshell* | In a few words | *In a nutshell*, we need more time.
+404 | *In the same boat* | In the same situation | Both teams are *in the same boat* after the penalty.
+405 | *Jump to conclusions* | Decide too quickly | Don't *jump to conclusions*; check the facts first.
+406 | *Keep your chin up* | Stay positive | *Keep your chin up* and try again tomorrow.
+407 | *Kick the bucket* | Die | The old car finally *kicked the bucket* on the highway.
+408 | *Knock on wood* | Say it to avoid bad luck | We've had no problems so far, *knock on wood*.
+409 | *Know the ropes* | Be experienced | The senior staff *know the ropes* and can guide you.
+410 | *Lay your cards on the table* | Be honest | It's time to *lay your cards on the table* and tell us the plan.
+411 | *Let bygones be bygones* | Forget the past | *Let bygones be bygones*; we both made mistakes.
+412 | *Like chalk and cheese* | Completely different | My two cousins are *like chalk and cheese*.
+413 | *Make a long story short* | Say it briefly | To *make a long story short*, I quit.
+414 | *Mind your own business* | Don't interfere | If it doesn't concern you, *mind your own business*.
+415 | *Not my cup of tea* | Not what I like | Modern art is *not my cup of tea*.
+416 | *Out of the blue* | Suddenly | An old friend texted me *out of the blue*.
+417 | *Pull someone's leg* | Tease someone | He *pulled my leg* by saying school was closed.
+418 | *Read between the lines* | Understand the real meaning | *Read between the lines*: they don't want to meet.
+419 | *See eye to eye* | Agree | We *see eye to eye* on most things.
+420 | *Sit on the fence* | Not take a side | The voter *sat on the fence* until the last day.
+421 | *Keep your eye on the ball* | Stay focused | *Keep your eye on the ball* and finish the project.
+422 | *Let the cat out of the bag* | Reveal a secret | He *let the cat out of the bag* by posting the photo.
+423 | *Light at the end of the tunnel* | Hope | Finally, there's *light at the end of the tunnel* for the team.
+424 | *Make hay while the sun shines* | Take advantage of a good time | Sales are high, so *make hay while the sun shines*.
+425 | *Miss the boat* | Lose an opportunity | Buy the ticket now or you'll *miss the boat*.
+426 | *Move the goalposts* | Change the rules | The committee *moved the goalposts* after we applied.
+427 | *No pain, no gain* | Effort brings success | Gym time is hard, but *no pain, no gain*.
+428 | *Not my cup of tea* | Not what I like | Long train rides are *not my cup of tea*.
+429 | *One step at a time* | Take things slowly | Learning a language takes *one step at a time*.
+430 | *Out of the frying pan into the fire* | Into a worse situation | Leaving that job for a worse one was *out of the frying pan into the fire*.
+431 | *Paint the town red* | Celebrate with lots of fun | After the final exam, we *painted the town red*.
+432 | *Piece of cake* | Very easy | The driving test was a *piece of cake*.
+433 | *Pull someone's leg* | Tease someone | My uncle loves *pulling our leg*s at dinner.
+434 | *Put all your eggs in one basket* | Take a risk | Diversify; don't *put all your eggs in one basket*.
+435 | *Raise the bar* | Set a higher standard | Her speech *raised the bar* for the contest.
+436 | *Read between the lines* | Understand the real meaning | You need to *read between the lines* in his emails.
+437 | *See eye to eye* | Agree | Nobody on the panel *saw eye to eye*.
+438 | *Set the record straight* | Correct a wrong idea | Let me *set the record straight* about my role.
+439 | *Shake a leg* | Hurry up | *Shake a leg*, or we'll miss the bus!
+440 | *Shoot for the stars* | Aim high | Don't be afraid to *shoot for the stars*.
+441 | *Sit on the fence* | Not take a side | You can't *sit on the fence* on this issue.
+442 | *Snake in the grass* | A hidden enemy | He seemed friendly, but he was a *snake in the grass*.
+443 | *Take it with a grain of salt* | Not believe it completely | Take his promises *with a grain of salt*.
+444 | *Take the bull by the horns* | Face a problem bravely | The manager *took the bull by the horns* and cut costs.
+445 | *Teach someone's grandmother to suck eggs* | Explain something obvious | Telling a chef how to boil water is *teaching your grandmother to suck eggs*.
+446 | *The ball is in your court* | It's your turn to act | I've signed; *the ball is in your court*.
+447 | *The best of both worlds* | Two good things together | A small town with fast internet is *the best of both worlds*.
+448 | *The going gets tough* | Things become difficult | When *the going gets tough*, the tough get going.
+449 | *The proof is in the pudding* | Results matter | The recipe sounds odd, but *the proof is in the pudding*.
+450 | *There's no place like home* | Home is the best | Travel is fun, but *there's no place like home*.
+451 | *Think outside the box* | Be creative | The designers had to *think outside the box*.
+452 | *Throw in the towel* | Give up | I'm not going to *throw in the towel* just yet.
+453 | *Time heals all wounds* | Pain fades with time | *Time heals all wounds*, even after a hard loss.
+454 | *To each his own* | Everyone has their own choice | You like tea, I like coffee; to *each his own*.
+455 | *To be or not to be* | A question of choice | "To *be or not to be*" is a famous line about making a hard choice.
+456 | *To err is human* | Everyone makes mistakes | To *err is human*; just learn from it.
+457 | *To get a taste of* | Experience a little of something | Take a short course to *get a taste of* coding.
+458 | *To go the extra mile* | Make extra effort | To win, you must *go the extra mile*.
+459 | *To have your cake and eat it too* | Want two good things | Wanting no taxes and full services is trying to *have your cake and eat it too*.
+460 | *To keep your chin up* | Stay positive | It's hard, but try to *keep your chin up*.
+461 | *To know the ropes* | Be experienced | She *knows the ropes* of running a small shop.
+462 | *To lay down the law* | Give strict rules | Dad *laid down the law* about screen time.
+463 | *To make a long story short* | Say it briefly | To *make a long story short*, we never met.
+464 | *To put all your eggs in one basket* | Take a risk | *Putting all your eggs in one basket* is unwise in business.
+465 | *To take it easy* | Relax | *Take it easy*; there's no rush.
+466 | *To take the bull by the horns* | Face a problem bravely | She *took the bull by the horns* and started her own business.
+467 | *To wrap things up* | Finish something | Let's *wrap things up* before lunch.
+468 | *Top of the world* | Very happy | On her wedding day she felt on *top of the world*.
+469 | *Turn a blind eye* | Ignore something | He *turned a blind eye* to the mess in his room.
+470 | *Turn the tables* | Change the situation | The small team *turned the tables* on the champions.
+471 | *Under the weather* | Not feeling well | I'm *under the weather*, so I'll skip practice.
+472 | *Up in the air* | Uncertain | Whether we'll move is still *up in the air*.
+473 | *Use your head* | Think carefully | *Use your head*; don't click unknown links.
+474 | *Vise grip* | A very tight control | The company kept a *vise grip* on all the data.
+475 | *Walk on eggshells* | Be very careful | After the argument, we *walked on eggshells* around her.
+476 | *Wild goose chase* | A pointless effort | Searching for the lost file turned into a *wild goose chase*.
+477 | *With open arms* | Welcome someone warmly | My grandparents greeted us *with open arms*.
+478 | *Word of mouth* | Information from people | The café became popular by *word of mouth*.
+479 | *You reap what you sow* | Get what you give | Kindness returns; *you reap what you sow*.
+480 | *Zero in on* | Focus on something | Let's *zero in on* the main problem.
+481 | *Come to terms with* | Accept a difficult situation | It took him years to *come to terms with* the loss.
+482 | *Cost an arm and a leg* | Be very expensive | A good lawyer can *cost an arm and a leg*.
+483 | *Cry over spilt milk* | Worry about the past | Fix the mistake and move on; don't *cry over spilt milk*.
+484 | *Cross that bridge when you come to it* | Deal with a problem when it happens | We may lose funding, but we'll *cross that bridge when we come to it*.
+485 | *Cut to the chase* | Get to the point | The speaker *cut to the chase* and announced the results.
+486 | *Cut someone's slack* | Give someone a break | *Cut him some slack*; he's new.
+487 | *Do a double take* | Look again in surprise | I *did a double take* when I saw my teacher at the mall.
+488 | *Do your bit* | Do your share | Everyone should *do their bit* to keep the park clean.
+489 | *Down to earth* | Practical and realistic | The mayor is *down to earth* and listens to people.
+490 | *Drop in on* | Visit someone unexpectedly | I might *drop in on* my aunt this weekend.
+491 | *Eat humble pie* | Admit a mistake and apologize | He had to *eat humble pie* after the error was found.
+492 | *Every cloud has a silver lining* | There is a positive side to every bad situation | I lost my phone, but I got a better one; *every cloud has a silver lining*.
+493 | *Fast as a flash* | Very quickly | The cat was gone, *fast as a flash*.
+494 | *Feel like a million dollars* | Feel very happy and confident | In her new dress, she *felt like a million dollars*.
+495 | *Fight fire with fire* | Respond with equal force | The rival firm cut prices, so we *fought fire with fire*.
+496 | *Find fault* | Criticize unnecessarily | He always *finds fault* with my cooking.
+497 | *Fit the bill* | Be suitable for a need or purpose | This small flat *fits the bill* for a student.
+498 | *Fool around* | Waste time or not take something seriously | Stop *fooling around* and do your homework.
+499 | *For good* | Forever; permanently | She left the country *for good*.
+500 | *For the time being* | For now; temporarily | *For the time being*, we'll work from home.
+501 | *Get a taste of* | Experience something for a short time | The workshop gave me *a taste of* pottery.
+502 | *Get cold feet* | Become nervous and lose courage | He *got cold feet* before the big speech.
+503 | *Give someone a hand* | Help someone | Can you *give me a hand* with these boxes?
+504 | *Give the benefit of the doubt* | Assume the best about someone | I *gave her the benefit of the doubt* about the missing money.
+505 | *Go the extra mile* | Make extra effort | The team *went the extra mile* to meet the deadline.
+506 | *Good things come to those who wait* | Patience brings reward | The results took months, but *good things come to those who wait*.
+507 | *Grow on* | Become more attractive over time | At first I disliked the song, but it *grew on* me.
+508 | *Hand in hand* | Together; closely | Hard work and talent go *hand in hand*.
+509 | *Have a field day* | Enjoy a lot of fun | Photographers *had a field day* at the festival.
+510 | *Have your cake and eat it too* | Enjoy two good things at the same time | You can't live in the city and the countryside; you can't *have your cake and eat it too*.
+511 | *Hit the nail on the head* | Be exactly right | His comment *hit the nail on the head*.
+512 | *Hold your horses* | Be patient | *Hold your horses*; let me read the rules.
+513 | *Home and dry* | Safe and secure | Once the contract is signed, we're *home and dry*.
+514 | *In a nutshell* | In a few words | *In a nutshell*, the plan is simple.
+515 | *In the same boat* | In the same situation | Commuters are *in the same boat* when trains are late.
+516 | *In the nick of time* | Just in time | We reached the airport *in the nick of time*.
+517 | *In the long run* | Eventually; over time | Saving a little each month pays off *in the long run*.
+518 | *Jump to conclusions* | Decide too quickly | Don't *jump to conclusions* about his silence.
+519 | *Keep your chin up* | Stay positive | *Keep your chin up*; this is only a setback.
+520 | *Keep your fingers crossed* | Hope for the best | I'm *keeping my fingers crossed* for good weather.
+521 | *Kick the bucket* | Die | The old tractor finally *kicked the bucket*.
+522 | *Know the ropes* | Learn the basic rules | It takes time to *know the ropes* of a new job.
+523 | *Lay your cards on the table* | Be honest | Let's *lay our cards on the table* and discuss the real problem.
+524 | *Let the cat out of the bag* | Reveal a secret | Don't *let the cat out of the bag* before Friday.
+525 | *Like chalk and cheese* | Completely different | Their tastes in music are *like chalk and cheese*.
+526 | *Make a long story short* | Be brief | *Make a long story short*, please; we're late.
+527 | *Make hay while the sun shines* | Take advantage of a good time | The market is booming, so *make hay while the sun shines*.
+528 | *Miss the boat* | Lose an opportunity | He *missed the boat* by not applying early.
+529 | *Move the goalposts* | Change the rules | You can't *move the goalposts* after the contest has started.
+530 | *Not my cup of tea* | Not what I like | Jazz is *not my cup of tea*.
+531 | *Off the top of my head* | From memory | *Off the top of my head*, I think the meeting is at four.
+532 | *On the same page* | Agree with someone | Are we *on the same page* about the budget?
+533 | *Once in a blue moon* | Very rarely | We see each other *once in a blue moon*.
+534 | *Out of the frying pan into the fire* | Into a worse situation | Changing schools turned out to be *out of the frying pan into the fire*.
+535 | *Pull someone's leg* | Tease someone | You're *pulling my leg*, aren't you?
+536 | *Put all your eggs in one basket* | Take a risk | Don't *put all your eggs in one basket* by relying on one client.
+537 | *Take it easy* | Relax | After the exam, I just want to *take it easy*.
+538 | *Take the bull by the horns* | Face a problem bravely | *Take the bull by the horns* and call him today.
+539 | *Under the weather* | Not feeling well | My dog seems *under the weather* today.
+540 | *Up in the air* | Uncertain | The date of the match is still *up in the air*.
+541 | *Break the ice* | Start a conversation | She *broke the ice* by asking about his hobbies.
+542 | *Keep your chin up* | Stay positive | *Keep your chin up*; things will improve.
+543 | *Let bygones be bygones* | Forget the past | They agreed to *let bygones be bygones*.
+544 | *Make a long story short* | Be brief | *Make a long story short*: we won.
+545 | *Take it easy* | Relax | *Take it easy* on the stairs; they're steep.
+546 | *Hit the nail on the head* | Be exactly right | The teacher *hit the nail on the head* about my weakness.
+547 | *Break the ice* | Start a conversation | A smile helps *break the ice* with strangers.
+548 | *Bring home the bacon* | Earn money | Both parents *bring home the bacon* in our family.
+549 | *Have your cake and eat it too* | Want two good things | He wants to rest all day and still pass; he wants to *have his cake and eat it too*.
+550 | *Cut to the chase* | Get to the point | *Cut to the chase*: is the project approved?
+551 | *Cry over spilled milk* | Worry about something past | It's done; stop *crying over spilled milk*.
+552 | *Learn the ropes* | Learn the basics | The trainee is still *learning the ropes*.
+553 | *Pull someone's leg* | Tease someone | My friend is always *pulling my leg*.
+554 | *A piece of cake* | Very easy | The final level of the game was *a piece of cake*.
+555 | *Under the weather* | Not feeling well | I've been *under the weather* since Monday.
+556 | *Out of the blue* | Suddenly | The storm hit *out of the blue*.
+557 | *In the same boat* | In the same situation | We're *in the same boat*, so let's help each other.
+558 | *Take the bull by the horns* | Face a problem bravely | *Take the bull by the horns* and report the issue.
+559 | *Let the cat out of the bag* | Reveal a secret | Who *let the cat out of the bag* about the trip?
+560 | *Cost an arm and a leg* | Be very expensive | Living in a big city can *cost an arm and a leg*.
+561 | *Over the moon* | Very happy | The parents were *over the moon* at the baby's arrival.
+562 | *Once in a blue moon* | Very rarely | He cooks *once in a blue moon*.
+563 | *Top of the world* | Extremely happy | Standing on the summit, we felt on *top of the world*.
+564 | *A hard nut to crack* | Difficult to solve | The new security system is *a hard nut to crack*.
+565 | *Beating around the bush* | Avoid the main point | He kept *beating around the bush* instead of answering.
+566 | *Bring to light* | Make known | The audit *brought to light* several mistakes.
+567 | *Lose your head* | Get angry or excited | Don't *lose your head* over a small delay.
+568 | *Take a rain check* | Postpone | She *took a rain check* on the trip.
+569 | *On the same page* | Agree with someone | Let's get *on the same page* before the presentation.
+570 | *Play it by ear* | Decide at the moment | We didn't plan the evening; we *played it by ear*.
+571 | *Feel under the weather* | Not feeling well | I *feel under the weather* after the long flight.
+572 | *Find your way* | Discover a solution | Eventually, you'll *find your way* in the new city.
+573 | *Fire away* | Start speaking or asking freely | Any questions? *Fire away*.
+574 | *Fit as a fiddle* | In good health | After the surgery, he's *fit as a fiddle* again.
+575 | *Get a taste of* | Experience a little of something | Spend a day on the farm to *get a taste of* rural life.
+576 | *Get down to business* | Start working seriously | Now that everyone's here, let's *get down to business*.
+577 | *Give and take* | A fair exchange | A good compromise needs *give and take*.
+578 | *Go the extra mile* | Do more than expected | *Go the extra mile* for customers and they'll return.
+579 | *Have a heart of gold* | Be very kind | My teacher *has a heart of gold*.
+580 | *Hit the nail on the head* | Be exactly right | The article *hit the nail on the head* about modern life.
+581 | *Hold your horses* | Be patient | *Hold your horses*; the cake isn't cool yet.
+582 | *Home and dry* | Safe and sound | After handing in the thesis, I felt *home and dry*.
+583 | *In a nutshell* | In a few words | *In a nutshell*, practice makes perfect.
+584 | *In the same boat* | In the same situation | The two cities are *in the same boat* with flooding.
+585 | *Jump to conclusions* | Decide too quickly | He *jumped to conclusions* and accused the wrong person.
+586 | *Keep your chin up* | Stay positive | *Keep your chin up* when things go wrong.
+587 | *Kick the bucket* | Die | The phrase "*kick the bucket*" is a casual way to say someone has died.
+588 | *Knock on wood* | Say it to avoid bad luck | I haven't been ill all winter, *knock on wood*.
+589 | *Know the ropes* | Be experienced | The captain *knows the ropes* of sailing.
+590 | *Lay your cards on the table* | Be honest | She *laid her cards on the table* and explained everything.
+591 | *Let bygones be bygones* | Forget the past | *Let bygones be bygones* and share a meal.
+592 | *Like chalk and cheese* | Completely different | Their parenting styles are *like chalk and cheese*.
+593 | *Make a long story short* | Say it briefly | *Make a long story short*: the deal fell through.
+594 | *Mind your own business* | Don't interfere | He told the gossip to *mind her own business*.
+595 | *Not my cup of tea* | Not what I like | Early mornings are *not my cup of tea*.
+596 | *Out of the blue* | Suddenly | The idea came to me *out of the blue*.
+597 | *Pull someone's leg* | Tease someone | Don't believe him; he's *pulling your leg*.
+598 | *Read between the lines* | Understand the real meaning | You have to *read between the lines* in political speeches.
+599 | *See eye to eye* | Agree | At last, the siblings *see eye to eye*.
+600 | *Zero in on* | Focus on something | The researchers *zeroed in on* one cause of the problem.

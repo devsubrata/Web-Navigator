@@ -2575,6 +2575,19 @@ const SME2026 = [
         videoPID: "p0pmgqb0",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261122",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pnqvdy.jpg",
+        episode: "Episode 261119 / 19 Nov 2026",
+        title: "Are microplastics harming us?",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_worksheet.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0pnqtqn",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261119",
+    },
 ];
 const TEWS2021 = [
     {
@@ -5323,6 +5336,16 @@ const TEWS2026 = [
         type: "TEWS",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261109",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261116_tews_in_for_a_treat_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pfdd04.jpg",
+        episode: "Episode 261116 / 16 Nov 2026",
+        title: "In for a treat ",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261116_tews_in_for_a_treat_transcript.pdf"],
+        type: "TEWS",
+        videoPID: null,
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261116",
+    },
 ];
 const LEFTN2024 = [
     {
@@ -6564,6 +6587,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0pmfmsq",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261111",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261118_LEFTN_AI_exam_cheating_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pnl1nx.jpg",
+        episode: "Episode 261118 / 18 Nov 2026",
+        title: "AI exam cheat confesses",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261118_LEFTN_AI_exam_cheating_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0pnll72",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261118",
     },
 ];
 

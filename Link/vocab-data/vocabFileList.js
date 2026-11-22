@@ -58,15 +58,22 @@ const markDownFile = [
 const tabularFiles = [
     { fileName: "500 Phrasal Verbs.txt", url: "#", ...colorSet1, tag: ["Phrasal Verb"] },
     { fileName: "A large list of phrasal verbs with their meanings.txt", url: "#", ...colorSet1, tag: ["Phrasal Verb"] },
+    { fileName: "600 Idioms with examples.txt", url: "#", ...colorSet1, tag: ["Idiom"] },
 ];
 
 // TODO----------------- CSV files -------------------------
 const writingFiles = [
-    { fileName: "Common Essay Topics with Subtopics.csv", url: "https://ieltsliz.com/common-essay-topics-for-ielts/", ...colorSet4 },
-    { fileName: "LinkingWords.csv", url: "https://ieltsliz.com/linking-words-for-writing/", ...colorSet2 },
-    { fileName: "Paraphrases & Alternative Expressions.csv", url: "#", ...colorSet2 },
-    { fileName: "Task2 ➜ BodyParagraphAnalysis.csv", url: "#", ...colorSet2 },
-    { fileName: "IELTS Task 2 Model Response.csv", url: "#", ...colorSet2 },
+    {
+        fileName: "Common Essay Topics with Subtopics.csv",
+        url: "https://ieltsliz.com/common-essay-topics-for-ielts/",
+        ...colorSet4,
+        tag: ["IELTS Writing", "Task 2"],
+    },
+    { fileName: "LinkingWords.csv", url: "https://ieltsliz.com/linking-words-for-writing/", ...colorSet2, tag: ["IELTS Writing"] },
+    { fileName: "Paraphrases & Alternative Expressions.csv", url: "#", ...colorSet2, tag: ["IELTS Writing"] },
+    { fileName: "Task2 ➜ BodyParagraphAnalysis.csv", url: "#", ...colorSet2, tag: ["IELTS Writing", "Task 2"] },
+    { fileName: "Task2 ➜ Templates.csv", url: "#", ...colorSet2, tag: ["IELTS Writing", "Task 2"] },
+    { fileName: "IELTS Task 2 Model Response.csv", url: "#", ...colorSet2, tag: ["IELTS Writing", "Task 2"] },
     { fileName: "IELTS - Vocabulary (10minuteEnglish).csv", url: "#", ...colorSet2, tag: ["IELTS Vocabulary"] },
 ];
 
