@@ -2588,6 +2588,20 @@ const SME2026 = [
         videoPID: "p0pnqtqn",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261119",
     },
+    {
+        audioLink:
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261126_6_minute_english_is_gen_z_getting_less_intelligent_download_.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0ppxmw0.jpg",
+        episode: "Episode 261126 / 26 Nov 2026",
+        title: "Is Gen Z getting less intelligent?",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261126_6_minute_english_is_gen_z_getting_less_intelligent_worksheet.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261126_6_minute_english_is_gen_z_getting_less_intelligent_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0ppydwz",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261126",
+    },
 ];
 const TEWS2021 = [
     {
@@ -5343,8 +5357,25 @@ const TEWS2026 = [
         title: "In for a treat ",
         transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261116_tews_in_for_a_treat_transcript.pdf"],
         type: "TEWS",
-        videoPID: null,
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261116",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261123_tews_a_regular_fixture_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pkfgqc.jpg",
+        episode: "Episode 261123 / 23 Nov 2026",
+        title: "A regular fixture",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261123_tews_a_regular_fixture_transcript_.pdf"],
+        type: "TEWS",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261123",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261130_tews_give_someone_a_break_download_.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pkhprh.jpg",
+        episode: "Episode 261130 / 30 Nov 2026",
+        title: "Give someone a break",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261130_tews_give_someone_a_break_transcript_.pdf"],
+        type: "TEWS",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261130",
     },
 ];
 const LEFTN2024 = [
@@ -6597,6 +6628,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0pnll72",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261118",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261125_LEFTN_climate_talks_fail_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pps3px.jpg",
+        episode: "Episode 261125 / 25 Nov 2026",
+        title: "Climate talks fail",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261125_LEFTN_climate_talks_fail_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0pptklz",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261125",
     },
 ];
 
