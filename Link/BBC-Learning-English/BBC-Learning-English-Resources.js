@@ -2602,6 +2602,19 @@ const SME2026 = [
         videoPID: "p0ppydwz",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261126",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/6min/261203_6_minute_english_is_ignoring_someone_ever_ok_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0ppyfbs.jpg",
+        episode: "Episode 261203 / 03 Dec 2026",
+        title: "Is ignoring someone ever OK?",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261203_6_minute_english_is_ignoring_someone_ever_ok_worksheet.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261203_6_minute_english_is_ignoring_someone_ever_ok_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0ppyfjq",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261203",
+    },
 ];
 const TEWS2021 = [
     {
@@ -6638,6 +6651,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0pptklz",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261125",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261202_LEFTN_spains_election_explained_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pr0bck.jpg",
+        episode: "Episode 261202 / 02 Dec 2026",
+        title: "Spain's election explained",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261202_LEFTN_spains_election_explained_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0pr0qn2",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261202",
     },
 ];
 

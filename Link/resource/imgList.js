@@ -1,6 +1,7 @@
-const categoryList = ["ReadingArticle", "GRA", "GrammarCards", "GrammarTopics", "VocabCards", "Motivation", "Mix"];
+const categoryList = ["ReadingArticle", "ArticleNotes", "GRA", "GrammarCards", "GrammarTopics", "VocabCards", "Motivation", "Mix"];
 
 const ReadingArticle = [
+    "DailyReadingTips.png",
     "Read ➜ Analysis ➜ Write.png",
     "Types of Clause.jpg",
     "Read ➜ Analysis ➜ Write - 2.png",
@@ -8,6 +9,8 @@ const ReadingArticle = [
     "IELTS Reading Topics.png",
     "Reading IELTS Articles.png",
 ];
+const ArticleNotes = ["The NewScientist ➜ Why we buy.png"];
+
 const Motivation = [
     "21 Laws of Self-Mastery.jpg",
     "How to Believe in Yourself.jpg",
@@ -54,6 +57,7 @@ const Mix = ["Career.png", "IELTS - Strategy.png"];
 
 function loadedImageList(dirName) {
     if (dirName === "ReadingArticle") return ReadingArticle;
+    else if (dirName === "ArticleNotes") return ArticleNotes;
     else if (dirName === "Motivation") return Motivation;
     else if (dirName === "GRA") return GRA;
     else if (dirName === "GrammarCards") return GrammarCards;
