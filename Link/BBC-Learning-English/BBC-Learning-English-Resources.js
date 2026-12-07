@@ -5390,6 +5390,16 @@ const TEWS2026 = [
         type: "TEWS",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261130",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261207_tews_itching_to_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pmx5k0.jpg",
+        episode: "Episode 261207 / 07 Dec 2026",
+        title: "Itching to ",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261207_tews_itching_to_transcript.pdf"],
+        type: "TEWS",
+        videoPID: null,
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261207",
+    },
 ];
 const LEFTN2024 = [
     {
