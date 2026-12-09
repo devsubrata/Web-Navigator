@@ -3,6 +3,7 @@ const categoryList = ["ReadingArticle", "ArticleNotes", "GRA", "GrammarCards", "
 const ReadingArticle = [
     "DailyReadingTips.png",
     "How to read in English.png",
+    "Rule out reading constraint.png",
     "Read ➜ Analysis ➜ Write.png",
     "Types of Clause.jpg",
     "Read ➜ Analysis ➜ Write - 2.png",
