@@ -2615,6 +2615,19 @@ const SME2026 = [
         videoPID: "p0ppyfjq",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261203",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0prdyqy.jpg",
+        episode: "Episode 261210 / 10 Dec 2026",
+        title: "The future of Vietnam’s coffee",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_worksheet.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0prdysc",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
+    },
 ];
 const TEWS2021 = [
     {
@@ -6671,6 +6684,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0pr0qn2",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261202",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261209_LEFTN_social_media_ban_for_under_16s_in_UK_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0ps8t4x.jpg",
+        episode: "Episode 261209 / 09 Dec 2026",
+        title: "Social media ban for under 16s in UK",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261209_LEFTN_social_media_ban_for_under_16s_in_UK_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0ps8w79",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261209",
     },
 ];
 
