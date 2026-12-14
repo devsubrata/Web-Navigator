@@ -61,6 +61,10 @@ const tabularFiles = [
     { fileName: "600 Idioms with examples.txt", url: "#", ...colorSet1, tag: ["Idiom"] },
 ];
 
+const htmlFiles = [
+    { fileName: "300 Personality Words.html", url: "#", ...colorSet1, tag: ["Vocabulary"] },
+];
+
 // TODO----------------- CSV files -------------------------
 const writingFiles = [
     {

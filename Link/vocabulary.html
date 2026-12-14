@@ -195,6 +195,7 @@
 
             const allFiles = [
                 ...tabularFiles.map((f) => ({ ...f, type: "txt" })),
+                ...htmlFiles.map((f) => ({ ...f, type: "html" })),
                 ...vocabFiles.map((f) => ({ ...f, type: "csv" })),
                 ...markDownFile.map((f) => ({ ...f, type: "md" })),
                 ...pdfFiles.map((f) => ({ ...f, type: "pdf" })),
@@ -233,7 +234,7 @@
                     btn.className = `${backgroundColor} ${textColor} px-4 py-2 rounded-lg hover:${hoverColor} transition`;
 
                     // Remove extension for display
-                    let cleanName = fileObj.fileName.replace(/\.(txt|csv|md|pdf)/, "");
+                    let cleanName = fileObj.fileName.replace(/\.(txt|csv|md|pdf|html)/, "");
                     btn.textContent = cleanName;
 
                     // Assign proper loader function
@@ -250,6 +251,9 @@
                                 break;
                             case "txt":
                                 loadTXTFromFolder(fileObj);
+                                break;
+                            case "html":
+                                loadHtmlFromFolder(fileObj);
                                 break;
                         }
                     };
@@ -291,6 +295,9 @@
                         console.error("Error loading TXT:", err);
                         alert("Failed to load TXT file");
                     });
+            }
+            function loadHtmlFromFolder(fileObj) {
+                window.open(`vocab-data/html/${fileObj.fileName}`, "_blank");
             }
             function loadMarkdown(fileObj) {
                 fetch(`vocab-data/md/${fileObj.fileName}?t=${Date.now()}`)
@@ -767,7 +774,7 @@
             }
             // testFunction(1, 1000, "100 Useful Idioms for the IELTS Speaking Test.csv");
             // testFunction(1, 650, "IELTS-Speaking-Success-Idioms (Keith).csv");
-            // testFunction(1, 760, "UncountableNouns.csv"); 
+            // testFunction(1, 760, "UncountableNouns.csv");
 
             // loadCSVFromFolder({ fileName: "IELTS-Speaking-Success-Idioms (Keith).csv", url: "#", ...colorSet3 });
             // loadCSVFromFolder({ fileName: "IELTS Vocabulary 🟢 English Pro Tips.csv", url: "#", ...colorSet3 });

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>300 Personality Words</title>
+        <style>
+            html {
+                font-size: 17.5px;
+            }
+            body {
+                margin: 0;
+                background: #f6f7f5;
+                color: #1d2622;
+                font-family: system-ui, "Segoe UI", sans-serif;
+            }
+            .page {
+                max-width: 1050px;
+                margin: auto;
+                padding: 0 16px 40px;
+            }
+            h1 {
+                margin: 28px 0 12px;
+                padding-bottom: 12px;
+                display: inline-block;
+                border-bottom: 5px solid #0f766e;
+                text-align: center;
+            }
+            .controls {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px 0;
+                background: #f6f7f5;
+            }
+            .controls > * {
+                box-sizing: border-box;
+                min-width: 0;
+                max-width: 100%;
+                font: inherit;
+                padding: 11px 14px;
+                border: 2px solid #1d2622;
+                border-radius: 12px;
+                background: #fff;
+                color: inherit;
+            }
+            #category {
+                flex: 1 1 240px;
+            }
+            #search {
+                flex: 2 1 260px;
+            }
+            #empty {
+                text-align: center;
+                padding: 40px;
+            }
+
+            /* ===== DataTable component (copy this block with the DataTable function) ===== */
+            .dt {
+                --dt-accent: #0f766e;
+                --dt-soft: #e3f1ee;
+                --dt-mark: #ffe08a;
+                --dt-line: #cfd8d4;
+                margin: 28px 0;
+            }
+            .dt-title {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin: 0 0 12px;
+                font-size: 1.3rem;
+            }
+            .dt-title small {
+                font-size: 0.8rem;
+                background: var(--dt-accent);
+                color: #fff;
+                border-radius: 3px;
+                padding: 4px 10px;
+                white-space: nowrap;
+            }
+
+            /* word index */
+            .dt-index {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 14px;
+            }
+            .dt-chip {
+                font:
+                    600 0.85rem system-ui,
+                    sans-serif;
+                color: inherit;
+                background: #fff;
+                border: 1px solid var(--dt-line);
+                border-radius: 3px;
+                padding: 6px 11px;
+                cursor: pointer;
+            }
+            .dt-chip:hover,
+            .dt-chip:focus-visible {
+                background: var(--dt-accent);
+                border-color: var(--dt-accent);
+                color: #fff;
+            }
+
+            /* table: flat, ruled grid */
+            .dt [role="table"] {
+                background: #fff;
+                border: 2px solid #1d2622;
+            }
+            .dt-row {
+                display: flex;
+                border-top: 1px solid var(--dt-line);
+            }
+            .dt-head {
+                border-top: 0;
+                background: #1d2622;
+                color: #fff;
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+            .dt-row:not(.dt-head):hover {
+                background: var(--dt-soft);
+            }
+            .dt-cell {
+                flex: var(--dt-grow) 1 0;
+                min-width: 0;
+                padding: 12px 14px;
+                overflow-wrap: anywhere;
+            }
+            .dt-cell + .dt-cell {
+                border-left: 1px solid var(--dt-line);
+            }
+            .dt-head .dt-cell + .dt-cell {
+                border-left-color: #4b5651;
+            }
+            .dt-cell.dt-num {
+                flex: 0 0 44px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--dt-accent);
+            }
+            .dt-head .dt-num {
+                color: #fff;
+            }
+            .dt-cell.dt-keycol {
+                min-width: 200px;
+            }
+            .dt-key {
+                font-size: 1.08rem;
+            }
+            .dt mark {
+                background: var(--dt-mark);
+                color: inherit;
+                font-weight: 700;
+                padding: 0 3px;
+                border-radius: 2px;
+            }
+            .dt-row.dt-active {
+                background: #fff3c4;
+                box-shadow: inset 6px 0 var(--dt-accent);
+                animation: dt-blink 0.5s 3;
+            }
+            @keyframes dt-blink {
+                50% {
+                    background: #ffd95e;
+                }
+            }
+            .dt-top {
+                float: right;
+                border: 0;
+                background: none;
+                color: var(--dt-accent);
+                cursor: pointer;
+                font-weight: 700;
+                padding: 8px 0;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .dt-row {
+                    animation: none !important;
+                }
+            }
+            /* sticky header: set --dt-top if something else is fixed at the top of the page */
+            .dt-head {
+                position: sticky;
+                top: var(--dt-top, 0px);
+                z-index: 2;
+            }
+            /* rounded corners (no overflow:hidden, which would stop the header sticking) */
+            .dt [role="table"] {
+                border-radius: 14px;
+            }
+            .dt-head {
+                border-radius: 12px 12px 0 0;
+            }
+            .dt-row:last-child {
+                border-radius: 0 0 12px 12px;
+            }
+            .dt-chip {
+                border-radius: 20px;
+            }
+            .dt-title small {
+                border-radius: 20px;
+            }
+            /* small screens: every record is a tappable flex card */
+            @media (max-width: 700px) {
+                .dt-head,
+                .dt-index,
+                .dt-top {
+                    display: none;
+                }
+                .dt [role="table"] {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    border: 0;
+                    background: none;
+                }
+                .dt-row,
+                .dt-row:last-child {
+                    flex: 1 0 140px;
+                    flex-direction: column;
+                    min-width: auto;
+                    background: #fff;
+                    cursor: pointer;
+                    border: 2px solid var(--dt-line);
+                    border-radius: 14px;
+                    padding: 12px 0;
+                    -webkit-tap-highlight-color: transparent;
+                }
+                .dt-row:not(.dt-head):hover {
+                    background: #fff;
+                    border-color: var(--dt-accent);
+                }
+                .dt-row:active {
+                    transform: scale(0.97);
+                }
+                .dt-row:focus-visible {
+                    outline: 3px solid var(--dt-accent);
+                    outline-offset: 2px;
+                }
+                .dt-cell,
+                .dt-cell.dt-num,
+                .dt-cell.dt-keycol {
+                    display: none;
+                    flex: none;
+                    min-width: 0;
+                    padding: 2px 14px;
+                    text-align: left;
+                }
+                .dt-cell + .dt-cell {
+                    border-left: 0;
+                }
+                .dt-cell.dt-num {
+                    display: block;
+                    font-size: 0.8rem;
+                }
+                .dt-cell.dt-keycol {
+                    display: block;
+                    font-size: 1.15rem;
+                    white-space: nowrap;
+                    overflow-wrap: normal;
+                }
+                .dt-row.dt-open,
+                .dt-row.dt-open:hover {
+                    flex-basis: 100%;
+                    background: var(--dt-soft);
+                    border-color: var(--dt-accent);
+                }
+                .dt-open .dt-cell {
+                    display: block;
+                    padding-top: 6px;
+                }
+                .dt-open .dt-cell:not(.dt-num):not(.dt-keycol)::before {
+                    content: attr(data-label);
+                    display: block;
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    color: #5c6762;
+                }
+            }
+            /* word inside a sentence: plain bold blue, no background */
+            .dt-cell:not(.dt-keycol) mark {
+                background: none;
+                color: #1d4ed8;
+                padding: 0;
+            }
+            /* ===== end DataTable ===== */
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <div style="text-align: center">
+                <h1>300 Personality Words</h1>
+            </div>
+            <div class="controls">
+                <select id="category" aria-label="Category"></select>
+                <input id="search" type="search" placeholder="Search in selected category..." aria-label="Search" />
+            </div>
+            <main id="content"></main>
+            <p id="empty" hidden>No matching words.</p>
+        </div>
+
+        <script>
+            /* ===================== 1. TABLE DATA (edit only this) ===================== */
+            const CATEGORIES = [
+                {
+                    part: 1,
+                    title: "Kind & Caring",
+                    words: [
+                        { no: 1, word: "kind", meaning: "nice and helpful to others", example: "She is kind to every animal she meets." },
+                        { no: 2, word: "caring", meaning: "shows love and concern", example: "My caring sister made me soup." },
+                        { no: 3, word: "generous", meaning: "happy to give and share", example: "He is generous with his time." },
+                        { no: 4, word: "thoughtful", meaning: "thinks about others' feelings", example: "It was thoughtful of you to call." },
+                        { no: 5, word: "gentle", meaning: "soft and calm in manner", example: "Grandpa is gentle with the baby." },
+                        { no: 6, word: "warm-hearted", meaning: "kind and loving", example: "Our warm-hearted neighbour helps everyone." },
+                        { no: 7, word: "compassionate", meaning: "feels for people who suffer", example: "The compassionate nurse held her hand." },
+                        { no: 8, word: "considerate", meaning: "careful not to upset others", example: "He's considerate and keeps the music low." },
+                        { no: 9, word: "helpful", meaning: "ready to help", example: "The shop assistant was very helpful." },
+                        { no: 10, word: "friendly", meaning: "pleasant and easy to talk to", example: "Our new teacher is very friendly." },
+                        { no: 11, word: "sweet", meaning: "lovely and kind", example: "What a sweet little girl!" },
+                        { no: 12, word: "loving", meaning: "shows a lot of love", example: "She has loving parents." },
+                        { no: 13, word: "affectionate", meaning: "shows love openly", example: "Our dog is very affectionate." },
+                        { no: 14, word: "sympathetic", meaning: "understands others' problems", example: "My boss was sympathetic when I was ill." },
+                        { no: 15, word: "understanding", meaning: "patient and accepting", example: "Thank you for being so understanding." },
+                        { no: 16, word: "selfless", meaning: "puts others first", example: "Mothers are often selfless." },
+                        { no: 17, word: "humble", meaning: "does not show off", example: "Despite his success, he is humble." },
+                        { no: 18, word: "polite", meaning: "has good manners", example: "Always be polite to waiters." },
+                        { no: 19, word: "respectful", meaning: "treats others with respect", example: "The students are respectful to elders." },
+                        { no: 20, word: "forgiving", meaning: "forgives easily", example: "She is forgiving and never holds grudges." },
+                        { no: 21, word: "tender", meaning: "gentle and loving", example: "He is tender with his children." },
+                        { no: 22, word: "big-hearted", meaning: "very kind and generous", example: "Our big-hearted uncle paid for everyone." },
+                        { no: 23, word: "supportive", meaning: "encourages and helps", example: "My friends are very supportive." },
+                        { no: 24, word: "charitable", meaning: "gives to people in need", example: "She is charitable and gives every month." },
+                        { no: 25, word: "good-natured", meaning: "kind and easy-going", example: "He's good-natured and rarely angry." },
+                    ],
+                },
+                {
+                    part: 2,
+                    title: "Hardworking & Responsible",
+                    words: [
+                        {
+                            no: 26,
+                            word: "hardworking",
+                            meaning: "puts a lot of effort into work",
+                            example: "Ben is the most hardworking boy in class.",
+                        },
+                        { no: 27, word: "diligent", meaning: "works carefully and steadily", example: "She is a diligent student." },
+                        { no: 28, word: "industrious", meaning: "always busy working", example: "Ants are small but industrious." },
+                        {
+                            no: 29,
+                            word: "responsible",
+                            meaning: "can be trusted to do the right thing",
+                            example: "He is responsible for his little brother.",
+                        },
+                        { no: 30, word: "reliable", meaning: "you can count on them", example: "Sara is reliable; she never lets us down." },
+                        { no: 31, word: "dependable", meaning: "always there when needed", example: "A dependable friend is rare." },
+                        { no: 32, word: "punctual", meaning: "always on time", example: "Our teacher is very punctual." },
+                        { no: 33, word: "organised", meaning: "keeps things neat and planned", example: "She is organised and never loses notes." },
+                        { no: 34, word: "disciplined", meaning: "follows rules and routines", example: "Athletes need to be disciplined." },
+                        { no: 35, word: "determined", meaning: "won't give up", example: "He is determined to pass the test." },
+                        { no: 36, word: "dedicated", meaning: "gives full time and effort", example: "She is a dedicated nurse." },
+                        { no: 37, word: "committed", meaning: "fully loyal to a task", example: "Our coach is committed to the team." },
+                        { no: 38, word: "focused", meaning: "pays full attention", example: "Stay focused during exams." },
+                        { no: 39, word: "ambitious", meaning: "wants to be very successful", example: "Mia is ambitious and wants her own company." },
+                        { no: 40, word: "motivated", meaning: "has a strong reason to act", example: "He's motivated to learn English." },
+                        {
+                            no: 41,
+                            word: "self-motivated",
+                            meaning: "works hard without being pushed",
+                            example: "Good freelancers are self-motivated.",
+                        },
+                        { no: 42, word: "persistent", meaning: "keeps trying again and again", example: "Be persistent and you will succeed." },
+                        { no: 43, word: "patient", meaning: "can wait calmly", example: "A good teacher is patient." },
+                        { no: 44, word: "careful", meaning: "avoids mistakes or danger", example: "Be careful when you cross the road." },
+                        { no: 45, word: "thorough", meaning: "checks every detail", example: "The doctor was very thorough." },
+                        { no: 46, word: "meticulous", meaning: "extremely careful with details", example: "He is meticulous about his work." },
+                        { no: 47, word: "methodical", meaning: "does things step by step", example: "She is methodical when she studies." },
+                        { no: 48, word: "efficient", meaning: "works well without wasting time", example: "Our new manager is very efficient." },
+                        { no: 49, word: "proactive", meaning: "acts before problems happen", example: "Be proactive and plan ahead." },
+                        { no: 50, word: "tireless", meaning: "never seems to get tired", example: "My mother is a tireless worker." },
+                    ],
+                },
+                {
+                    part: 3,
+                    title: "Smart & Clever",
+                    words: [
+                        { no: 51, word: "intelligent", meaning: "able to learn and think well", example: "Dolphins are intelligent animals." },
+                        { no: 52, word: "clever", meaning: "quick to learn and understand", example: "What a clever idea!" },
+                        { no: 53, word: "smart", meaning: "intelligent and sharp", example: "She's smart enough to solve it." },
+                        { no: 54, word: "bright", meaning: "quick to learn", example: "Anna is a bright student." },
+                        { no: 55, word: "brilliant", meaning: "extremely clever", example: "He is a brilliant scientist." },
+                        { no: 56, word: "wise", meaning: "has good judgement from experience", example: "My grandmother is very wise." },
+                        { no: 57, word: "sharp", meaning: "notices and understands quickly", example: "She has a sharp mind." },
+                        { no: 58, word: "quick-witted", meaning: "thinks and replies fast", example: "The quick-witted host made us laugh." },
+                        { no: 59, word: "witty", meaning: "clever and funny with words", example: "His speech was witty and short." },
+                        { no: 60, word: "creative", meaning: "has new and original ideas", example: "Our art teacher is very creative." },
+                        { no: 61, word: "imaginative", meaning: "can picture new things", example: "Children are very imaginative." },
+                        { no: 62, word: "inventive", meaning: "good at creating new things", example: "The inventive boy built a robot." },
+                        { no: 63, word: "curious", meaning: "eager to learn and know", example: "Curious kids ask lots of questions." },
+                        { no: 64, word: "talented", meaning: "has a natural ability", example: "She is a talented singer." },
+                        { no: 65, word: "gifted", meaning: "has a special natural talent", example: "He is a gifted pianist." },
+                        { no: 66, word: "skilful", meaning: "good at doing something", example: "He is a skilful driver." },
+                        { no: 67, word: "artistic", meaning: "good at art or design", example: "My sister is very artistic." },
+                        { no: 68, word: "resourceful", meaning: "finds clever ways to solve problems", example: "She is resourceful in a crisis." },
+                        { no: 69, word: "logical", meaning: "thinks in a clear, sensible way", example: "He gave a logical answer." },
+                        { no: 70, word: "analytical", meaning: "studies things in detail", example: "Engineers need an analytical mind." },
+                        { no: 71, word: "observant", meaning: "notices small things", example: "An observant child saw the mistake." },
+                        { no: 72, word: "knowledgeable", meaning: "knows a lot", example: "Our guide was very knowledgeable." },
+                        { no: 73, word: "insightful", meaning: "understands things deeply", example: "She made an insightful comment." },
+                        { no: 74, word: "sensible", meaning: "makes good, practical choices", example: "It was sensible to take an umbrella." },
+                        { no: 75, word: "open-minded", meaning: "willing to accept new ideas", example: "Be open-minded about other cultures." },
+                    ],
+                },
+                {
+                    part: 4,
+                    title: "Brave & Confident",
+                    words: [
+                        { no: 76, word: "brave", meaning: "ready to face danger", example: "The brave girl saved the puppy." },
+                        { no: 77, word: "courageous", meaning: "very brave", example: "The courageous firefighter ran inside." },
+                        { no: 78, word: "bold", meaning: "not afraid to take risks", example: "She made a bold decision." },
+                        { no: 79, word: "fearless", meaning: "has no fear", example: "The climber was fearless." },
+                        { no: 80, word: "daring", meaning: "willing to try risky things", example: "He's a daring skateboarder." },
+                        {
+                            no: 81,
+                            word: "adventurous",
+                            meaning: "loves new and exciting things",
+                            example: "Adventurous travellers love the mountains.",
+                        },
+                        { no: 82, word: "confident", meaning: "believes in themselves", example: "She is confident on stage." },
+                        { no: 83, word: "self-assured", meaning: "calm and sure of themselves", example: "He gave a self-assured speech." },
+                        { no: 84, word: "assertive", meaning: "says what they want clearly", example: "Be assertive in meetings." },
+                        { no: 85, word: "strong-willed", meaning: "very determined", example: "My daughter is strong-willed." },
+                        { no: 86, word: "independent", meaning: "doesn't need others' help", example: "She is independent and lives alone." },
+                        { no: 87, word: "decisive", meaning: "makes decisions quickly", example: "A good leader is decisive." },
+                        { no: 88, word: "heroic", meaning: "very brave, like a hero", example: "It was a heroic rescue." },
+                        { no: 89, word: "valiant", meaning: "showing great courage", example: "The team made a valiant effort." },
+                        { no: 90, word: "gutsy", meaning: "brave and determined", example: "That was a gutsy move." },
+                        { no: 91, word: "outspoken", meaning: "says opinions openly", example: "She is outspoken about her rights." },
+                        { no: 92, word: "positive", meaning: "hopeful and confident", example: "Stay positive and keep going." },
+                        { no: 93, word: "optimistic", meaning: "expects good things to happen", example: "He is optimistic about the future." },
+                        { no: 94, word: "enthusiastic", meaning: "full of excitement", example: "The students were enthusiastic." },
+                        { no: 95, word: "energetic", meaning: "full of energy", example: "Our energetic coach never stops." },
+                        { no: 96, word: "dynamic", meaning: "full of energy and new ideas", example: "She is a dynamic leader." },
+                        { no: 97, word: "passionate", meaning: "has strong feelings for something", example: "He is passionate about music." },
+                        { no: 98, word: "resilient", meaning: "recovers quickly from problems", example: "Children are often resilient." },
+                        { no: 99, word: "tough", meaning: "strong and not easily hurt", example: "My grandfather is tough." },
+                        { no: 100, word: "spirited", meaning: "lively and determined", example: "The team gave a spirited performance." },
+                    ],
+                },
+                {
+                    part: 5,
+                    title: "Fun & Friendly",
+                    words: [
+                        { no: 101, word: "funny", meaning: "makes people laugh", example: "My uncle is really funny." },
+                        { no: 102, word: "humorous", meaning: "full of humour", example: "He told a humorous story." },
+                        { no: 103, word: "cheerful", meaning: "happy and positive", example: "She is always cheerful in the morning." },
+                        { no: 104, word: "jolly", meaning: "happy and friendly", example: "The jolly shopkeeper greeted us." },
+                        { no: 105, word: "playful", meaning: "likes to have fun", example: "Our playful puppy loves games." },
+                        { no: 106, word: "lively", meaning: "full of life and energy", example: "It was a lively party." },
+                        { no: 107, word: "bubbly", meaning: "lively and cheerful", example: "Her bubbly nature makes friends fast." },
+                        { no: 108, word: "outgoing", meaning: "friendly and likes meeting people", example: "My brother is very outgoing." },
+                        { no: 109, word: "sociable", meaning: "enjoys being with others", example: "She is sociable and loves parties." },
+                        { no: 110, word: "extroverted", meaning: "gets energy from people", example: "Extroverted people enjoy crowds." },
+                        { no: 111, word: "chatty", meaning: "likes to talk in a friendly way", example: "The chatty driver told us stories." },
+                        { no: 112, word: "talkative", meaning: "talks a lot", example: "The talkative boy never stops." },
+                        { no: 113, word: "charming", meaning: "pleasant and attractive", example: "He has a charming smile." },
+                        { no: 114, word: "likeable", meaning: "easy to like", example: "Our new neighbour is very likeable." },
+                        { no: 115, word: "fun-loving", meaning: "enjoys having a good time", example: "She's a fun-loving girl." },
+                        { no: 116, word: "entertaining", meaning: "keeps people amused", example: "The magician was very entertaining." },
+                        { no: 117, word: "amusing", meaning: "makes people smile", example: "That was an amusing joke." },
+                        { no: 118, word: "light-hearted", meaning: "cheerful and not serious", example: "It was a light-hearted chat." },
+                        { no: 119, word: "sunny", meaning: "bright and happy in nature", example: "She has a sunny personality." },
+                        { no: 120, word: "warm", meaning: "friendly and kind", example: "They gave us a warm welcome." },
+                        { no: 121, word: "welcoming", meaning: "makes guests feel at home", example: "Our hosts were very welcoming." },
+                        { no: 122, word: "approachable", meaning: "easy to talk to", example: "Our principal is approachable." },
+                        { no: 123, word: "hospitable", meaning: "kind and generous to guests", example: "The villagers were very hospitable." },
+                        { no: 124, word: "cheeky", meaning: "a little rude in a funny way", example: "Don't be cheeky to your teacher." },
+                        { no: 125, word: "chirpy", meaning: "cheerful and lively", example: "You're very chirpy this morning!" },
+                    ],
+                },
+                {
+                    part: 6,
+                    title: "Calm & Easy-going",
+                    words: [
+                        { no: 126, word: "calm", meaning: "not worried or angry", example: "Stay calm and listen." },
+                        { no: 127, word: "easy-going", meaning: "relaxed and not easily upset", example: "My dad is very easy-going." },
+                        { no: 128, word: "relaxed", meaning: "free from worry", example: "She seemed relaxed before the exam." },
+                        { no: 129, word: "laid-back", meaning: "very relaxed and casual", example: "He has a laid-back attitude." },
+                        { no: 130, word: "peaceful", meaning: "quiet and calm", example: "Grandma has a peaceful nature." },
+                        { no: 131, word: "composed", meaning: "calm and in control", example: "She stayed composed in the interview." },
+                        { no: 132, word: "level-headed", meaning: "calm and sensible", example: "We need a level-headed leader." },
+                        { no: 133, word: "cool-headed", meaning: "stays calm in trouble", example: "The cool-headed pilot landed safely." },
+                        { no: 134, word: "even-tempered", meaning: "rarely gets angry", example: "Our even-tempered teacher never shouts." },
+                        { no: 135, word: "mild", meaning: "gentle and not harsh", example: "He is a mild man." },
+                        { no: 136, word: "mellow", meaning: "relaxed and pleasant", example: "He's grown mellow with age." },
+                        { no: 137, word: "serene", meaning: "very calm and peaceful", example: "She had a serene smile." },
+                        { no: 138, word: "placid", meaning: "calm and not easily excited", example: "Our placid cat sleeps all day." },
+                        { no: 139, word: "unflappable", meaning: "never panics", example: "The unflappable nurse handled everything." },
+                        { no: 140, word: "steady", meaning: "calm and dependable", example: "He has a steady character." },
+                        { no: 141, word: "balanced", meaning: "calm and sensible", example: "She has a balanced view of life." },
+                        { no: 142, word: "grounded", meaning: "sensible and realistic", example: "Despite fame, he stays grounded." },
+                        { no: 143, word: "down-to-earth", meaning: "practical and simple", example: "She's rich but very down-to-earth." },
+                        { no: 144, word: "flexible", meaning: "can change plans easily", example: "Be flexible when travelling." },
+                        { no: 145, word: "adaptable", meaning: "adjusts to new situations", example: "Kids are very adaptable." },
+                        { no: 146, word: "tolerant", meaning: "accepts different views", example: "We must be tolerant of others." },
+                        { no: 147, word: "accepting", meaning: "accepts people as they are", example: "Her family is very accepting." },
+                        { no: 148, word: "content", meaning: "happy with what they have", example: "He is content with a simple life." },
+                        { no: 149, word: "mature", meaning: "behaves like a sensible adult", example: "She is mature for her age." },
+                        {
+                            no: 150,
+                            word: "self-controlled",
+                            meaning: "controls feelings and actions",
+                            example: "A self-controlled player avoids fights.",
+                        },
+                    ],
+                },
+                {
+                    part: 7,
+                    title: "Honest & Trustworthy",
+                    words: [
+                        { no: 151, word: "honest", meaning: "tells the truth", example: "An honest boy returned the wallet." },
+                        { no: 152, word: "truthful", meaning: "always says what is true", example: "Please be truthful with me." },
+                        { no: 153, word: "trustworthy", meaning: "can be trusted", example: "She is a trustworthy friend." },
+                        { no: 154, word: "loyal", meaning: "always supports you", example: "Dogs are loyal pets." },
+                        { no: 155, word: "faithful", meaning: "stays loyal over time", example: "He's a faithful friend." },
+                        { no: 156, word: "devoted", meaning: "gives great love and loyalty", example: "She is a devoted mother." },
+                        { no: 157, word: "sincere", meaning: "means what they say", example: "Please accept my sincere apology." },
+                        { no: 158, word: "genuine", meaning: "real and honest", example: "He is a genuine person." },
+                        { no: 159, word: "true", meaning: "loyal and real", example: "A true friend stays with you." },
+                        { no: 160, word: "fair", meaning: "treats everyone equally", example: "Our teacher is fair to everyone." },
+                        { no: 161, word: "fair-minded", meaning: "judges without bias", example: "We need a fair-minded referee." },
+                        { no: 162, word: "just", meaning: "morally right and fair", example: "He is a just ruler." },
+                        { no: 163, word: "principled", meaning: "follows strong moral rules", example: "She is principled and never cheats." },
+                        { no: 164, word: "moral", meaning: "knows right from wrong", example: "He made a moral choice." },
+                        { no: 165, word: "ethical", meaning: "follows good values", example: "She is an ethical businesswoman." },
+                        { no: 166, word: "honourable", meaning: "honest and deserving respect", example: "He is an honourable man." },
+                        { no: 167, word: "decent", meaning: "good and respectable", example: "They are decent people." },
+                        { no: 168, word: "upright", meaning: "honest and moral", example: "An upright judge can't be bribed." },
+                        { no: 169, word: "straightforward", meaning: "honest and easy to understand", example: "He gave a straightforward answer." },
+                        { no: 170, word: "frank", meaning: "says honestly what they think", example: "To be frank, I don't like it." },
+                        { no: 171, word: "candid", meaning: "open and honest", example: "She was candid about her mistakes." },
+                        { no: 172, word: "direct", meaning: "says things clearly", example: "Be direct and say what you mean." },
+                        { no: 173, word: "open", meaning: "shares thoughts freely", example: "He is very open about his feelings." },
+                        { no: 174, word: "modest", meaning: "doesn't boast", example: "She is modest about her success." },
+                        { no: 175, word: "dutiful", meaning: "does what they should", example: "He is a dutiful son." },
+                    ],
+                },
+                {
+                    part: 8,
+                    title: "Shy & Quiet",
+                    words: [
+                        { no: 176, word: "shy", meaning: "nervous around other people", example: "The shy boy hid behind his mom." },
+                        { no: 177, word: "quiet", meaning: "doesn't talk much", example: "She is quiet but very kind." },
+                        { no: 178, word: "timid", meaning: "easily scared", example: "The timid girl wouldn't speak." },
+                        { no: 179, word: "reserved", meaning: "keeps feelings to themselves", example: "He is reserved at first." },
+                        { no: 180, word: "introverted", meaning: "prefers quiet time alone", example: "Introverted people enjoy reading." },
+                        { no: 181, word: "private", meaning: "keeps personal life secret", example: "She is a very private person." },
+                        { no: 182, word: "bashful", meaning: "shy and easily embarrassed", example: "He gave a bashful smile." },
+                        { no: 183, word: "coy", meaning: "pretends to be shy", example: "She gave a coy reply." },
+                        { no: 184, word: "soft-spoken", meaning: "speaks gently and quietly", example: "Our soft-spoken teacher is loved." },
+                        { no: 185, word: "self-conscious", meaning: "worried about how they look", example: "She feels self-conscious in photos." },
+                        { no: 186, word: "awkward", meaning: "uncomfortable in social situations", example: "I felt awkward at the party." },
+                        { no: 187, word: "nervous", meaning: "easily worried", example: "He gets nervous before tests." },
+                        { no: 188, word: "anxious", meaning: "worried about what may happen", example: "She's anxious about her results." },
+                        { no: 189, word: "insecure", meaning: "not confident about themselves", example: "Teenagers can feel insecure." },
+                        { no: 190, word: "cautious", meaning: "careful to avoid risks", example: "He is cautious with money." },
+                        { no: 191, word: "hesitant", meaning: "slow to act or speak", example: "She was hesitant to ask." },
+                        { no: 192, word: "wary", meaning: "careful and a little suspicious", example: "Be wary of strangers online." },
+                        { no: 193, word: "withdrawn", meaning: "quiet and keeps away from others", example: "He became withdrawn after moving." },
+                        { no: 194, word: "meek", meaning: "quiet and does as told", example: "The meek boy never argues." },
+                        { no: 195, word: "retiring", meaning: "prefers not to be noticed", example: "She is a quiet, retiring person." },
+                        { no: 196, word: "sensitive", meaning: "easily hurt or upset", example: "He is sensitive to criticism." },
+                        { no: 197, word: "serious", meaning: "thoughtful and not joking", example: "She is serious about her studies." },
+                        { no: 198, word: "dreamy", meaning: "often lost in thought", example: "The dreamy girl stared out the window." },
+                        { no: 199, word: "tongue-tied", meaning: "too shy to speak", example: "I was tongue-tied in front of her." },
+                        { no: 200, word: "unassuming", meaning: "modest and doesn't seek attention", example: "He is a kind, unassuming man." },
+                    ],
+                },
+                {
+                    part: 9,
+                    title: "Rude & Unkind",
+                    words: [
+                        { no: 201, word: "rude", meaning: "not polite", example: "It's rude to interrupt." },
+                        { no: 202, word: "unkind", meaning: "not nice to others", example: "That was an unkind comment." },
+                        { no: 203, word: "mean", meaning: "unkind on purpose", example: "Don't be mean to your sister." },
+                        { no: 204, word: "cruel", meaning: "enjoys hurting others", example: "It's cruel to hurt animals." },
+                        { no: 205, word: "harsh", meaning: "strict and unkind", example: "The boss gave harsh feedback." },
+                        { no: 206, word: "nasty", meaning: "very unpleasant", example: "He made a nasty remark." },
+                        { no: 207, word: "impolite", meaning: "lacking good manners", example: "It's impolite to stare." },
+                        { no: 208, word: "disrespectful", meaning: "shows no respect", example: "Don't be disrespectful to elders." },
+                        { no: 209, word: "insulting", meaning: "says hurtful things", example: "His words were insulting." },
+                        { no: 210, word: "offensive", meaning: "upsets or hurts people", example: "That joke was offensive." },
+                        { no: 211, word: "sarcastic", meaning: "says the opposite to mock", example: "Stop being so sarcastic." },
+                        { no: 212, word: "bossy", meaning: "always tells others what to do", example: "My older sister is bossy." },
+                        { no: 213, word: "aggressive", meaning: "ready to fight or attack", example: "The dog was aggressive." },
+                        { no: 214, word: "hostile", meaning: "very unfriendly", example: "The crowd was hostile." },
+                        { no: 215, word: "cold", meaning: "shows no warmth", example: "Her reply was cold." },
+                        { no: 216, word: "unfriendly", meaning: "not friendly", example: "The receptionist was unfriendly." },
+                        { no: 217, word: "heartless", meaning: "has no pity", example: "It was heartless to leave the kitten." },
+                        { no: 218, word: "spiteful", meaning: "wants to hurt or upset", example: "She made a spiteful comment." },
+                        { no: 219, word: "malicious", meaning: "means to cause harm", example: "He spread malicious rumours." },
+                        { no: 220, word: "tactless", meaning: "says hurtful things carelessly", example: "That was a tactless question." },
+                        { no: 221, word: "insensitive", meaning: "doesn't notice others' feelings", example: "His joke was insensitive." },
+                        {
+                            no: 222,
+                            word: "thoughtless",
+                            meaning: "doesn't think about others",
+                            example: "It was thoughtless to forget her birthday.",
+                        },
+                        { no: 223, word: "inconsiderate", meaning: "ignores others' needs", example: "Loud music at night is inconsiderate." },
+                        { no: 224, word: "abrupt", meaning: "short and a bit rude", example: "Her reply was abrupt." },
+                        { no: 225, word: "curt", meaning: "uses very few, cold words", example: "He gave a curt answer." },
+                    ],
+                },
+                {
+                    part: 10,
+                    title: "Lazy & Careless",
+                    words: [
+                        { no: 226, word: "lazy", meaning: "doesn't want to work", example: "Don't be lazy; finish your homework." },
+                        { no: 227, word: "idle", meaning: "not working or busy", example: "He spent the day idle." },
+                        { no: 228, word: "slack", meaning: "not careful or hardworking", example: "The team got slack after winning." },
+                        { no: 229, word: "lethargic", meaning: "tired with no energy", example: "I feel lethargic in the heat." },
+                        { no: 230, word: "sluggish", meaning: "slow and lacking energy", example: "I feel sluggish after lunch." },
+                        { no: 231, word: "unmotivated", meaning: "has no wish to try", example: "He seems unmotivated at school." },
+                        { no: 232, word: "half-hearted", meaning: "without real effort", example: "It was a half-hearted attempt." },
+                        { no: 233, word: "careless", meaning: "doesn't take care", example: "A careless driver caused the crash." },
+                        { no: 234, word: "sloppy", meaning: "messy and careless", example: "His handwriting is sloppy." },
+                        { no: 235, word: "messy", meaning: "untidy", example: "My brother is very messy." },
+                        { no: 236, word: "disorganised", meaning: "badly planned and untidy", example: "She is disorganised and always late." },
+                        { no: 237, word: "forgetful", meaning: "often forgets things", example: "Grandpa is getting forgetful." },
+                        {
+                            no: 238,
+                            word: "absent-minded",
+                            meaning: "often forgets small things",
+                            example: "The absent-minded professor lost his keys.",
+                        },
+                        { no: 239, word: "scatterbrained", meaning: "can't stay organised", example: "I'm so scatterbrained this week!" },
+                        { no: 240, word: "clumsy", meaning: "often drops or breaks things", example: "I'm clumsy in the kitchen." },
+                        { no: 241, word: "inattentive", meaning: "doesn't pay attention", example: "The inattentive student missed the point." },
+                        { no: 242, word: "distracted", meaning: "can't focus", example: "He was distracted by his phone." },
+                        { no: 243, word: "unfocused", meaning: "lacks clear focus", example: "My mind feels unfocused today." },
+                        { no: 244, word: "irresponsible", meaning: "can't be trusted with duties", example: "It's irresponsible to drive fast." },
+                        { no: 245, word: "unreliable", meaning: "can't be depended on", example: "He is unreliable and often late." },
+                        { no: 246, word: "unpunctual", meaning: "often late", example: "Unpunctual staff annoy the boss." },
+                        { no: 247, word: "negligent", meaning: "fails to take proper care", example: "The negligent guard fell asleep." },
+                        { no: 248, word: "reckless", meaning: "doesn't think about danger", example: "Reckless driving is dangerous." },
+                        { no: 249, word: "impulsive", meaning: "acts without thinking", example: "She made an impulsive purchase." },
+                        { no: 250, word: "hasty", meaning: "does things too quickly", example: "Don't make a hasty decision." },
+                    ],
+                },
+                {
+                    part: 11,
+                    title: "Proud & Selfish",
+                    words: [
+                        { no: 251, word: "proud", meaning: "thinks highly of themselves", example: "He's too proud to say sorry." },
+                        {
+                            no: 252,
+                            word: "arrogant",
+                            meaning: "thinks they are better than others",
+                            example: "The arrogant player ignored his team.",
+                        },
+                        { no: 253, word: "vain", meaning: "too interested in their looks", example: "She is vain about her hair." },
+                        { no: 254, word: "conceited", meaning: "too proud of themselves", example: "He's conceited about his marks." },
+                        { no: 255, word: "big-headed", meaning: "thinks they are too important", example: "Success made him big-headed." },
+                        { no: 256, word: "boastful", meaning: "talks too proudly about themselves", example: "Don't be boastful about your wins." },
+                        { no: 257, word: "snobbish", meaning: "looks down on others", example: "The snobbish guest ignored us." },
+                        { no: 258, word: "pompous", meaning: "acts very self-important", example: "The pompous man spoke for an hour." },
+                        { no: 259, word: "self-centred", meaning: "thinks only about themselves", example: "A self-centred friend never listens." },
+                        { no: 260, word: "selfish", meaning: "cares only about themselves", example: "It's selfish not to share." },
+                        { no: 261, word: "greedy", meaning: "wants more than needed", example: "Don't be greedy; leave some cake." },
+                        { no: 262, word: "stingy", meaning: "doesn't like spending or sharing", example: "He's too stingy to buy a gift." },
+                        { no: 263, word: "jealous", meaning: "upset about what others have", example: "She was jealous of her friend's phone." },
+                        { no: 264, word: "envious", meaning: "wants what others have", example: "I'm envious of your holiday." },
+                        { no: 265, word: "possessive", meaning: "wants someone all to themselves", example: "He is possessive about his toys." },
+                        { no: 266, word: "spoilt", meaning: "used to getting everything", example: "The spoilt child cried for sweets." },
+                        { no: 267, word: "demanding", meaning: "expects too much from others", example: "My boss is very demanding." },
+                        { no: 268, word: "entitled", meaning: "expects special treatment", example: "He acts entitled at work." },
+                        { no: 269, word: "pushy", meaning: "forces their wishes on others", example: "The pushy salesman wouldn't leave." },
+                        { no: 270, word: "controlling", meaning: "wants power over others", example: "She has a controlling partner." },
+                        { no: 271, word: "manipulative", meaning: "tricks people to get what they want", example: "Be careful; he's manipulative." },
+                        { no: 272, word: "dishonest", meaning: "doesn't tell the truth", example: "A dishonest shopkeeper cheated us." },
+                        { no: 273, word: "deceitful", meaning: "hides the truth to trick people", example: "It was a deceitful plan." },
+                        { no: 274, word: "two-faced", meaning: "says one thing, does another", example: "Don't trust that two-faced man." },
+                        { no: 275, word: "cunning", meaning: "clever in a tricky way", example: "The cunning thief escaped." },
+                    ],
+                },
+                {
+                    part: 12,
+                    title: "Moody & Difficult",
+                    words: [
+                        { no: 276, word: "moody", meaning: "mood changes often", example: "Teenagers can be moody." },
+                        { no: 277, word: "grumpy", meaning: "easily annoyed", example: "Dad is grumpy before coffee." },
+                        { no: 278, word: "bad-tempered", meaning: "gets angry easily", example: "The bad-tempered man shouted." },
+                        { no: 279, word: "short-tempered", meaning: "loses temper quickly", example: "Our short-tempered coach yells a lot." },
+                        { no: 280, word: "hot-headed", meaning: "acts angrily without thinking", example: "The hot-headed player got a red card." },
+                        { no: 281, word: "irritable", meaning: "easily annoyed", example: "I get irritable when hungry." },
+                        { no: 282, word: "touchy", meaning: "easily upset", example: "He's touchy about his weight." },
+                        { no: 283, word: "sulky", meaning: "silent and annoyed", example: "The sulky child wouldn't talk." },
+                        { no: 284, word: "bitter", meaning: "angry about the past", example: "She is still bitter about losing the job." },
+                        { no: 285, word: "negative", meaning: "always sees the bad side", example: "Don't be so negative!" },
+                        { no: 286, word: "pessimistic", meaning: "expects bad things", example: "He's pessimistic about the match." },
+                        { no: 287, word: "gloomy", meaning: "sad and without hope", example: "Why are you so gloomy today?" },
+                        { no: 288, word: "stubborn", meaning: "won't change their mind", example: "My grandpa is very stubborn." },
+                        { no: 289, word: "obstinate", meaning: "refuses to change", example: "The obstinate child refused to eat." },
+                        { no: 290, word: "fussy", meaning: "hard to please", example: "He's fussy about food." },
+                        { no: 291, word: "picky", meaning: "very choosy", example: "My son is a picky eater." },
+                        { no: 292, word: "critical", meaning: "finds fault easily", example: "She is critical of everything I do." },
+                        { no: 293, word: "impatient", meaning: "can't wait calmly", example: "Don't be impatient in the queue." },
+                        { no: 294, word: "nosy", meaning: "too interested in others' business", example: "Our nosy neighbour watches everyone." },
+                        { no: 295, word: "argumentative", meaning: "likes to argue", example: "He's argumentative at dinner." },
+                        { no: 296, word: "unpredictable", meaning: "you can't guess what they'll do", example: "Her moods are unpredictable." },
+                        { no: 297, word: "dramatic", meaning: "overreacts to small things", example: "Don't be so dramatic!" },
+                        { no: 298, word: "clingy", meaning: "depends on someone too much", example: "The clingy toddler won't let go." },
+                        { no: 299, word: "whiny", meaning: "complains in an annoying way", example: "The whiny child wanted sweets." },
+                        { no: 300, word: "difficult", meaning: "hard to deal with", example: "The customer was very difficult." },
+                    ],
+                },
+            ];
+
+            /* ===================== 2. REUSABLE TABLE COMPONENT ===================== */
+            /**
+             * DataTable(container, rows, options) adds one table to the container.
+             *   rows      : array of objects. Columns and headings come from the keys.
+             *   title     : heading above the table (optional)
+             *   highlight : key whose value is highlighted in every text column (optional)
+             */
+            function DataTable(container, rows, { title = "", highlight = "" } = {}) {
+                if (!rows.length) return;
+                const keys = Object.keys(rows[0]);
+                const esc = (v) =>
+                    String(v ?? "")
+                        .replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;")
+                        .replace(/"/g, "&quot;");
+                const label = (k) => (k === "no" ? "No." : k[0].toUpperCase() + k.slice(1));
+
+                // Number columns stay narrow; text columns share space by average length
+                const isNum = (k) => rows.every((r) => typeof r[k] === "number");
+                const grow = (k) => Math.max(8, rows.reduce((s, r) => s + String(r[k] ?? "").length, 0) / rows.length);
+                const cols = keys.map((k) => ({ k, num: isNum(k), grow: grow(k) }));
+
+                const mark = (value, term) => {
+                    const text = esc(value);
+                    if (!term) return text;
+                    const safe = esc(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                    return text.replace(new RegExp(`(?<![\\w-])${safe}(?![\\w-])`, "gi"), "<mark>$&</mark>");
+                };
+
+                const cell = (c, content, role = "cell", extra = "") =>
+                    `<div class="dt-cell${c.num ? " dt-num" : ""}${c.k === highlight ? " dt-keycol" : ""}${extra}" role="${role}" data-label="${esc(label(c.k))}" style="--dt-grow:${c.grow}">${content}</div>`;
+
+                const head = cols.map((c) => cell(c, esc(label(c.k)), "columnheader")).join("");
+                const nameKey = highlight || (cols.find((c) => !c.num) || cols[0]).k;
+                const chips = rows.map((r, i) => `<button type="button" class="dt-chip" data-row="${i}">${esc(r[nameKey])}</button>`).join("");
+
+                const body = rows
+                    .map(
+                        (r) =>
+                            `<div class="dt-row" role="row" tabindex="-1">${cols
+                                .map((c) => cell(c, mark(r[c.k], r[highlight]), "cell", c.k === highlight ? " dt-key" : ""))
+                                .join("")}</div>`,
+                    )
+                    .join("");
+
+                container.insertAdjacentHTML(
+                    "beforeend",
+                    `
+    <section class="dt">
+      ${title ? `<h2 class="dt-title">${esc(title)}<small>${rows.length} rows</small></h2>` : ""}
+      <div class="dt-index">${chips}</div>
+      <div role="table"><div class="dt-row dt-head" role="row">${head}</div>${body}</div>
+      <button type="button" class="dt-top">&uarr; Back to words</button>
+    </section>`,
+                );
+
+                // Click a word to jump to its record; works for each table independently
+                const section = container.lastElementChild;
+                const records = section.querySelectorAll(".dt-row:not(.dt-head)");
+                section.addEventListener("click", (e) => {
+                    if (e.target.closest(".dt-top")) {
+                        section.querySelector(".dt-index").scrollIntoView({ behavior: "smooth", block: "center" });
+                        return;
+                    }
+                    const card = e.target.closest(".dt-row:not(.dt-head)");
+                    if (card && DataTable.small.matches) {
+                        DataTable.toggle(card);
+                        return;
+                    }
+                    const chip = e.target.closest(".dt-chip");
+                    if (!chip) return;
+                    const row = records[chip.dataset.row];
+                    records.forEach((x) => x.classList.remove("dt-active"));
+                    void row.offsetWidth; // restart the animation
+                    row.classList.add("dt-active");
+                    row.focus({ preventScroll: true });
+                    row.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+                section.addEventListener("keydown", (e) => {
+                    if (!DataTable.small.matches || (e.key !== "Enter" && e.key !== " ")) return;
+                    if (!e.target.matches(".dt-row")) return;
+                    e.preventDefault();
+                    DataTable.toggle(e.target);
+                });
+                DataTable.setMode(section);
+            }
+
+            // Card mode (small screens): cards can be focused and opened; table mode: plain rows
+            DataTable.small = window.matchMedia("(max-width:700px)");
+            DataTable.toggle = (card) => card.setAttribute("aria-expanded", card.classList.toggle("dt-open"));
+            DataTable.setMode = (section) =>
+                section.querySelectorAll(".dt-row:not(.dt-head)").forEach((row) => {
+                    const small = DataTable.small.matches;
+                    row.setAttribute("role", small ? "button" : "row");
+                    row.tabIndex = small ? 0 : -1;
+                    if (small) row.setAttribute("aria-expanded", row.classList.contains("dt-open"));
+                    else row.removeAttribute("aria-expanded");
+                });
+            DataTable.small.addEventListener("change", () => document.querySelectorAll(".dt").forEach(DataTable.setMode));
+
+            /* ===================== 3. THIS PAGE ===================== */
+            const select = document.getElementById("category");
+            const search = document.getElementById("search");
+            const content = document.getElementById("content");
+
+            const total = CATEGORIES.reduce((n, c) => n + c.words.length, 0);
+            select.add(new Option(`All categories (${total})`, "all"));
+            CATEGORIES.forEach((c) => select.add(new Option(`${c.part}. ${c.title} (${c.words.length})`, c.part)));
+
+            function render() {
+                const q = search.value.trim().toLowerCase();
+                content.innerHTML = "";
+                CATEGORIES.filter((c) => select.value === "all" || select.value == c.part).forEach((c) =>
+                    DataTable(
+                        content,
+                        c.words.filter((w) => Object.values(w).join(" ").toLowerCase().includes(q)),
+                        { title: c.title, highlight: "word" },
+                    ),
+                );
+                document.getElementById("empty").hidden = content.children.length > 0;
+            }
+
+            select.addEventListener("change", () => {
+                render();
+                window.scrollTo(0, 0);
+            });
+            search.addEventListener("input", render);
+            // Keep the table header just below the sticky dropdown and search bar
+            const controls = document.querySelector(".controls");
+            new ResizeObserver(() => document.documentElement.style.setProperty("--dt-top", controls.offsetHeight + "px")).observe(controls);
+
+            select.value = "1";
+            render();
+        </script>
+    </body>
+</html>

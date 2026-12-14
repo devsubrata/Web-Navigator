@@ -5413,6 +5413,16 @@ const TEWS2026 = [
         videoPID: null,
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261207",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261214_tews_up_there_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pnm8xl.jpg",
+        episode: "Episode 261214 / 14 Dec 2026",
+        title: "Up there",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261214_tews_up_there_transcript.pdf"],
+        type: "TEWS",
+        videoPID: null,
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261214",
+    },
 ];
 const LEFTN2024 = [
     {
