@@ -2628,6 +2628,19 @@ const SME2026 = [
         videoPID: "p0prdysc",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/6min/261217_6_minute_english_how_to_enjoy_winter_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0przxbs.jpg",
+        episode: "Episode 261217 / 17 Dec 2026",
+        title: "How to enjoy winter",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261217_6_minute_english_how_to_enjoy_winter_worksheet.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261217_6_minute_english_how_to_enjoy_winter_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0ps7x3p",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261217",
+    },
 ];
 const TEWS2021 = [
     {
@@ -6704,6 +6717,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0ps8w79",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261209",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261216_LEFTN_ultra-processed_foods_not_so_bad_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0ptj52h.jpg",
+        episode: "Episode 261216 / 16 Dec 2026",
+        title: "A healthy diet can include some ultra-processed foods, research suggests ",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261216_LEFTN_ultra-processed_foods_not_so_bad_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0ptjqcc",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261216",
     },
 ];
 

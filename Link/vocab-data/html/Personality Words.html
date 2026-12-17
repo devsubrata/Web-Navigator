@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Personality Words</title>
+        <style>
+            html {
+                font-size: 17.5px;
+            }
+            body {
+                margin: 0;
+                background: #f6f7f5;
+                color: #1d2622;
+                font-family: system-ui, "Segoe UI", sans-serif;
+            }
+            .page {
+                max-width: 1050px;
+                margin: auto;
+                padding: 0 16px 40px;
+            }
+            h1 {
+                margin: 28px 0 12px;
+                padding-bottom: 12px;
+                display: inline-block;
+                border-bottom: 5px solid #0f766e;
+                text-align: center;
+            }
+            .controls {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px 0;
+                background: #f6f7f5;
+            }
+            .controls > * {
+                box-sizing: border-box;
+                min-width: 0;
+                max-width: 100%;
+                font: inherit;
+                padding: 11px 14px;
+                border: 2px solid #1d2622;
+                border-radius: 12px;
+                background: #fff;
+                color: inherit;
+            }
+            #category {
+                flex: 1 1 240px;
+            }
+            #search {
+                flex: 2 1 260px;
+            }
+            #empty {
+                text-align: center;
+                padding: 40px;
+            }
+
+            /* ===== DataTable component (copy this block with the DataTable function) ===== */
+            .dt {
+                --dt-accent: #0f766e;
+                --dt-soft: #e3f1ee;
+                --dt-mark: #ffe08a;
+                --dt-line: #cfd8d4;
+                margin: 28px 0;
+            }
+            .dt-title {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin: 0 0 12px;
+                font-size: 1.3rem;
+            }
+            .dt-title small {
+                font-size: 0.8rem;
+                background: var(--dt-accent);
+                color: #fff;
+                border-radius: 3px;
+                padding: 4px 10px;
+                white-space: nowrap;
+            }
+
+            /* word index */
+            .dt-index {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 14px;
+            }
+            .dt-chip {
+                font:
+                    600 0.85rem system-ui,
+                    sans-serif;
+                color: inherit;
+                background: #fff;
+                border: 1px solid var(--dt-line);
+                border-radius: 3px;
+                padding: 6px 11px;
+                cursor: pointer;
+            }
+            .dt-chip:hover,
+            .dt-chip:focus-visible {
+                background: var(--dt-accent);
+                border-color: var(--dt-accent);
+                color: #fff;
+            }
+
+            /* table: flat, ruled grid */
+            .dt [role="table"] {
+                background: #fff;
+                border: 2px solid #1d2622;
+            }
+            .dt-row {
+                display: flex;
+                border-top: 1px solid var(--dt-line);
+            }
+            .dt-head {
+                border-top: 0;
+                background: #1d2622;
+                color: #fff;
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+            .dt-row:not(.dt-head):hover {
+                background: var(--dt-soft);
+            }
+            .dt-cell {
+                flex: var(--dt-grow) 1 0;
+                min-width: 0;
+                padding: 12px 14px;
+                overflow-wrap: anywhere;
+            }
+            .dt-cell + .dt-cell {
+                border-left: 1px solid var(--dt-line);
+            }
+            .dt-head .dt-cell + .dt-cell {
+                border-left-color: #4b5651;
+            }
+            .dt-cell.dt-num {
+                flex: 0 0 44px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--dt-accent);
+            }
+            .dt-head .dt-num {
+                color: #fff;
+            }
+            .dt-cell.dt-keycol {
+                min-width: 200px;
+            }
+            .dt-key {
+                font-size: 1.08rem;
+            }
+            .dt mark {
+                background: var(--dt-mark);
+                color: inherit;
+                font-weight: 700;
+                padding: 0 3px;
+                border-radius: 2px;
+            }
+            .dt-row.dt-active {
+                background: #fff3c4;
+                box-shadow: inset 6px 0 var(--dt-accent);
+                animation: dt-blink 0.5s 3;
+            }
+            @keyframes dt-blink {
+                50% {
+                    background: #ffd95e;
+                }
+            }
+            .dt-top {
+                float: right;
+                border: 0;
+                background: none;
+                color: var(--dt-accent);
+                cursor: pointer;
+                font-weight: 700;
+                padding: 8px 0;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .dt-row {
+                    animation: none !important;
+                }
+            }
+            /* sticky header: set --dt-top if something else is fixed at the top of the page */
+            .dt-head {
+                position: sticky;
+                top: var(--dt-top, 0px);
+                z-index: 2;
+            }
+            /* rounded corners (no overflow:hidden, which would stop the header sticking) */
+            .dt [role="table"] {
+                border-radius: 14px;
+            }
+            .dt-head {
+                border-radius: 12px 12px 0 0;
+            }
+            .dt-row:last-child {
+                border-radius: 0 0 12px 12px;
+            }
+            .dt-chip {
+                border-radius: 20px;
+            }
+            .dt-title small {
+                border-radius: 20px;
+            }
+            /* small screens: every record is a tappable flex card */
+            @media (max-width: 700px) {
+                .dt-head,
+                .dt-index,
+                .dt-top {
+                    display: none;
+                }
+                .dt [role="table"] {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    border: 0;
+                    background: none;
+                }
+                .dt-row,
+                .dt-row:last-child {
+                    flex: 1 0 140px;
+                    flex-direction: column;
+                    min-width: auto;
+                    background: #fff;
+                    cursor: pointer;
+                    border: 2px solid var(--dt-line);
+                    border-radius: 14px;
+                    padding: 12px 0;
+                    -webkit-tap-highlight-color: transparent;
+                }
+                .dt-row:not(.dt-head):hover {
+                    background: #fff;
+                    border-color: var(--dt-accent);
+                }
+                .dt-row:active {
+                    transform: scale(0.97);
+                }
+                .dt-row:focus-visible {
+                    outline: 3px solid var(--dt-accent);
+                    outline-offset: 2px;
+                }
+                .dt-cell,
+                .dt-cell.dt-num,
+                .dt-cell.dt-keycol {
+                    display: none;
+                    flex: none;
+                    min-width: 0;
+                    padding: 2px 14px;
+                    text-align: left;
+                }
+                .dt-cell + .dt-cell {
+                    border-left: 0;
+                }
+                .dt-cell.dt-num {
+                    display: block;
+                    font-size: 0.8rem;
+                }
+                .dt-cell.dt-keycol {
+                    display: block;
+                    font-size: 1.15rem;
+                    white-space: nowrap;
+                    overflow-wrap: normal;
+                }
+                .dt-row.dt-open,
+                .dt-row.dt-open:hover {
+                    flex-basis: 100%;
+                    background: var(--dt-soft);
+                    border-color: var(--dt-accent);
+                }
+                .dt-open .dt-cell {
+                    display: block;
+                    padding-top: 6px;
+                }
+                .dt-open .dt-cell:not(.dt-num):not(.dt-keycol)::before {
+                    content: attr(data-label);
+                    display: block;
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    color: #5c6762;
+                }
+            }
+            /* word inside a sentence: plain bold blue, no background */
+            .dt-cell:not(.dt-keycol) mark {
+                background: none;
+                color: #1d4ed8;
+                padding: 0;
+            }
+            /* CEFR levels */
+            .dt-a {
+                --lv: #15803d;
+            }
+            .dt-b {
+                --lv: #b45309;
+            }
+            .dt-c {
+                --lv: #7e22ce;
+            }
+            .dt-index {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+            }
+            .dt-chip.dt-a,
+            .dt-chip.dt-b,
+            .dt-chip.dt-c {
+                color: var(--lv);
+                border-color: var(--lv);
+            }
+            .dt-chip.dt-a:hover,
+            .dt-chip.dt-a:focus-visible,
+            .dt-chip.dt-b:hover,
+            .dt-chip.dt-b:focus-visible,
+            .dt-chip.dt-c:hover,
+            .dt-chip.dt-c:focus-visible {
+                background: var(--lv);
+                border-color: var(--lv);
+                color: #fff;
+            }
+            .dt-levels {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 6px;
+            }
+            .dt-level {
+                display: inline-flex;
+                align-items: center;
+                margin: 0;
+                font-size: 0.65rem;
+                font-weight: 700;
+                color: var(--lv);
+                border: 1px solid var(--lv);
+                border-radius: 10px;
+                padding: 2px 7px;
+                white-space: nowrap;
+            }
+            .dt-cell.dt-phrase {
+                white-space: normal;
+            }
+            /* ===== end DataTable ===== */
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <div style="text-align: center">
+                <h1><span id="total"></span> Personality Words</h1>
+            </div>
+            <div class="controls">
+                <select id="category" aria-label="Category"></select>
+                <input id="search" type="search" placeholder="Search all categories..." aria-label="Search all categories" />
+            </div>
+            <p id="status" aria-live="polite" hidden></p>
+            <main id="content"></main>
+            <p id="empty" hidden>No matching words.</p>
+        </div>
+
+        <script>
+            /* ===================== 1. TABLE DATA (edit only this) ===================== */
+            const CATEGORIES = [
+                {
+                    part: 1,
+                    title: "Kind & Caring",
+                    words: [
+                        { word: "kind", level: "A1-A2", meaning: "nice and helpful to others", example: "She is kind to every animal she meets." },
+                        { word: "caring", level: "A1-A2", meaning: "shows love and concern", example: "My caring sister made me soup." },
+                        { word: "generous", level: "B1-B2", meaning: "happy to give and share", example: "He is generous with his time." },
+                        {
+                            word: "thoughtful",
+                            level: "B1-B2",
+                            meaning: "thinks about others' feelings",
+                            example: "It was thoughtful of you to call.",
+                        },
+                        { word: "gentle", level: "B1-B2", meaning: "soft and calm in manner", example: "Grandpa is gentle with the baby." },
+                        { word: "warm-hearted", level: "B1-B2", meaning: "kind and loving", example: "Our warm-hearted neighbour helps everyone." },
+                        {
+                            word: "compassionate",
+                            level: "C1-C2",
+                            meaning: "feels for people who suffer",
+                            example: "The compassionate nurse held her hand.",
+                        },
+                        {
+                            word: "considerate",
+                            level: "B1-B2",
+                            meaning: "careful not to upset others",
+                            example: "He's considerate and keeps the music low.",
+                        },
+                        { word: "helpful", level: "A1-A2", meaning: "ready to help", example: "The shop assistant was very helpful." },
+                        { word: "friendly", level: "A1-A2", meaning: "pleasant and easy to talk to", example: "Our new teacher is very friendly." },
+                        { word: "sweet", level: "A1-A2", meaning: "lovely and kind", example: "What a sweet little girl!" },
+                        { word: "loving", level: "A1-A2", meaning: "shows a lot of love", example: "She has loving parents." },
+                        { word: "affectionate", level: "B1-B2", meaning: "shows love openly", example: "Our dog is very affectionate." },
+                        {
+                            word: "sympathetic",
+                            level: "B1-B2",
+                            meaning: "understands others' problems",
+                            example: "My boss was sympathetic when I was ill.",
+                        },
+                        { word: "understanding", level: "B1-B2", meaning: "patient and accepting", example: "Thank you for being so understanding." },
+                        { word: "selfless", level: "C1-C2", meaning: "puts others first", example: "Mothers are often selfless." },
+                        { word: "humble", level: "B1-B2", meaning: "does not show off", example: "Despite his success, he is humble." },
+                        { word: "polite", level: "A1-A2", meaning: "has good manners", example: "Always be polite to waiters." },
+                        {
+                            word: "respectful",
+                            level: "B1-B2",
+                            meaning: "treats others with respect",
+                            example: "The students are respectful to elders.",
+                        },
+                        { word: "forgiving", level: "B1-B2", meaning: "forgives easily", example: "She is forgiving and never holds grudges." },
+                        { word: "tender", level: "B1-B2", meaning: "gentle and loving", example: "He is tender with his children." },
+                        {
+                            word: "big-hearted",
+                            level: "C1-C2",
+                            meaning: "very kind and generous",
+                            example: "Our big-hearted uncle paid for everyone.",
+                        },
+                        { word: "supportive", level: "B1-B2", meaning: "encourages and helps", example: "My friends are very supportive." },
+                        {
+                            word: "charitable",
+                            level: "C1-C2",
+                            meaning: "gives to people in need",
+                            example: "She is charitable and gives every month.",
+                        },
+                        { word: "good-natured", level: "C1-C2", meaning: "kind and easy-going", example: "He's good-natured and rarely angry." },
+                        {
+                            word: "magnanimous",
+                            level: "C1-C2",
+                            meaning: "generous and forgiving, even to a rival",
+                            example: "She was magnanimous in victory and praised her opponent.",
+                        },
+                        {
+                            word: "benevolent",
+                            level: "C1-C2",
+                            meaning: "kind and wishing to do good",
+                            example: "The benevolent owner paid for his workers' training.",
+                        },
+                        {
+                            word: "altruistic",
+                            level: "C1-C2",
+                            meaning: "cares about others without expecting anything",
+                            example: "His reasons for volunteering were purely altruistic.",
+                        },
+                        {
+                            word: "empathetic",
+                            level: "C1-C2",
+                            meaning: "able to share another person's feelings",
+                            example: "A good counsellor is empathetic and patient.",
+                        },
+                        { word: "nurturing", level: "C1-C2", meaning: "helps others grow and feel safe", example: "He grew up in a nurturing home." },
+                        {
+                            word: "solicitous",
+                            level: "C1-C2",
+                            meaning: "very concerned about someone's comfort",
+                            example: "The solicitous host kept refilling our cups.",
+                        },
+                        {
+                            word: "unstinting",
+                            level: "C1-C2",
+                            meaning: "giving freely, without holding back",
+                            example: "She was unstinting in her support for the project.",
+                        },
+                        {
+                            word: "a heart of gold",
+                            level: "C1-C2",
+                            meaning: "a very kind nature",
+                            example: "He looks stern, but he has a heart of gold.",
+                        },
+                        {
+                            word: "the salt of the earth",
+                            level: "C1-C2",
+                            meaning: "a very good and honest person",
+                            example: "Our neighbours are the salt of the earth.",
+                        },
+                        {
+                            word: "go out of your way",
+                            level: "C1-C2",
+                            meaning: "make a special effort to help",
+                            example: "You didn't have to go out of your way for me.",
+                        },
+                        {
+                            word: "give the shirt off your back",
+                            level: "C1-C2",
+                            meaning: "be extremely generous",
+                            example: "To help a friend, would you give the shirt off your back?",
+                        },
+                        {
+                            word: "a shoulder to cry on",
+                            level: "C1-C2",
+                            meaning: "someone who listens when you are sad",
+                            example: "My aunt was always a shoulder to cry on.",
+                        },
+                    ],
+                },
+                {
+                    part: 2,
+                    title: "Hardworking & Responsible",
+                    words: [
+                        {
+                            word: "hardworking",
+                            level: "A1-A2",
+                            meaning: "puts a lot of effort into work",
+                            example: "Ben is the most hardworking boy in class.",
+                        },
+                        { word: "diligent", level: "B1-B2", meaning: "works carefully and steadily", example: "She is a diligent student." },
+                        { word: "industrious", level: "C1-C2", meaning: "always busy working", example: "Ants are small but industrious." },
+                        {
+                            word: "responsible",
+                            level: "B1-B2",
+                            meaning: "can be trusted to do the right thing",
+                            example: "He is responsible for his little brother.",
+                        },
+                        { word: "reliable", level: "B1-B2", meaning: "you can count on them", example: "Sara is reliable; she never lets us down." },
+                        { word: "dependable", level: "B1-B2", meaning: "always there when needed", example: "A dependable friend is rare." },
+                        { word: "punctual", level: "B1-B2", meaning: "always on time", example: "Our teacher is very punctual." },
+                        {
+                            word: "organised",
+                            level: "B1-B2",
+                            meaning: "keeps things neat and planned",
+                            example: "She is organised and never loses notes.",
+                        },
+                        { word: "disciplined", level: "B1-B2", meaning: "follows rules and routines", example: "Athletes need to be disciplined." },
+                        { word: "determined", level: "B1-B2", meaning: "won't give up", example: "He is determined to pass the test." },
+                        { word: "dedicated", level: "B1-B2", meaning: "gives full time and effort", example: "She is a dedicated nurse." },
+                        { word: "committed", level: "B1-B2", meaning: "fully loyal to a task", example: "Our coach is committed to the team." },
+                        { word: "focused", level: "B1-B2", meaning: "pays full attention", example: "Stay focused during exams." },
+                        {
+                            word: "ambitious",
+                            level: "B1-B2",
+                            meaning: "wants to be very successful",
+                            example: "Mia is ambitious and wants her own company.",
+                        },
+                        { word: "motivated", level: "B1-B2", meaning: "has a strong reason to act", example: "He's motivated to learn English." },
+                        {
+                            word: "self-motivated",
+                            level: "B1-B2",
+                            meaning: "works hard without being pushed",
+                            example: "Good freelancers are self-motivated.",
+                        },
+                        {
+                            word: "persistent",
+                            level: "B1-B2",
+                            meaning: "keeps trying again and again",
+                            example: "Be persistent and you will succeed.",
+                        },
+                        { word: "patient", level: "A1-A2", meaning: "can wait calmly", example: "A good teacher is patient." },
+                        { word: "careful", level: "A1-A2", meaning: "avoids mistakes or danger", example: "Be careful when you cross the road." },
+                        { word: "thorough", level: "B1-B2", meaning: "checks every detail", example: "The doctor was very thorough." },
+                        {
+                            word: "meticulous",
+                            level: "C1-C2",
+                            meaning: "extremely careful with details",
+                            example: "He is meticulous about his work.",
+                        },
+                        { word: "methodical", level: "C1-C2", meaning: "does things step by step", example: "She is methodical when she studies." },
+                        {
+                            word: "efficient",
+                            level: "B1-B2",
+                            meaning: "works well without wasting time",
+                            example: "Our new manager is very efficient.",
+                        },
+                        { word: "proactive", level: "B1-B2", meaning: "acts before problems happen", example: "Be proactive and plan ahead." },
+                        { word: "tireless", level: "C1-C2", meaning: "never seems to get tired", example: "My mother is a tireless worker." },
+                        {
+                            word: "conscientious",
+                            level: "C1-C2",
+                            meaning: "careful to do work properly",
+                            example: "She is a conscientious worker who checks everything.",
+                        },
+                        {
+                            word: "assiduous",
+                            level: "C1-C2",
+                            meaning: "works with great care and effort",
+                            example: "He was assiduous in collecting the evidence.",
+                        },
+                        {
+                            word: "sedulous",
+                            level: "C1-C2",
+                            meaning: "shows steady dedication and care",
+                            example: "Her sedulous research took five years.",
+                        },
+                        {
+                            word: "painstaking",
+                            level: "C1-C2",
+                            meaning: "very careful and thorough",
+                            example: "The painstaking restorer spent months on one painting.",
+                        },
+                        {
+                            word: "indefatigable",
+                            level: "C1-C2",
+                            meaning: "never giving up or getting tired",
+                            example: "She is an indefatigable campaigner for clean water.",
+                        },
+                        {
+                            word: "tenacious",
+                            level: "C1-C2",
+                            meaning: "refuses to let go or give up",
+                            example: "The tenacious reporter finally uncovered the truth.",
+                        },
+                        {
+                            word: "scrupulous",
+                            level: "C1-C2",
+                            meaning: "very careful about details and honesty",
+                            example: "He keeps scrupulous records.",
+                        },
+                        {
+                            word: "a safe pair of hands",
+                            level: "C1-C2",
+                            meaning: "someone who can be trusted with a task",
+                            example: "Give the launch to Rina; she is a safe pair of hands.",
+                        },
+                        {
+                            word: "go the extra mile",
+                            level: "C1-C2",
+                            meaning: "do more than is expected",
+                            example: "Our staff always go the extra mile.",
+                        },
+                        {
+                            word: "burn the midnight oil",
+                            level: "C1-C2",
+                            meaning: "work late into the night",
+                            example: "I had to burn the midnight oil before the deadline.",
+                        },
+                        {
+                            word: "pull your weight",
+                            level: "C1-C2",
+                            meaning: "do your fair share of work",
+                            example: "In a team, you must pull your weight.",
+                        },
+                        {
+                            word: "have your nose to the grindstone",
+                            level: "C1-C2",
+                            meaning: "work very hard without stopping",
+                            example: "You need to have your nose to the grindstone this term.",
+                        },
+                    ],
+                },
+                {
+                    part: 3,
+                    title: "Smart & Clever",
+                    words: [
+                        {
+                            word: "intelligent",
+                            level: "A1-A2",
+                            meaning: "able to learn and think well",
+                            example: "Dolphins are intelligent animals.",
+                        },
+                        { word: "clever", level: "A1-A2", meaning: "quick to learn and understand", example: "What a clever idea!" },
+                        { word: "smart", level: "A1-A2", meaning: "intelligent and sharp", example: "She's smart enough to solve it." },
+                        { word: "bright", level: "A1-A2", meaning: "quick to learn", example: "Anna is a bright student." },
+                        { word: "brilliant", level: "B1-B2", meaning: "extremely clever", example: "He is a brilliant scientist." },
+                        { word: "wise", level: "A1-A2", meaning: "has good judgement from experience", example: "My grandmother is very wise." },
+                        { word: "sharp", level: "B1-B2", meaning: "notices and understands quickly", example: "She has a sharp mind." },
+                        { word: "quick-witted", level: "C1-C2", meaning: "thinks and replies fast", example: "The quick-witted host made us laugh." },
+                        { word: "witty", level: "B1-B2", meaning: "clever and funny with words", example: "His speech was witty and short." },
+                        { word: "creative", level: "A1-A2", meaning: "has new and original ideas", example: "Our art teacher is very creative." },
+                        { word: "imaginative", level: "B1-B2", meaning: "can picture new things", example: "Children are very imaginative." },
+                        { word: "inventive", level: "C1-C2", meaning: "good at creating new things", example: "The inventive boy built a robot." },
+                        { word: "curious", level: "B1-B2", meaning: "eager to learn and know", example: "Curious kids ask lots of questions." },
+                        { word: "talented", level: "B1-B2", meaning: "has a natural ability", example: "She is a talented singer." },
+                        { word: "gifted", level: "B1-B2", meaning: "has a special natural talent", example: "He is a gifted pianist." },
+                        { word: "skilful", level: "B1-B2", meaning: "good at doing something", example: "He is a skilful driver." },
+                        { word: "artistic", level: "A1-A2", meaning: "good at art or design", example: "My sister is very artistic." },
+                        {
+                            word: "resourceful",
+                            level: "C1-C2",
+                            meaning: "finds clever ways to solve problems",
+                            example: "She is resourceful in a crisis.",
+                        },
+                        { word: "logical", level: "B1-B2", meaning: "thinks in a clear, sensible way", example: "He gave a logical answer." },
+                        { word: "analytical", level: "B1-B2", meaning: "studies things in detail", example: "Engineers need an analytical mind." },
+                        { word: "observant", level: "B1-B2", meaning: "notices small things", example: "An observant child saw the mistake." },
+                        { word: "knowledgeable", level: "B1-B2", meaning: "knows a lot", example: "Our guide was very knowledgeable." },
+                        { word: "insightful", level: "C1-C2", meaning: "understands things deeply", example: "She made an insightful comment." },
+                        {
+                            word: "sensible",
+                            level: "B1-B2",
+                            meaning: "makes good, practical choices",
+                            example: "It was sensible to take an umbrella.",
+                        },
+                        {
+                            word: "open-minded",
+                            level: "B1-B2",
+                            meaning: "willing to accept new ideas",
+                            example: "Be open-minded about other cultures.",
+                        },
+                        { word: "astute", level: "C1-C2", meaning: "quick to see what is useful", example: "She made an astute investment." },
+                        {
+                            word: "perspicacious",
+                            level: "C1-C2",
+                            meaning: "notices and understands things very well",
+                            example: "The perspicacious critic saw what others missed.",
+                        },
+                        {
+                            word: "erudite",
+                            level: "C1-C2",
+                            meaning: "having deep knowledge from study",
+                            example: "The erudite professor quoted poets from memory.",
+                        },
+                        {
+                            word: "sagacious",
+                            level: "C1-C2",
+                            meaning: "wise and showing good judgement",
+                            example: "The village turned to its most sagacious elder.",
+                        },
+                        { word: "shrewd", level: "C1-C2", meaning: "clever at judging situations", example: "He is a shrewd negotiator." },
+                        { word: "ingenious", level: "C1-C2", meaning: "very clever and original", example: "They found an ingenious solution." },
+                        {
+                            word: "discerning",
+                            level: "C1-C2",
+                            meaning: "good at judging quality",
+                            example: "The shop attracts discerning customers.",
+                        },
+                        { word: "cerebral", level: "C1-C2", meaning: "thinks more than feels", example: "His films are cerebral and slow." },
+                        {
+                            word: "sharp as a tack",
+                            level: "C1-C2",
+                            meaning: "very quick-minded",
+                            example: "At ninety, she is still sharp as a tack.",
+                        },
+                        {
+                            word: "quick on the uptake",
+                            level: "C1-C2",
+                            meaning: "quick to understand",
+                            example: "The new intern is quick on the uptake.",
+                        },
+                        {
+                            word: "think on your feet",
+                            level: "C1-C2",
+                            meaning: "react quickly and well",
+                            example: "In an interview, you have to think on your feet.",
+                        },
+                        {
+                            word: "street-smart",
+                            level: "C1-C2",
+                            meaning: "knows how to survive in real life",
+                            example: "City children soon become street-smart.",
+                        },
+                    ],
+                },
+                {
+                    part: 4,
+                    title: "Brave & Confident",
+                    words: [
+                        { word: "brave", level: "A1-A2", meaning: "ready to face danger", example: "The brave girl saved the puppy." },
+                        { word: "courageous", level: "B1-B2", meaning: "very brave", example: "The courageous firefighter ran inside." },
+                        { word: "bold", level: "B1-B2", meaning: "not afraid to take risks", example: "She made a bold decision." },
+                        { word: "fearless", level: "B1-B2", meaning: "has no fear", example: "The climber was fearless." },
+                        { word: "daring", level: "B1-B2", meaning: "willing to try risky things", example: "He's a daring skateboarder." },
+                        {
+                            word: "adventurous",
+                            level: "B1-B2",
+                            meaning: "loves new and exciting things",
+                            example: "Adventurous travellers love the mountains.",
+                        },
+                        { word: "confident", level: "A1-A2", meaning: "believes in themselves", example: "She is confident on stage." },
+                        { word: "self-assured", level: "B1-B2", meaning: "calm and sure of themselves", example: "He gave a self-assured speech." },
+                        { word: "assertive", level: "B1-B2", meaning: "says what they want clearly", example: "Be assertive in meetings." },
+                        { word: "strong-willed", level: "B1-B2", meaning: "very determined", example: "My daughter is strong-willed." },
+                        { word: "independent", level: "A1-A2", meaning: "doesn't need others' help", example: "She is independent and lives alone." },
+                        { word: "decisive", level: "B1-B2", meaning: "makes decisions quickly", example: "A good leader is decisive." },
+                        { word: "heroic", level: "B1-B2", meaning: "very brave, like a hero", example: "It was a heroic rescue." },
+                        { word: "valiant", level: "C1-C2", meaning: "showing great courage", example: "The team made a valiant effort." },
+                        { word: "gutsy", level: "C1-C2", meaning: "brave and determined", example: "That was a gutsy move." },
+                        { word: "outspoken", level: "B1-B2", meaning: "says opinions openly", example: "She is outspoken about her rights." },
+                        { word: "positive", level: "A1-A2", meaning: "hopeful and confident", example: "Stay positive and keep going." },
+                        {
+                            word: "optimistic",
+                            level: "B1-B2",
+                            meaning: "expects good things to happen",
+                            example: "He is optimistic about the future.",
+                        },
+                        { word: "enthusiastic", level: "B1-B2", meaning: "full of excitement", example: "The students were enthusiastic." },
+                        { word: "energetic", level: "A1-A2", meaning: "full of energy", example: "Our energetic coach never stops." },
+                        { word: "dynamic", level: "B1-B2", meaning: "full of energy and new ideas", example: "She is a dynamic leader." },
+                        {
+                            word: "passionate",
+                            level: "B1-B2",
+                            meaning: "has strong feelings for something",
+                            example: "He is passionate about music.",
+                        },
+                        { word: "resilient", level: "C1-C2", meaning: "recovers quickly from problems", example: "Children are often resilient." },
+                        { word: "tough", level: "B1-B2", meaning: "strong and not easily hurt", example: "My grandfather is tough." },
+                        { word: "spirited", level: "C1-C2", meaning: "lively and determined", example: "The team gave a spirited performance." },
+                        {
+                            word: "intrepid",
+                            level: "C1-C2",
+                            meaning: "very brave in facing danger",
+                            example: "The intrepid explorer crossed the desert alone.",
+                        },
+                        { word: "audacious", level: "C1-C2", meaning: "bold in a surprising way", example: "It was an audacious plan." },
+                        {
+                            word: "dauntless",
+                            level: "C1-C2",
+                            meaning: "not easily frightened or discouraged",
+                            example: "The dauntless crew sailed into the storm.",
+                        },
+                        {
+                            word: "indomitable",
+                            level: "C1-C2",
+                            meaning: "impossible to defeat or discourage",
+                            example: "Her indomitable spirit inspired us all.",
+                        },
+                        {
+                            word: "plucky",
+                            level: "C1-C2",
+                            meaning: "brave despite being weak or small",
+                            example: "The plucky little team reached the final.",
+                        },
+                        {
+                            word: "self-possessed",
+                            level: "C1-C2",
+                            meaning: "calm and confident",
+                            example: "He is remarkably self-possessed for a teenager.",
+                        },
+                        {
+                            word: "unwavering",
+                            level: "C1-C2",
+                            meaning: "firm and never changing",
+                            example: "She has unwavering belief in her students.",
+                        },
+                        {
+                            word: "grace under pressure",
+                            level: "C1-C2",
+                            meaning: "calm courage in hard moments",
+                            example: "The captain showed real grace under pressure.",
+                        },
+                        {
+                            word: "take the bull by the horns",
+                            level: "C1-C2",
+                            meaning: "face a problem directly",
+                            example: "It's time to take the bull by the horns.",
+                        },
+                        {
+                            word: "stick your neck out",
+                            level: "C1-C2",
+                            meaning: "take a risk for what you believe",
+                            example: "Would you stick your neck out for a stranger?",
+                        },
+                        {
+                            word: "stand your ground",
+                            level: "C1-C2",
+                            meaning: "refuse to give way",
+                            example: "You must stand your ground in a negotiation.",
+                        },
+                        {
+                            word: "nerves of steel",
+                            level: "C1-C2",
+                            meaning: "great calmness in danger",
+                            example: "A bomb expert needs nerves of steel.",
+                        },
+                    ],
+                },
+                {
+                    part: 5,
+                    title: "Fun & Friendly",
+                    words: [
+                        { word: "funny", level: "A1-A2", meaning: "makes people laugh", example: "My uncle is really funny." },
+                        { word: "humorous", level: "B1-B2", meaning: "full of humour", example: "He told a humorous story." },
+                        { word: "cheerful", level: "A1-A2", meaning: "happy and positive", example: "She is always cheerful in the morning." },
+                        { word: "jolly", level: "B1-B2", meaning: "happy and friendly", example: "The jolly shopkeeper greeted us." },
+                        { word: "playful", level: "B1-B2", meaning: "likes to have fun", example: "Our playful puppy loves games." },
+                        { word: "lively", level: "A1-A2", meaning: "full of life and energy", example: "It was a lively party." },
+                        { word: "bubbly", level: "B1-B2", meaning: "lively and cheerful", example: "Her bubbly nature makes friends fast." },
+                        { word: "outgoing", level: "B1-B2", meaning: "friendly and likes meeting people", example: "My brother is very outgoing." },
+                        { word: "sociable", level: "B1-B2", meaning: "enjoys being with others", example: "She is sociable and loves parties." },
+                        { word: "extroverted", level: "B1-B2", meaning: "gets energy from people", example: "Extroverted people enjoy crowds." },
+                        { word: "chatty", level: "B1-B2", meaning: "likes to talk in a friendly way", example: "The chatty driver told us stories." },
+                        { word: "talkative", level: "A1-A2", meaning: "talks a lot", example: "The talkative boy never stops." },
+                        { word: "charming", level: "B1-B2", meaning: "pleasant and attractive", example: "He has a charming smile." },
+                        { word: "likeable", level: "B1-B2", meaning: "easy to like", example: "Our new neighbour is very likeable." },
+                        { word: "fun-loving", level: "B1-B2", meaning: "enjoys having a good time", example: "She's a fun-loving girl." },
+                        { word: "entertaining", level: "B1-B2", meaning: "keeps people amused", example: "The magician was very entertaining." },
+                        { word: "amusing", level: "B1-B2", meaning: "makes people smile", example: "That was an amusing joke." },
+                        { word: "light-hearted", level: "B1-B2", meaning: "cheerful and not serious", example: "It was a light-hearted chat." },
+                        { word: "sunny", level: "A1-A2", meaning: "bright and happy in nature", example: "She has a sunny personality." },
+                        { word: "warm", level: "A1-A2", meaning: "friendly and kind", example: "They gave us a warm welcome." },
+                        { word: "welcoming", level: "B1-B2", meaning: "makes guests feel at home", example: "Our hosts were very welcoming." },
+                        { word: "approachable", level: "B1-B2", meaning: "easy to talk to", example: "Our principal is approachable." },
+                        {
+                            word: "hospitable",
+                            level: "C1-C2",
+                            meaning: "kind and generous to guests",
+                            example: "The villagers were very hospitable.",
+                        },
+                        { word: "cheeky", level: "B1-B2", meaning: "a little rude in a funny way", example: "Don't be cheeky to your teacher." },
+                        { word: "chirpy", level: "C1-C2", meaning: "cheerful and lively", example: "You're very chirpy this morning!" },
+                        {
+                            word: "gregarious",
+                            level: "C1-C2",
+                            meaning: "loves being with other people",
+                            example: "Gregarious people rarely eat alone.",
+                        },
+                        { word: "convivial", level: "C1-C2", meaning: "friendly and making others feel happy", example: "He is a convivial host." },
+                        {
+                            word: "affable",
+                            level: "C1-C2",
+                            meaning: "pleasant and easy to talk to",
+                            example: "The affable manager knows everyone's name.",
+                        },
+                        { word: "amiable", level: "C1-C2", meaning: "friendly and likeable", example: "She has an amiable manner." },
+                        { word: "genial", level: "C1-C2", meaning: "warm and cheerful", example: "Our genial driver sang all the way." },
+                        {
+                            word: "vivacious",
+                            level: "C1-C2",
+                            meaning: "attractively lively",
+                            example: "The vivacious presenter won the audience over.",
+                        },
+                        {
+                            word: "ebullient",
+                            level: "C1-C2",
+                            meaning: "full of excitement and energy",
+                            example: "He was in an ebullient mood after the match.",
+                        },
+                        {
+                            word: "effervescent",
+                            level: "C1-C2",
+                            meaning: "bubbly and full of life",
+                            example: "Her effervescent personality lights up the office.",
+                        },
+                        {
+                            word: "raconteur",
+                            level: "C1-C2",
+                            meaning: "someone who tells stories well",
+                            example: "My grandfather was a famous raconteur.",
+                        },
+                        {
+                            word: "the life and soul of the party",
+                            level: "C1-C2",
+                            meaning: "the most fun person at a gathering",
+                            example: "Tanvir is always the life and soul of the party.",
+                        },
+                        {
+                            word: "a social butterfly",
+                            level: "C1-C2",
+                            meaning: "someone who enjoys many social events",
+                            example: "My sister is a social butterfly.",
+                        },
+                        { word: "break the ice", level: "C1-C2", meaning: "make people feel relaxed", example: "He told a joke to break the ice." },
+                    ],
+                },
+                {
+                    part: 6,
+                    title: "Calm & Easy-going",
+                    words: [
+                        { word: "calm", level: "A1-A2", meaning: "not worried or angry", example: "Stay calm and listen." },
+                        { word: "easy-going", level: "B1-B2", meaning: "relaxed and not easily upset", example: "My dad is very easy-going." },
+                        { word: "relaxed", level: "A1-A2", meaning: "free from worry", example: "She seemed relaxed before the exam." },
+                        { word: "laid-back", level: "B1-B2", meaning: "very relaxed and casual", example: "He has a laid-back attitude." },
+                        { word: "peaceful", level: "A1-A2", meaning: "quiet and calm", example: "Grandma has a peaceful nature." },
+                        { word: "composed", level: "C1-C2", meaning: "calm and in control", example: "She stayed composed in the interview." },
+                        { word: "level-headed", level: "C1-C2", meaning: "calm and sensible", example: "We need a level-headed leader." },
+                        { word: "cool-headed", level: "B1-B2", meaning: "stays calm in trouble", example: "The cool-headed pilot landed safely." },
+                        { word: "even-tempered", level: "C1-C2", meaning: "rarely gets angry", example: "Our even-tempered teacher never shouts." },
+                        { word: "mild", level: "B1-B2", meaning: "gentle and not harsh", example: "He is a mild man." },
+                        { word: "mellow", level: "C1-C2", meaning: "relaxed and pleasant", example: "He's grown mellow with age." },
+                        { word: "serene", level: "C1-C2", meaning: "very calm and peaceful", example: "She had a serene smile." },
+                        { word: "placid", level: "C1-C2", meaning: "calm and not easily excited", example: "Our placid cat sleeps all day." },
+                        { word: "unflappable", level: "C1-C2", meaning: "never panics", example: "The unflappable nurse handled everything." },
+                        { word: "steady", level: "B1-B2", meaning: "calm and dependable", example: "He has a steady character." },
+                        { word: "balanced", level: "B1-B2", meaning: "calm and sensible", example: "She has a balanced view of life." },
+                        { word: "grounded", level: "B1-B2", meaning: "sensible and realistic", example: "Despite fame, he stays grounded." },
+                        { word: "down-to-earth", level: "B1-B2", meaning: "practical and simple", example: "She's rich but very down-to-earth." },
+                        { word: "flexible", level: "A1-A2", meaning: "can change plans easily", example: "Be flexible when travelling." },
+                        { word: "adaptable", level: "B1-B2", meaning: "adjusts to new situations", example: "Kids are very adaptable." },
+                        { word: "tolerant", level: "B1-B2", meaning: "accepts different views", example: "We must be tolerant of others." },
+                        { word: "accepting", level: "B1-B2", meaning: "accepts people as they are", example: "Her family is very accepting." },
+                        { word: "content", level: "B1-B2", meaning: "happy with what they have", example: "He is content with a simple life." },
+                        { word: "mature", level: "B1-B2", meaning: "behaves like a sensible adult", example: "She is mature for her age." },
+                        {
+                            word: "self-controlled",
+                            level: "B1-B2",
+                            meaning: "controls feelings and actions",
+                            example: "A self-controlled player avoids fights.",
+                        },
+                        {
+                            word: "equanimity",
+                            level: "C1-C2",
+                            meaning: "calmness in difficult situations",
+                            example: "She accepted the news with equanimity.",
+                        },
+                        {
+                            word: "imperturbable",
+                            level: "C1-C2",
+                            meaning: "very hard to upset",
+                            example: "The imperturbable judge ignored the noise.",
+                        },
+                        { word: "phlegmatic", level: "C1-C2", meaning: "calm and slow to show emotion", example: "He is too phlegmatic to panic." },
+                        { word: "nonchalant", level: "C1-C2", meaning: "relaxed and seeming not to care", example: "She gave a nonchalant shrug." },
+                        { word: "unruffled", level: "C1-C2", meaning: "calm and not disturbed", example: "He remained unruffled by the criticism." },
+                        { word: "sanguine", level: "C1-C2", meaning: "calm and hopeful", example: "I am less sanguine about our chances." },
+                        {
+                            word: "stoical",
+                            level: "C1-C2",
+                            meaning: "bears pain without complaining",
+                            example: "The patient was stoical throughout.",
+                        },
+                        {
+                            word: "forbearing",
+                            level: "C1-C2",
+                            meaning: "patient and self-controlled",
+                            example: "Her forbearing husband never raised his voice.",
+                        },
+                        {
+                            word: "take things in your stride",
+                            level: "C1-C2",
+                            meaning: "deal with problems calmly",
+                            example: "As a nurse, you learn to take things in your stride.",
+                        },
+                        { word: "cool as a cucumber", level: "C1-C2", meaning: "very calm", example: "He walked into the exam cool as a cucumber." },
+                        {
+                            word: "go with the flow",
+                            level: "C1-C2",
+                            meaning: "accept things as they happen",
+                            example: "On holiday I just go with the flow.",
+                        },
+                        {
+                            word: "keep your head",
+                            level: "C1-C2",
+                            meaning: "stay calm in a crisis",
+                            example: "It is vital to keep your head in an emergency.",
+                        },
+                    ],
+                },
+                {
+                    part: 7,
+                    title: "Honest & Trustworthy",
+                    words: [
+                        { word: "honest", level: "A1-A2", meaning: "tells the truth", example: "An honest boy returned the wallet." },
+                        { word: "truthful", level: "B1-B2", meaning: "always says what is true", example: "Please be truthful with me." },
+                        { word: "trustworthy", level: "B1-B2", meaning: "can be trusted", example: "She is a trustworthy friend." },
+                        { word: "loyal", level: "B1-B2", meaning: "always supports you", example: "Dogs are loyal pets." },
+                        { word: "faithful", level: "B1-B2", meaning: "stays loyal over time", example: "He's a faithful friend." },
+                        { word: "devoted", level: "B1-B2", meaning: "gives great love and loyalty", example: "She is a devoted mother." },
+                        { word: "sincere", level: "B1-B2", meaning: "means what they say", example: "Please accept my sincere apology." },
+                        { word: "genuine", level: "B1-B2", meaning: "real and honest", example: "He is a genuine person." },
+                        { word: "true", level: "A1-A2", meaning: "loyal and real", example: "A true friend stays with you." },
+                        { word: "fair", level: "A1-A2", meaning: "treats everyone equally", example: "Our teacher is fair to everyone." },
+                        { word: "fair-minded", level: "B1-B2", meaning: "judges without bias", example: "We need a fair-minded referee." },
+                        { word: "just", level: "B1-B2", meaning: "morally right and fair", example: "He is a just ruler." },
+                        { word: "principled", level: "C1-C2", meaning: "follows strong moral rules", example: "She is principled and never cheats." },
+                        { word: "moral", level: "B1-B2", meaning: "knows right from wrong", example: "He made a moral choice." },
+                        { word: "ethical", level: "B1-B2", meaning: "follows good values", example: "She is an ethical businesswoman." },
+                        { word: "honourable", level: "B1-B2", meaning: "honest and deserving respect", example: "He is an honourable man." },
+                        { word: "decent", level: "B1-B2", meaning: "good and respectable", example: "They are decent people." },
+                        { word: "upright", level: "C1-C2", meaning: "honest and moral", example: "An upright judge can't be bribed." },
+                        {
+                            word: "straightforward",
+                            level: "B1-B2",
+                            meaning: "honest and easy to understand",
+                            example: "He gave a straightforward answer.",
+                        },
+                        { word: "frank", level: "B1-B2", meaning: "says honestly what they think", example: "To be frank, I don't like it." },
+                        { word: "candid", level: "C1-C2", meaning: "open and honest", example: "She was candid about her mistakes." },
+                        { word: "direct", level: "B1-B2", meaning: "says things clearly", example: "Be direct and say what you mean." },
+                        { word: "open", level: "A1-A2", meaning: "shares thoughts freely", example: "He is very open about his feelings." },
+                        { word: "modest", level: "B1-B2", meaning: "doesn't boast", example: "She is modest about her success." },
+                        { word: "dutiful", level: "C1-C2", meaning: "does what they should", example: "He is a dutiful son." },
+                        {
+                            word: "incorruptible",
+                            level: "C1-C2",
+                            meaning: "impossible to bribe",
+                            example: "The officer was known to be incorruptible.",
+                        },
+                        { word: "veracious", level: "C1-C2", meaning: "always speaking the truth", example: "He is a veracious witness." },
+                        { word: "guileless", level: "C1-C2", meaning: "innocent and without tricks", example: "She gave a guileless smile." },
+                        {
+                            word: "ingenuous",
+                            level: "C1-C2",
+                            meaning: "honest, innocent and trusting",
+                            example: "His ingenuous questions charmed everyone.",
+                        },
+                        {
+                            word: "forthright",
+                            level: "C1-C2",
+                            meaning: "direct and honest in speaking",
+                            example: "She was forthright about the risks.",
+                        },
+                        {
+                            word: "unimpeachable",
+                            level: "C1-C2",
+                            meaning: "too good to be doubted",
+                            example: "He is a man of unimpeachable character.",
+                        },
+                        { word: "steadfast", level: "C1-C2", meaning: "loyal and unchanging", example: "She remained a steadfast friend." },
+                        { word: "staunch", level: "C1-C2", meaning: "very loyal in support", example: "He is a staunch ally of the workers." },
+                        {
+                            word: "as good as your word",
+                            level: "C1-C2",
+                            meaning: "someone who keeps promises",
+                            example: "To earn trust, be as good as your word.",
+                        },
+                        {
+                            word: "a straight shooter",
+                            level: "C1-C2",
+                            meaning: "someone honest and direct",
+                            example: "Our boss is a straight shooter.",
+                        },
+                        {
+                            word: "wear your heart on your sleeve",
+                            level: "C1-C2",
+                            meaning: "show your feelings openly",
+                            example: "It can be risky to wear your heart on your sleeve.",
+                        },
+                        {
+                            word: "call a spade a spade",
+                            level: "C1-C2",
+                            meaning: "speak plainly",
+                            example: "Let's call a spade a spade: the plan failed.",
+                        },
+                    ],
+                },
+                {
+                    part: 8,
+                    title: "Shy & Quiet",
+                    words: [
+                        { word: "shy", level: "A1-A2", meaning: "nervous around other people", example: "The shy boy hid behind his mom." },
+                        { word: "quiet", level: "A1-A2", meaning: "doesn't talk much", example: "She is quiet but very kind." },
+                        { word: "timid", level: "B1-B2", meaning: "easily scared", example: "The timid girl wouldn't speak." },
+                        { word: "reserved", level: "B1-B2", meaning: "keeps feelings to themselves", example: "He is reserved at first." },
+                        { word: "introverted", level: "B1-B2", meaning: "prefers quiet time alone", example: "Introverted people enjoy reading." },
+                        { word: "private", level: "A1-A2", meaning: "keeps personal life secret", example: "She is a very private person." },
+                        { word: "bashful", level: "C1-C2", meaning: "shy and easily embarrassed", example: "He gave a bashful smile." },
+                        { word: "coy", level: "C1-C2", meaning: "pretends to be shy", example: "She gave a coy reply." },
+                        { word: "soft-spoken", level: "B1-B2", meaning: "speaks gently and quietly", example: "Our soft-spoken teacher is loved." },
+                        {
+                            word: "self-conscious",
+                            level: "B1-B2",
+                            meaning: "worried about how they look",
+                            example: "She feels self-conscious in photos.",
+                        },
+                        { word: "awkward", level: "B1-B2", meaning: "uncomfortable in social situations", example: "I felt awkward at the party." },
+                        { word: "nervous", level: "A1-A2", meaning: "easily worried", example: "He gets nervous before tests." },
+                        { word: "anxious", level: "B1-B2", meaning: "worried about what may happen", example: "She's anxious about her results." },
+                        { word: "insecure", level: "B1-B2", meaning: "not confident about themselves", example: "Teenagers can feel insecure." },
+                        { word: "cautious", level: "B1-B2", meaning: "careful to avoid risks", example: "He is cautious with money." },
+                        { word: "hesitant", level: "B1-B2", meaning: "slow to act or speak", example: "She was hesitant to ask." },
+                        { word: "wary", level: "C1-C2", meaning: "careful and a little suspicious", example: "Be wary of strangers online." },
+                        {
+                            word: "withdrawn",
+                            level: "B1-B2",
+                            meaning: "quiet and keeps away from others",
+                            example: "He became withdrawn after moving.",
+                        },
+                        { word: "meek", level: "C1-C2", meaning: "quiet and does as told", example: "The meek boy never argues." },
+                        { word: "retiring", level: "B1-B2", meaning: "prefers not to be noticed", example: "She is a quiet, retiring person." },
+                        { word: "sensitive", level: "A1-A2", meaning: "easily hurt or upset", example: "He is sensitive to criticism." },
+                        { word: "serious", level: "A1-A2", meaning: "thoughtful and not joking", example: "She is serious about her studies." },
+                        { word: "dreamy", level: "B1-B2", meaning: "often lost in thought", example: "The dreamy girl stared out the window." },
+                        { word: "tongue-tied", level: "B1-B2", meaning: "too shy to speak", example: "I was tongue-tied in front of her." },
+                        {
+                            word: "unassuming",
+                            level: "C1-C2",
+                            meaning: "modest and doesn't seek attention",
+                            example: "He is a kind, unassuming man.",
+                        },
+                        {
+                            word: "diffident",
+                            level: "C1-C2",
+                            meaning: "shy because of low confidence",
+                            example: "He was diffident about showing his poems.",
+                        },
+                        {
+                            word: "reticent",
+                            level: "C1-C2",
+                            meaning: "unwilling to speak about yourself",
+                            example: "She is reticent about her past.",
+                        },
+                        { word: "taciturn", level: "C1-C2", meaning: "says very little", example: "The taciturn fisherman just nodded." },
+                        { word: "demure", level: "C1-C2", meaning: "quiet, modest and polite", example: "She gave a demure reply." },
+                        {
+                            word: "self-effacing",
+                            level: "C1-C2",
+                            meaning: "avoids drawing attention to yourself",
+                            example: "The self-effacing scientist praised her team.",
+                        },
+                        { word: "unobtrusive", level: "C1-C2", meaning: "not easily noticed", example: "He is an unobtrusive but useful member." },
+                        { word: "pensive", level: "C1-C2", meaning: "quietly thinking, often sadly", example: "She looked pensive by the window." },
+                        { word: "aloof", level: "C1-C2", meaning: "distant and not joining in", example: "He seemed aloof at first." },
+                        {
+                            word: "a wallflower",
+                            level: "C1-C2",
+                            meaning: "a shy person left out at parties",
+                            example: "I used to be a wallflower at school dances.",
+                        },
+                        {
+                            word: "keep yourself to yourself",
+                            level: "C1-C2",
+                            meaning: "avoid mixing with others",
+                            example: "If you keep yourself to yourself, people may think you are proud.",
+                        },
+                        {
+                            word: "come out of your shell",
+                            level: "C1-C2",
+                            meaning: "become less shy",
+                            example: "Joining a drama class can help you come out of your shell.",
+                        },
+                        {
+                            word: "a closed book",
+                            level: "C1-C2",
+                            meaning: "someone hard to get to know",
+                            example: "Even to his family, he is a closed book.",
+                        },
+                    ],
+                },
+                {
+                    part: 9,
+                    title: "Rude & Unkind",
+                    words: [
+                        { word: "rude", level: "A1-A2", meaning: "not polite", example: "It's rude to interrupt." },
+                        { word: "unkind", level: "A1-A2", meaning: "not nice to others", example: "That was an unkind comment." },
+                        { word: "mean", level: "A1-A2", meaning: "unkind on purpose", example: "Don't be mean to your sister." },
+                        { word: "cruel", level: "B1-B2", meaning: "enjoys hurting others", example: "It's cruel to hurt animals." },
+                        { word: "harsh", level: "B1-B2", meaning: "strict and unkind", example: "The boss gave harsh feedback." },
+                        { word: "nasty", level: "B1-B2", meaning: "very unpleasant", example: "He made a nasty remark." },
+                        { word: "impolite", level: "B1-B2", meaning: "lacking good manners", example: "It's impolite to stare." },
+                        { word: "disrespectful", level: "B1-B2", meaning: "shows no respect", example: "Don't be disrespectful to elders." },
+                        { word: "insulting", level: "B1-B2", meaning: "says hurtful things", example: "His words were insulting." },
+                        { word: "offensive", level: "B1-B2", meaning: "upsets or hurts people", example: "That joke was offensive." },
+                        { word: "sarcastic", level: "B1-B2", meaning: "says the opposite to mock", example: "Stop being so sarcastic." },
+                        { word: "bossy", level: "B1-B2", meaning: "always tells others what to do", example: "My older sister is bossy." },
+                        { word: "aggressive", level: "B1-B2", meaning: "ready to fight or attack", example: "The dog was aggressive." },
+                        { word: "hostile", level: "B1-B2", meaning: "very unfriendly", example: "The crowd was hostile." },
+                        { word: "cold", level: "A1-A2", meaning: "shows no warmth", example: "Her reply was cold." },
+                        { word: "unfriendly", level: "A1-A2", meaning: "not friendly", example: "The receptionist was unfriendly." },
+                        { word: "heartless", level: "B1-B2", meaning: "has no pity", example: "It was heartless to leave the kitten." },
+                        { word: "spiteful", level: "C1-C2", meaning: "wants to hurt or upset", example: "She made a spiteful comment." },
+                        { word: "malicious", level: "C1-C2", meaning: "means to cause harm", example: "He spread malicious rumours." },
+                        { word: "tactless", level: "C1-C2", meaning: "says hurtful things carelessly", example: "That was a tactless question." },
+                        { word: "insensitive", level: "B1-B2", meaning: "doesn't notice others' feelings", example: "His joke was insensitive." },
+                        {
+                            word: "thoughtless",
+                            level: "B1-B2",
+                            meaning: "doesn't think about others",
+                            example: "It was thoughtless to forget her birthday.",
+                        },
+                        { word: "inconsiderate", level: "B1-B2", meaning: "ignores others' needs", example: "Loud music at night is inconsiderate." },
+                        { word: "abrupt", level: "B1-B2", meaning: "short and a bit rude", example: "Her reply was abrupt." },
+                        { word: "curt", level: "C1-C2", meaning: "uses very few, cold words", example: "He gave a curt answer." },
+                        {
+                            word: "churlish",
+                            level: "C1-C2",
+                            meaning: "rude and ungracious",
+                            example: "It would be churlish to refuse the invitation.",
+                        },
+                        { word: "boorish", level: "C1-C2", meaning: "rough and bad-mannered", example: "His boorish behaviour spoiled dinner." },
+                        { word: "brusque", level: "C1-C2", meaning: "quick and rude in speech", example: "The doctor's brusque manner upset her." },
+                        {
+                            word: "acerbic",
+                            level: "C1-C2",
+                            meaning: "sharp and critical in speech",
+                            example: "The critic is famous for her acerbic wit.",
+                        },
+                        { word: "caustic", level: "C1-C2", meaning: "bitterly sarcastic", example: "He made a caustic remark about my work." },
+                        { word: "scathing", level: "C1-C2", meaning: "severely critical", example: "The report was scathing about the managers." },
+                        {
+                            word: "supercilious",
+                            level: "C1-C2",
+                            meaning: "acting as if others are inferior",
+                            example: "The waiter gave us a supercilious look.",
+                        },
+                        { word: "callous", level: "C1-C2", meaning: "cruel and not caring", example: "It was a callous decision." },
+                        { word: "vindictive", level: "C1-C2", meaning: "wanting revenge", example: "A vindictive boss punishes honest staff." },
+                        {
+                            word: "rub people up the wrong way",
+                            level: "C1-C2",
+                            meaning: "annoy people without meaning to",
+                            example: "His jokes rub people up the wrong way.",
+                        },
+                        {
+                            word: "give someone the cold shoulder",
+                            level: "C1-C2",
+                            meaning: "deliberately ignore someone",
+                            example: "It's unfair to give someone the cold shoulder.",
+                        },
+                        {
+                            word: "a nasty piece of work",
+                            level: "C1-C2",
+                            meaning: "a very unpleasant person",
+                            example: "Watch out; he is a nasty piece of work.",
+                        },
+                    ],
+                },
+                {
+                    part: 10,
+                    title: "Lazy & Careless",
+                    words: [
+                        { word: "lazy", level: "A1-A2", meaning: "doesn't want to work", example: "Don't be lazy; finish your homework." },
+                        { word: "idle", level: "B1-B2", meaning: "not working or busy", example: "He spent the day idle." },
+                        { word: "slack", level: "B1-B2", meaning: "not careful or hardworking", example: "The team got slack after winning." },
+                        { word: "lethargic", level: "C1-C2", meaning: "tired with no energy", example: "I feel lethargic in the heat." },
+                        { word: "sluggish", level: "B1-B2", meaning: "slow and lacking energy", example: "I feel sluggish after lunch." },
+                        { word: "unmotivated", level: "B1-B2", meaning: "has no wish to try", example: "He seems unmotivated at school." },
+                        { word: "half-hearted", level: "B1-B2", meaning: "without real effort", example: "It was a half-hearted attempt." },
+                        { word: "careless", level: "A1-A2", meaning: "doesn't take care", example: "A careless driver caused the crash." },
+                        { word: "sloppy", level: "B1-B2", meaning: "messy and careless", example: "His handwriting is sloppy." },
+                        { word: "messy", level: "A1-A2", meaning: "untidy", example: "My brother is very messy." },
+                        {
+                            word: "disorganised",
+                            level: "B1-B2",
+                            meaning: "badly planned and untidy",
+                            example: "She is disorganised and always late.",
+                        },
+                        { word: "forgetful", level: "B1-B2", meaning: "often forgets things", example: "Grandpa is getting forgetful." },
+                        {
+                            word: "absent-minded",
+                            level: "B1-B2",
+                            meaning: "often forgets small things",
+                            example: "The absent-minded professor lost his keys.",
+                        },
+                        { word: "scatterbrained", level: "C1-C2", meaning: "can't stay organised", example: "I'm so scatterbrained this week!" },
+                        { word: "clumsy", level: "B1-B2", meaning: "often drops or breaks things", example: "I'm clumsy in the kitchen." },
+                        {
+                            word: "inattentive",
+                            level: "B1-B2",
+                            meaning: "doesn't pay attention",
+                            example: "The inattentive student missed the point.",
+                        },
+                        { word: "distracted", level: "B1-B2", meaning: "can't focus", example: "He was distracted by his phone." },
+                        { word: "unfocused", level: "B1-B2", meaning: "lacks clear focus", example: "My mind feels unfocused today." },
+                        {
+                            word: "irresponsible",
+                            level: "B1-B2",
+                            meaning: "can't be trusted with duties",
+                            example: "It's irresponsible to drive fast.",
+                        },
+                        { word: "unreliable", level: "B1-B2", meaning: "can't be depended on", example: "He is unreliable and often late." },
+                        { word: "unpunctual", level: "B1-B2", meaning: "often late", example: "Unpunctual staff annoy the boss." },
+                        { word: "negligent", level: "C1-C2", meaning: "fails to take proper care", example: "The negligent guard fell asleep." },
+                        { word: "reckless", level: "B1-B2", meaning: "doesn't think about danger", example: "Reckless driving is dangerous." },
+                        { word: "impulsive", level: "B1-B2", meaning: "acts without thinking", example: "She made an impulsive purchase." },
+                        { word: "hasty", level: "B1-B2", meaning: "does things too quickly", example: "Don't make a hasty decision." },
+                        { word: "indolent", level: "C1-C2", meaning: "lazy and avoiding effort", example: "The indolent heir never held a job." },
+                        { word: "slothful", level: "C1-C2", meaning: "very lazy", example: "A slothful routine harms your health." },
+                        { word: "listless", level: "C1-C2", meaning: "without energy or interest", example: "The heat left us listless." },
+                        { word: "apathetic", level: "C1-C2", meaning: "not interested or caring", example: "Many voters feel apathetic." },
+                        {
+                            word: "lackadaisical",
+                            level: "C1-C2",
+                            meaning: "showing little care or enthusiasm",
+                            example: "His lackadaisical attitude lost us the client.",
+                        },
+                        { word: "slapdash", level: "C1-C2", meaning: "done carelessly and too fast", example: "The repair was slapdash." },
+                        { word: "remiss", level: "C1-C2", meaning: "careless about a duty", example: "It was remiss of me not to reply." },
+                        { word: "feckless", level: "C1-C2", meaning: "weak and irresponsible", example: "He was a feckless young man." },
+                        { word: "a couch potato", level: "C1-C2", meaning: "a very inactive person", example: "Don't become a couch potato." },
+                        {
+                            word: "cut corners",
+                            level: "C1-C2",
+                            meaning: "do something cheaply or badly to save time",
+                            example: "Builders who cut corners put lives at risk.",
+                        },
+                        {
+                            word: "rest on your laurels",
+                            level: "C1-C2",
+                            meaning: "stop trying after success",
+                            example: "This is no time to rest on your laurels.",
+                        },
+                        {
+                            word: "have your head in the clouds",
+                            level: "C1-C2",
+                            meaning: "be dreamy and unrealistic",
+                            example: "You can't have your head in the clouds at work.",
+                        },
+                    ],
+                },
+                {
+                    part: 11,
+                    title: "Proud & Selfish",
+                    words: [
+                        { word: "proud", level: "A1-A2", meaning: "thinks highly of themselves", example: "He's too proud to say sorry." },
+                        {
+                            word: "arrogant",
+                            level: "B1-B2",
+                            meaning: "thinks they are better than others",
+                            example: "The arrogant player ignored his team.",
+                        },
+                        { word: "vain", level: "B1-B2", meaning: "too interested in their looks", example: "She is vain about her hair." },
+                        { word: "conceited", level: "C1-C2", meaning: "too proud of themselves", example: "He's conceited about his marks." },
+                        { word: "big-headed", level: "B1-B2", meaning: "thinks they are too important", example: "Success made him big-headed." },
+                        {
+                            word: "boastful",
+                            level: "B1-B2",
+                            meaning: "talks too proudly about themselves",
+                            example: "Don't be boastful about your wins.",
+                        },
+                        { word: "snobbish", level: "B1-B2", meaning: "looks down on others", example: "The snobbish guest ignored us." },
+                        { word: "pompous", level: "C1-C2", meaning: "acts very self-important", example: "The pompous man spoke for an hour." },
+                        {
+                            word: "self-centred",
+                            level: "B1-B2",
+                            meaning: "thinks only about themselves",
+                            example: "A self-centred friend never listens.",
+                        },
+                        { word: "selfish", level: "B1-B2", meaning: "cares only about themselves", example: "It's selfish not to share." },
+                        { word: "greedy", level: "B1-B2", meaning: "wants more than needed", example: "Don't be greedy; leave some cake." },
+                        { word: "stingy", level: "B1-B2", meaning: "doesn't like spending or sharing", example: "He's too stingy to buy a gift." },
+                        {
+                            word: "jealous",
+                            level: "B1-B2",
+                            meaning: "upset about what others have",
+                            example: "She was jealous of her friend's phone.",
+                        },
+                        { word: "envious", level: "B1-B2", meaning: "wants what others have", example: "I'm envious of your holiday." },
+                        {
+                            word: "possessive",
+                            level: "B1-B2",
+                            meaning: "wants someone all to themselves",
+                            example: "He is possessive about his toys.",
+                        },
+                        { word: "spoilt", level: "B1-B2", meaning: "used to getting everything", example: "The spoilt child cried for sweets." },
+                        { word: "demanding", level: "B1-B2", meaning: "expects too much from others", example: "My boss is very demanding." },
+                        { word: "entitled", level: "B1-B2", meaning: "expects special treatment", example: "He acts entitled at work." },
+                        { word: "pushy", level: "B1-B2", meaning: "forces their wishes on others", example: "The pushy salesman wouldn't leave." },
+                        { word: "controlling", level: "B1-B2", meaning: "wants power over others", example: "She has a controlling partner." },
+                        {
+                            word: "manipulative",
+                            level: "C1-C2",
+                            meaning: "tricks people to get what they want",
+                            example: "Be careful; he's manipulative.",
+                        },
+                        { word: "dishonest", level: "B1-B2", meaning: "doesn't tell the truth", example: "A dishonest shopkeeper cheated us." },
+                        { word: "deceitful", level: "C1-C2", meaning: "hides the truth to trick people", example: "It was a deceitful plan." },
+                        { word: "two-faced", level: "B1-B2", meaning: "says one thing, does another", example: "Don't trust that two-faced man." },
+                        { word: "cunning", level: "B1-B2", meaning: "clever in a tricky way", example: "The cunning thief escaped." },
+                        { word: "haughty", level: "C1-C2", meaning: "proud and unfriendly", example: "She gave him a haughty stare." },
+                        {
+                            word: "hubristic",
+                            level: "C1-C2",
+                            meaning: "dangerously overconfident",
+                            example: "The hubristic leader ignored every warning.",
+                        },
+                        {
+                            word: "narcissistic",
+                            level: "C1-C2",
+                            meaning: "admires yourself far too much",
+                            example: "Narcissistic people crave praise.",
+                        },
+                        {
+                            word: "egotistical",
+                            level: "C1-C2",
+                            meaning: "thinks you are the most important",
+                            example: "His egotistical speech bored us.",
+                        },
+                        {
+                            word: "self-serving",
+                            level: "C1-C2",
+                            meaning: "acting only for your own benefit",
+                            example: "It was a self-serving explanation.",
+                        },
+                        {
+                            word: "avaricious",
+                            level: "C1-C2",
+                            meaning: "extremely greedy for money",
+                            example: "The avaricious landlord doubled the rent.",
+                        },
+                        {
+                            word: "parsimonious",
+                            level: "C1-C2",
+                            meaning: "very unwilling to spend",
+                            example: "The parsimonious uncle reused tea bags.",
+                        },
+                        {
+                            word: "overbearing",
+                            level: "C1-C2",
+                            meaning: "trying to control others rudely",
+                            example: "Her overbearing father chose her career.",
+                        },
+                        { word: "duplicitous", level: "C1-C2", meaning: "deliberately deceiving", example: "He proved to be a duplicitous partner." },
+                        {
+                            word: "on your high horse",
+                            level: "C1-C2",
+                            meaning: "acting morally superior",
+                            example: "Don't get on your high horse with me.",
+                        },
+                        {
+                            word: "too big for your boots",
+                            level: "C1-C2",
+                            meaning: "thinking you are very important",
+                            example: "Don't let a promotion make you too big for your boots.",
+                        },
+                        {
+                            word: "look down your nose at",
+                            level: "C1-C2",
+                            meaning: "treat as inferior",
+                            example: "Never look down your nose at honest work.",
+                        },
+                    ],
+                },
+                {
+                    part: 12,
+                    title: "Moody & Difficult",
+                    words: [
+                        { word: "moody", level: "B1-B2", meaning: "mood changes often", example: "Teenagers can be moody." },
+                        { word: "grumpy", level: "B1-B2", meaning: "easily annoyed", example: "Dad is grumpy before coffee." },
+                        { word: "bad-tempered", level: "B1-B2", meaning: "gets angry easily", example: "The bad-tempered man shouted." },
+                        { word: "short-tempered", level: "B1-B2", meaning: "loses temper quickly", example: "Our short-tempered coach yells a lot." },
+                        {
+                            word: "hot-headed",
+                            level: "B1-B2",
+                            meaning: "acts angrily without thinking",
+                            example: "The hot-headed player got a red card.",
+                        },
+                        { word: "irritable", level: "B1-B2", meaning: "easily annoyed", example: "I get irritable when hungry." },
+                        { word: "touchy", level: "B1-B2", meaning: "easily upset", example: "He's touchy about his weight." },
+                        { word: "sulky", level: "C1-C2", meaning: "silent and annoyed", example: "The sulky child wouldn't talk." },
+                        { word: "bitter", level: "B1-B2", meaning: "angry about the past", example: "She is still bitter about losing the job." },
+                        { word: "negative", level: "B1-B2", meaning: "always sees the bad side", example: "Don't be so negative!" },
+                        { word: "pessimistic", level: "B1-B2", meaning: "expects bad things", example: "He's pessimistic about the match." },
+                        { word: "gloomy", level: "B1-B2", meaning: "sad and without hope", example: "Why are you so gloomy today?" },
+                        { word: "stubborn", level: "B1-B2", meaning: "won't change their mind", example: "My grandpa is very stubborn." },
+                        { word: "obstinate", level: "C1-C2", meaning: "refuses to change", example: "The obstinate child refused to eat." },
+                        { word: "fussy", level: "B1-B2", meaning: "hard to please", example: "He's fussy about food." },
+                        { word: "picky", level: "B1-B2", meaning: "very choosy", example: "My son is a picky eater." },
+                        { word: "critical", level: "B1-B2", meaning: "finds fault easily", example: "She is critical of everything I do." },
+                        { word: "impatient", level: "B1-B2", meaning: "can't wait calmly", example: "Don't be impatient in the queue." },
+                        {
+                            word: "nosy",
+                            level: "B1-B2",
+                            meaning: "too interested in others' business",
+                            example: "Our nosy neighbour watches everyone.",
+                        },
+                        { word: "argumentative", level: "C1-C2", meaning: "likes to argue", example: "He's argumentative at dinner." },
+                        {
+                            word: "unpredictable",
+                            level: "B1-B2",
+                            meaning: "you can't guess what they'll do",
+                            example: "Her moods are unpredictable.",
+                        },
+                        { word: "dramatic", level: "B1-B2", meaning: "overreacts to small things", example: "Don't be so dramatic!" },
+                        { word: "clingy", level: "B1-B2", meaning: "depends on someone too much", example: "The clingy toddler won't let go." },
+                        { word: "whiny", level: "B1-B2", meaning: "complains in an annoying way", example: "The whiny child wanted sweets." },
+                        { word: "difficult", level: "A1-A2", meaning: "hard to deal with", example: "The customer was very difficult." },
+                        {
+                            word: "capricious",
+                            level: "C1-C2",
+                            meaning: "changes suddenly without reason",
+                            example: "A capricious boss is hard to please.",
+                        },
+                        {
+                            word: "mercurial",
+                            level: "C1-C2",
+                            meaning: "mood or mind changes quickly",
+                            example: "The mercurial artist tore up his own work.",
+                        },
+                        { word: "volatile", level: "C1-C2", meaning: "likely to become angry suddenly", example: "He has a volatile temper." },
+                        { word: "petulant", level: "C1-C2", meaning: "childishly bad-tempered", example: "She gave a petulant sigh." },
+                        {
+                            word: "cantankerous",
+                            level: "C1-C2",
+                            meaning: "always complaining and arguing",
+                            example: "The cantankerous old man shouted at pigeons.",
+                        },
+                        { word: "irascible", level: "C1-C2", meaning: "easily made angry", example: "The irascible chef threw a spoon." },
+                        {
+                            word: "intractable",
+                            level: "C1-C2",
+                            meaning: "very hard to control or persuade",
+                            example: "He is an intractable negotiator.",
+                        },
+                        {
+                            word: "curmudgeonly",
+                            level: "C1-C2",
+                            meaning: "bad-tempered, often when old",
+                            example: "His curmudgeonly remarks hide a soft side.",
+                        },
+                        {
+                            word: "have a short fuse",
+                            level: "C1-C2",
+                            meaning: "get angry very quickly",
+                            example: "If you have a short fuse, count to ten.",
+                        },
+                        {
+                            word: "a loose cannon",
+                            level: "C1-C2",
+                            meaning: "someone unpredictable and risky",
+                            example: "The new spokesman is a loose cannon.",
+                        },
+                        {
+                            word: "have a chip on your shoulder",
+                            level: "C1-C2",
+                            meaning: "feel angry about past unfairness",
+                            example: "It's hard to succeed if you have a chip on your shoulder.",
+                        },
+                        {
+                            word: "blow hot and cold",
+                            level: "C1-C2",
+                            meaning: "keep changing your attitude",
+                            example: "Some clients blow hot and cold.",
+                        },
+                    ],
+                },
+            ];
+
+            /* ===================== 2. REUSABLE TABLE COMPONENT ===================== */
+            /**
+             * DataTable(container, rows, options) adds one table to the container.
+             *   rows      : array of objects. Columns and headings come from the keys.
+             *   title     : heading above the table (optional)
+             *   highlight : key whose value is highlighted in every text column (optional)
+             *   level     : key holding "A1-A2", "B1-B2" or "C1-C2"; groups and colours the list (optional)
+             */
+            function DataTable(container, rows, { title = "", highlight = "", level = "" } = {}) {
+                if (!rows.length) return;
+                const keys = Object.keys(rows[0]).filter((k) => k !== level);
+                const tone = (v) =>
+                    `dt-${String(v ?? "")
+                        .charAt(0)
+                        .toLowerCase()}`;
+                const esc = (v) =>
+                    String(v ?? "")
+                        .replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;")
+                        .replace(/"/g, "&quot;");
+                const label = (k) => (k === "no" ? "No." : k[0].toUpperCase() + k.slice(1));
+
+                // Number columns stay narrow; text columns share space by average length
+                const isNum = (k) => rows.every((r) => typeof r[k] === "number");
+                const grow = (k) => Math.max(8, rows.reduce((s, r) => s + String(r[k] ?? "").length, 0) / rows.length);
+                const cols = keys.map((k) => ({ k, num: isNum(k), grow: grow(k) }));
+
+                const mark = (value, term) => {
+                    const text = esc(value);
+                    if (!term) return text;
+                    const safe = esc(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                    return text.replace(new RegExp(`(?<![\\w-])${safe}(?![\\w-])`, "gi"), "<mark>$&</mark>");
+                };
+
+                const cell = (c, content, role = "cell", extra = "") =>
+                    `<div class="dt-cell${c.num ? " dt-num" : ""}${c.k === highlight ? " dt-keycol" : ""}${extra}" role="${role}" data-label="${esc(label(c.k))}" style="--dt-grow:${c.grow}">${content}</div>`;
+
+                const head = cols.map((c) => cell(c, esc(label(c.k)), "columnheader")).join("");
+                const nameKey = highlight || (cols.find((c) => !c.num) || cols[0]).k;
+                const chip = (r, i) =>
+                    `<button type="button" class="dt-chip ${level ? tone(r[level]) : ""}" data-row="${i}">${esc(r[nameKey])}</button>`;
+                // Keep all words in one wrapped flex box; level is indicated by chip colour.
+                const chips = `<div class="dt-index">${rows.map(chip).join("")}</div>`;
+                const levelBadges = level
+                    ? [...new Set(rows.map((r) => r[level]).filter(Boolean))]
+                          .sort()
+                          .map((lv) => `<span class="dt-level ${tone(lv)}">${esc(lv)}</span>`)
+                          .join("")
+                    : "";
+
+                const body = rows
+                    .map(
+                        (r) =>
+                            `<div class="dt-row" role="row" tabindex="-1">${cols
+                                .map((c) => {
+                                    const isKey = c.k === highlight;
+                                    const phrase = isKey && String(r[c.k]).includes(" ") ? " dt-phrase" : "";
+                                    return cell(c, mark(r[c.k], r[highlight]), "cell", (isKey ? " dt-key" : "") + phrase);
+                                })
+                                .join("")}</div>`,
+                    )
+                    .join("");
+
+                container.insertAdjacentHTML(
+                    "beforeend",
+                    `
+                        <section class="dt">
+                            ${title ? `<h2 class="dt-title"><span>${esc(title)}</span><span class="dt-levels">${levelBadges}</span><small>${rows.length} items</small></h2>` : ""}
+                            ${chips}
+                            <div role="table">
+                                <div class="dt-row dt-head" role="row">${head}</div>
+                                ${body}
+                            </div>
+                            <button type="button" class="dt-top">&uarr; Back to words</button>
+                        </section>
+                    `,
+                );
+
+                // Click a word to jump to its record; works for each table independently
+                const section = container.lastElementChild;
+                const records = section.querySelectorAll(".dt-row:not(.dt-head)");
+                section.addEventListener("click", (e) => {
+                    if (e.target.closest(".dt-top")) {
+                        section.querySelector(".dt-index").scrollIntoView({ behavior: "smooth", block: "center" });
+                        return;
+                    }
+                    const card = e.target.closest(".dt-row:not(.dt-head)");
+                    if (card && DataTable.small.matches) {
+                        DataTable.toggle(card);
+                        return;
+                    }
+                    const chip = e.target.closest(".dt-chip");
+                    if (!chip) return;
+                    const row = records[chip.dataset.row];
+                    records.forEach((x) => x.classList.remove("dt-active"));
+                    void row.offsetWidth; // restart the animation
+                    row.classList.add("dt-active");
+                    row.focus({ preventScroll: true });
+                    row.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+                section.addEventListener("keydown", (e) => {
+                    if (!DataTable.small.matches || (e.key !== "Enter" && e.key !== " ")) return;
+                    if (!e.target.matches(".dt-row")) return;
+                    e.preventDefault();
+                    DataTable.toggle(e.target);
+                });
+                DataTable.setMode(section);
+            }
+
+            // Card mode (small screens): cards can be focused and opened; table mode: plain rows
+            DataTable.small = window.matchMedia("(max-width:700px)");
+            DataTable.toggle = (card) => card.setAttribute("aria-expanded", card.classList.toggle("dt-open"));
+            DataTable.setMode = (section) =>
+                section.querySelectorAll(".dt-row:not(.dt-head)").forEach((row) => {
+                    const small = DataTable.small.matches;
+                    row.setAttribute("role", small ? "button" : "row");
+                    row.tabIndex = small ? 0 : -1;
+                    if (small) row.setAttribute("aria-expanded", row.classList.contains("dt-open"));
+                    else row.removeAttribute("aria-expanded");
+                });
+            DataTable.small.addEventListener("change", () => document.querySelectorAll(".dt").forEach(DataTable.setMode));
+
+            /* ===================== 3. THIS PAGE ===================== */
+            const select = document.getElementById("category");
+            const search = document.getElementById("search");
+            const content = document.getElementById("content");
+
+            const total = CATEGORIES.reduce((n, c) => n + c.words.length, 0);
+            select.add(new Option(`All categories (${total})`, "all"));
+            CATEGORIES.forEach((c) => select.add(new Option(`${c.part}. ${c.title} (${c.words.length})`, c.part)));
+
+            document.getElementById("total").textContent = total;
+            const status = document.getElementById("status");
+
+            // Ignore case, accents, curly apostrophes, hyphens and extra spaces
+            const normalize = (text) =>
+                text
+                    .normalize("NFD")
+                    .replace(/\p{M}/gu, "")
+                    .toLowerCase()
+                    .replace(/[’‘]/g, "'")
+                    .replace(/[-\s]+/g, " ")
+                    .trim();
+
+            // Every typed term must appear somewhere; "easygoing" also finds "easy-going"
+            function matches(entry, terms) {
+                const text = normalize(Object.values(entry).join(" "));
+                const joined = normalize(entry.word).replace(/ /g, "");
+                return terms.every((t) => text.includes(t) || joined.includes(t));
+            }
+
+            function render() {
+                const terms = normalize(search.value).split(" ").filter(Boolean);
+                const searching = terms.length > 0;
+                let found = 0;
+                content.innerHTML = "";
+                CATEGORIES.filter((c) => searching || select.value === "all" || select.value == c.part).forEach((c) => {
+                    const words = searching ? c.words.filter((w) => matches(w, terms)) : c.words;
+                    found += words.length;
+                    DataTable(content, words, { title: c.title, highlight: "word", level: "level" });
+                });
+                status.hidden = !searching || !found;
+                status.textContent = `${found} ${found === 1 ? "result" : "results"} in all categories`;
+                document.getElementById("empty").hidden = found > 0;
+            }
+
+            select.addEventListener("change", () => {
+                search.value = ""; // choosing a category ends the search
+                render();
+                window.scrollTo(0, 0);
+            });
+            search.addEventListener("input", render);
+            // Keep the table header just below the sticky dropdown and search bar
+            const controls = document.querySelector(".controls");
+            new ResizeObserver(() => document.documentElement.style.setProperty("--dt-top", controls.offsetHeight + "px")).observe(controls);
+
+            select.value = "1";
+            render();
+        </script>
+    </body>
+</html>

@@ -61,9 +61,7 @@ const tabularFiles = [
     { fileName: "600 Idioms with examples.txt", url: "#", ...colorSet1, tag: ["Idiom"] },
 ];
 
-const htmlFiles = [
-    { fileName: "300 Personality Words.html", url: "#", ...colorSet1, tag: ["Vocabulary"] },
-];
+const htmlFiles = [{ fileName: "Personality Words.html", url: "#", ...colorSet1, tag: ["Vocabulary"] }];
 
 // TODO----------------- CSV files -------------------------
 const writingFiles = [
@@ -205,6 +203,7 @@ const vocabFiles = [
     { fileName: "DailyVocabNotes.csv", url: "#", ...colorSet2 },
     { fileName: "SpeakingBandComparison.csv", url: "#", ...colorSet2 },
     { fileName: "UncountableNouns.csv", url: "https://ieltsliz.com/uncountable-nouns-word-list/", ...colorSet2, tag: ["Grammar"] },
+    { fileName: "sample_table.csv", url: "#", ...colorSet2, tag: ["table"] },
 ];
 
 // console.log(pdfFiles.length);
