@@ -5436,6 +5436,16 @@ const TEWS2026 = [
         videoPID: null,
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261214",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261221_tews_that_old_chestnut_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pnmqn2.jpg",
+        episode: "Episode 261221 / 21 Dec 2026",
+        title: "That old chestnut ",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261221_tews_that_old_chestnut_transcript.pdf"],
+        type: "TEWS",
+        videoPID: null,
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261221",
+    },
 ];
 const LEFTN2024 = [
     {
@@ -6727,6 +6737,16 @@ const LEFTN2026 = [
         type: "LEFTN",
         videoPID: "p0ptjqcc",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261216",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261223_LEFTN_2026_top_stories_download.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pty874.jpg",
+        episode: "Episode 261223 / 23 Dec 2026",
+        title: "Top news stories of 2026",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/LEFTN/261223_LEFTN_2026_top_stories_worksheet.pdf"],
+        type: "LEFTN",
+        videoPID: "p0pvllyl",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/learning-english-from-the-news_2026/261223",
     },
 ];
 

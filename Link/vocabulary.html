@@ -673,7 +673,8 @@
                     const split = (str, sep) => str.split(new RegExp(`(?<!\\\\)${sep}`)).map((s) => s.trim());
                     const rows = split(body, ";")
                         .filter(Boolean)
-                        .map((row) => split(row, "~").map((c) => c.replace(/\\([;~])/g, "$1")));
+                        .map((row) => split(row, "(?:~|\\t)").map((c) => c.replace(/\\([;~])/g, "$1")));
+                    // .map((row) => split(row, "~").map((c) => c.replace(/\\([;~])/g, "$1")));
                     if (!rows.length) return "";
 
                     const numbered = flags.includes("#");
@@ -713,12 +714,12 @@
                     return `
                     <div data-table class="flex flex-col gap-2 w-full min-w-0">
                         ${label.trim() ? `<span class="font-semibold text-rose-700 text-2xl">${highlightTerms(label.trim())}:</span>` : ""}
-                        ${rows.length >= 6 ? `<input data-filter type="search" placeholder="Filter ${rows.length} rows..." class="w-full px-3 py-1 text-lg border border-indigo-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-300">` : ""}
                         <div class="w-full overflow-x-auto rounded-lg">
                             <table class="w-full table-auto border-collapse text-xl text-violet-950">
                                 ${thead}<tbody>${tbody}</tbody>
                             </table>
                         </div>
+                        ${rows.length >= 6 ? `<input data-filter type="search" placeholder="Filter ${rows.length} rows..." class="w-full px-3 py-1 text-lg border border-indigo-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-300">` : ""}
                     </div>`;
                 }
 
@@ -893,8 +894,9 @@
                         const menu = document.createElement("details");
                         menu.className = "relative";
                         menu.innerHTML = `
-                        <summary class="${btn} list-none">Columns</summary>
-                        <div class="absolute right-0 z-10 mt-1 p-2 min-w-40 flex flex-col gap-1 bg-white border border-indigo-200 rounded-lg shadow-lg text-base"></div>`;
+                            <summary class="${btn} list-none">Columns</summary>
+                            <div class="absolute right-0 z-10 mt-1 p-2 min-w-40 flex flex-col gap-1 bg-white border border-indigo-200 rounded-lg shadow-lg text-base"></div>
+                        `;
                         dataCells.forEach((c, n) => {
                             const label = document.createElement("label");
                             label.className = "flex items-center gap-2 cursor-pointer";
@@ -990,7 +992,7 @@
                                 });
                         }
 
-                        table.parentElement.before(bar);
+                        table.parentElement.after(bar);
                         refreshHandles();
                     });
                 }
@@ -1100,7 +1102,7 @@
                 container.style.justifyContent = `center`;
                 loadCSVFromFolder({ fileName: filename, url: "#", ...colorSet3 });
             }
-            // testFunction(1, 1000, "100 Useful Idioms for the IELTS Speaking Test.csv");
+            testFunction(1, 1380, "sample_table.csv");
             // testFunction(1, 650, "IELTS-Speaking-Success-Idioms (Keith).csv");
             // testFunction(1, 760, "UncountableNouns.csv");
 
