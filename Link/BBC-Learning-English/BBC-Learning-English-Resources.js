@@ -2641,6 +2641,19 @@ const SME2026 = [
         videoPID: "p0ps7x3p",
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261217",
     },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/6min/261224_6_minute_english_what_makes_a_good_gift_download_.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pvh0cp.jpg",
+        episode: "Episode 261224 / 24 Dec 2026",
+        title: "What makes a good gift?",
+        transcripts: [
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261224_6_minute_english_what_makes_a_good_gift_worksheet_.pdf",
+            "https://downloads.bbc.co.uk/learningenglish/features/6min/261224_6_minute_english_what_makes_a_good_gift_transcript.pdf",
+        ],
+        type: "SME",
+        videoPID: "p0pvh0tr",
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261224",
+    },
 ];
 const TEWS2021 = [
     {
@@ -5445,6 +5458,16 @@ const TEWS2026 = [
         type: "TEWS",
         videoPID: null,
         webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261221",
+    },
+    {
+        audioLink: "https://downloads.bbc.co.uk/learningenglish/features/tews/261228_tews_take_the_L_download_.mp3",
+        bgImageLink: "https://ichef.bbci.co.uk/images/ic/1200xn/p0pnw9w2.jpg",
+        episode: "Episode 261228 / 28 Dec 2026",
+        title: "Take the L",
+        transcripts: ["https://downloads.bbc.co.uk/learningenglish/features/tews/261228_tews_take_the_L_transcript.pdf"],
+        type: "TEWS",
+        videoPID: null,
+        webUrl: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak_2026/ep-261228",
     },
 ];
 const LEFTN2024 = [

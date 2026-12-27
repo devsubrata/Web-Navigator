@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Clause Reduction in English</title>
+        <style>
+            body {
+                margin: 0;
+                font-family:
+                    system-ui,
+                    Segoe UI,
+                    Arial,
+                    sans-serif;
+                background: #f6f4ef;
+                color: #172033;
+                line-height: 1.55;
+            }
+            header {
+                background: #14213d;
+                color: #fff;
+                padding: 26px 16px;
+                text-align: center;
+            }
+            h1 {
+                margin: 0;
+            }
+            main {
+                max-width: 920px;
+                margin: auto;
+                padding: 0 16px 60px;
+            }
+            .bar {
+                position: sticky;
+                top: 0;
+                background: #f6f4ef;
+                padding: 10px 0;
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                border-bottom: 1px solid #ddd;
+            }
+            input,
+            select,
+            button {
+                font: inherit;
+                padding: 8px 12px;
+                border-radius: 9px;
+                border: 1px solid #cbd5e1;
+                background: #fff;
+                color: #172033;
+            }
+            input {
+                flex: 1;
+                min-width: 180px;
+            }
+            button {
+                cursor: pointer;
+            }
+            .card {
+                background: #fff;
+                border-radius: 12px;
+                padding: 14px 20px;
+                margin: 10px 0;
+                box-shadow: 0 2px 10px #0000000f;
+            }
+            h2 {
+                margin: 30px 0 4px;
+                color: #1d4ed8;
+            }
+            .ex {
+                font-family: Georgia, serif;
+                font-size: 19px;
+            }
+            .red {
+                color: #047857;
+                font-weight: 600;
+            }
+            .warn {
+                color: #9a3412;
+            }
+            .opt {
+                display: block;
+                width: 100%;
+                text-align: left;
+                margin: 6px 0;
+            }
+            .right {
+                background: #dcfce7;
+            }
+            .wrong {
+                background: #fee2e2;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Clause Reduction in English</h1>
+            <p>Advanced examples: full clause → reduced form</p>
+        </header>
+        <main>
+            <div class="card">
+                <b>What is it?</b> Clause reduction shortens a dependent clause into a phrase while keeping the essential meaning. Try each reduction
+                yourself before revealing it.
+                <p class="warn">
+                    <b>Golden rule:</b> in adverbial reductions the hidden subject must match the main subject, or you get a dangling modifier. ✗
+                    <i>Having read the report, the problem was obvious.</i> ✓ <i>Having read the report, we saw the problem.</i>
+                </p>
+            </div>
+            <div class="bar">
+                <select id="sel" aria-label="Category"></select
+                ><input id="find" placeholder="Search examples" /><button id="all">Show all answers</button>
+            </div>
+            <div id="list"></div>
+            <h2>Quick quiz</h2>
+            <div id="quiz"></div>
+        </main>
+        <script>
+            const S = [
+                    [
+                        "Relative: active (-ing)",
+                        "Drop who/which/that and use the -ing form. It also works for states that never take the continuous.",
+                        "Do not use -ing for a single completed event before the main one.",
+                        [
+                            [
+                                "The researchers who are investigating the outbreak have declined to comment.",
+                                "The researchers investigating the outbreak have declined to comment.",
+                            ],
+                            [
+                                "Any contract that contains such a clause should be reviewed by a lawyer.",
+                                "Any contract containing such a clause should be reviewed by a lawyer.",
+                            ],
+                            [
+                                "Residents who live near the reactor have demanded an independent inquiry.",
+                                "Residents living near the reactor have demanded an independent inquiry.",
+                            ],
+                            [
+                                "The treaty, which binds all member states, cannot be amended unilaterally.",
+                                "The treaty, binding all member states, cannot be amended unilaterally.",
+                            ],
+                            [
+                                "Passengers who wish to claim compensation must retain their tickets.",
+                                "Passengers wishing to claim compensation must retain their tickets.",
+                            ],
+                            [
+                                "Prices rose by twelve per cent, which alarmed the central bank.",
+                                "Prices rose by twelve per cent, alarming the central bank.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Relative: passive (past participle)",
+                        "Drop the relative pronoun and the verb be. Keep being for an action in progress.",
+                        "The participle must have a passive meaning.",
+                        [
+                            [
+                                "The measures that were announced last week have already been challenged.",
+                                "The measures announced last week have already been challenged.",
+                            ],
+                            [
+                                "The hypothesis, which was once dismissed as fanciful, is now widely accepted.",
+                                "The hypothesis, once dismissed as fanciful, is now widely accepted.",
+                            ],
+                            [
+                                "Candidates who are shortlisted for the post will be notified in writing.",
+                                "Candidates shortlisted for the post will be notified in writing.",
+                            ],
+                            [
+                                "The bridge that is being built across the estuary will halve journey times.",
+                                "The bridge being built across the estuary will halve journey times.",
+                            ],
+                            [
+                                "Manuscripts which have been damaged by damp require specialist treatment.",
+                                "Manuscripts damaged by damp require specialist treatment.",
+                            ],
+                            [
+                                "The sum that was owed to the creditors far exceeded the company's assets.",
+                                "The sum owed to the creditors far exceeded the company's assets.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Relative: appositive, adjective, prepositional",
+                        "Drop the relative pronoun and be, leaving a noun, adjective or prepositional phrase.",
+                        "Keep the commas if the original clause was non-defining.",
+                        [
+                            [
+                                "Professor Rahman, who is a leading authority on phonetics, will chair the session.",
+                                "Professor Rahman, a leading authority on phonetics, will chair the session.",
+                            ],
+                            [
+                                "The committee, which was aware of the risks, approved the plan nonetheless.",
+                                "The committee, aware of the risks, approved the plan nonetheless.",
+                            ],
+                            [
+                                "All the documents that are relevant to the case have been sealed.",
+                                "All the documents relevant to the case have been sealed.",
+                            ],
+                            [
+                                "The villages that are along the coast are the most vulnerable.",
+                                "The villages along the coast are the most vulnerable.",
+                            ],
+                            [
+                                "His second novel, which was a commercial failure, is now considered his finest.",
+                                "His second novel, a commercial failure, is now considered his finest.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Relative: to-infinitive",
+                        "After first, last, only, superlatives, or to express what should be done, use to + verb.",
+                        "Use to be + past participle for passive meaning.",
+                        [
+                            ["She was the first woman who headed the institute.", "She was the first woman to head the institute."],
+                            ["He was the only witness who came forward.", "He was the only witness to come forward."],
+                            [
+                                "This is the most ambitious project that the agency has ever undertaken.",
+                                "This is the most ambitious project ever undertaken by the agency.",
+                            ],
+                            [
+                                "There are several issues that must be resolved before the merger.",
+                                "There are several issues to be resolved before the merger.",
+                            ],
+                            ["We need a mediator whom both sides can trust.", "We need a mediator for both sides to trust."],
+                        ],
+                    ],
+                    [
+                        "Adverbial: time",
+                        "Drop the subject and be, or change the verb to -ing / having + V3.",
+                        "Both clauses must share the same subject.",
+                        [
+                            [
+                                "While she was conducting the experiment, she noticed an anomaly.",
+                                "While conducting the experiment, she noticed an anomaly.",
+                            ],
+                            [
+                                "After he had reviewed the evidence, the judge reversed his ruling.",
+                                "Having reviewed the evidence, the judge reversed his ruling.",
+                            ],
+                            ["Before you submit your thesis, check every citation.", "Before submitting your thesis, check every citation."],
+                            ["Since he took office, the mayor has cut spending twice.", "Since taking office, the mayor has cut spending twice."],
+                            [
+                                "Once it has been opened, the solution must be used within a day.",
+                                "Once opened, the solution must be used within a day.",
+                            ],
+                            [
+                                "When they were confronted with the figures, the directors fell silent.",
+                                "When confronted with the figures, the directors fell silent.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Adverbial: reason",
+                        "Drop because/since/as and the subject; use -ing, having + V3 or a past participle.",
+                        "Negative forms put not first: Not knowing, not having seen.",
+                        [
+                            ["Because he did not wish to offend his host, he said nothing.", "Not wishing to offend his host, he said nothing."],
+                            [
+                                "As she had not been briefed in advance, the envoy was caught off guard.",
+                                "Not having been briefed in advance, the envoy was caught off guard.",
+                            ],
+                            [
+                                "Since they were convinced of his innocence, his colleagues raised funds for his defence.",
+                                "Convinced of his innocence, his colleagues raised funds for his defence.",
+                            ],
+                            [
+                                "Because it is small and remote, the island has developed unique wildlife.",
+                                "Being small and remote, the island has developed unique wildlife.",
+                            ],
+                            [
+                                "As he had spent years abroad, he found the customs of home unfamiliar.",
+                                "Having spent years abroad, he found the customs of home unfamiliar.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Adverbial: condition and concession",
+                        "Keep the conjunction (if, unless, although, though, while) and drop the subject and be.",
+                        "Keeping the conjunction keeps the meaning clear.",
+                        [
+                            ["If it is taken in excess, the drug can damage the liver.", "If taken in excess, the drug can damage the liver."],
+                            ["Unless it is otherwise stated, all prices include tax.", "Unless otherwise stated, all prices include tax."],
+                            [
+                                "Although she was exhausted by the journey, she insisted on attending.",
+                                "Although exhausted by the journey, she insisted on attending.",
+                            ],
+                            ["Though they are rare, such errors can prove costly.", "Though rare, such errors can prove costly."],
+                            [
+                                "While he admitted that he had been careless, he denied any dishonesty.",
+                                "While admitting that he had been careless, he denied any dishonesty.",
+                            ],
+                            ["Whether it is true or not, the rumour has damaged the firm.", "Whether true or not, the rumour has damaged the firm."],
+                        ],
+                    ],
+                    [
+                        "Adverbial: purpose and result",
+                        "Use to / in order to / so as to for purpose, and -ing for a natural result.",
+                        "A result -ing phrase follows a comma.",
+                        [
+                            ["The firm restructured so that it could avoid insolvency.", "The firm restructured to avoid insolvency."],
+                            ["He lowered his voice so that he would not wake the child.", "He lowered his voice so as not to wake the child."],
+                            ["She arrived early so that she could secure a front seat.", "She arrived early in order to secure a front seat."],
+                            ["The dam burst, so that dozens of villages were flooded.", "The dam burst, flooding dozens of villages."],
+                            [
+                                "The evidence was so weak that it could not support a conviction.",
+                                "The evidence was too weak to support a conviction.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Noun clauses",
+                        "Replace a that-clause or wh-clause with an infinitive or gerund phrase.",
+                        "The verb or adjective decides which form is possible.",
+                        [
+                            ["The board has not decided what it should do next.", "The board has not decided what to do next."],
+                            ["He claims that he has discovered a new species.", "He claims to have discovered a new species."],
+                            ["She admitted that she had misread the data.", "She admitted having misread the data."],
+                            ["The minister denied that he had accepted any gifts.", "The minister denied having accepted any gifts."],
+                            ["It appears that the figures have been altered.", "The figures appear to have been altered."],
+                            ["I regret that I must inform you of the delay.", "I regret to inform you of the delay."],
+                        ],
+                    ],
+                    [
+                        "Absolute constructions",
+                        "The reduced clause keeps its own subject, different from the main subject.",
+                        "Do not delete the subject.",
+                        [
+                            ["As the talks had stalled, the union announced a strike.", "The talks having stalled, the union announced a strike."],
+                            [
+                                "If weather conditions permit, the launch will proceed at dawn.",
+                                "Weather conditions permitting, the launch will proceed at dawn.",
+                            ],
+                            ["After the votes had been counted, the result was declared.", "The votes having been counted, the result was declared."],
+                            [
+                                "She listened in silence, and her eyes were fixed on the floor.",
+                                "She listened in silence, her eyes fixed on the floor.",
+                            ],
+                            [
+                                "Because no quorum was present, the chair postponed the vote.",
+                                "No quorum being present, the chair postponed the vote.",
+                            ],
+                        ],
+                    ],
+                    [
+                        "Comparative clauses",
+                        "Omit words already understood after than or as.",
+                        "Make sure the comparison is still unambiguous.",
+                        [
+                            ["The results were better than we had expected they would be.", "The results were better than expected."],
+                            ["Call me as soon as it is possible.", "Call me as soon as possible."],
+                            ["The repairs cost more than was necessary.", "The repairs cost more than necessary."],
+                            ["The patient is breathing more easily than he was before.", "The patient is breathing more easily than before."],
+                        ],
+                    ],
+                ],
+                $ = (s) => document.querySelector(s),
+                el = (t, c, x) => {
+                    const e = document.createElement(t);
+                    if (c) e.className = c;
+                    if (x !== undefined) e.textContent = x;
+                    return e;
+                };
+            let shown = false;
+            $("#sel").append(new Option("All categories", ""));
+            S.forEach((s, i) => $("#sel").append(new Option(s[0], i)));
+            function draw() {
+                const k = $("#sel").value,
+                    q = $("#find").value.toLowerCase(),
+                    L = $("#list");
+                L.textContent = "";
+                S.forEach(([name, rule, care, rows], i) => {
+                    if (k !== "" && +k !== i) return;
+                    const hit = rows.filter((r) => r.join(" ").toLowerCase().includes(q));
+                    if (!hit.length) return;
+                    L.append(el("h2", "", name), el("div", "", rule), el("div", "warn", "Note: " + care));
+                    hit.forEach(([f, r]) => {
+                        const c = el("div", "card"),
+                            a = el("div", "ex red", "→ " + r),
+                            b = el("button", "", shown ? "Hide" : "Reveal");
+                        a.hidden = !shown;
+                        b.onclick = () => {
+                            a.hidden = !a.hidden;
+                            b.textContent = a.hidden ? "Reveal" : "Hide";
+                        };
+                        c.append(el("div", "ex", f), b, a);
+                        L.append(c);
+                    });
+                });
+                if (!L.children.length) L.append(el("p", "", "No examples match your search."));
+            }
+            $("#sel").onchange = $("#find").oninput = draw;
+            $("#all").onclick = () => {
+                shown = !shown;
+                $("#all").textContent = shown ? "Hide all answers" : "Show all answers";
+                draw();
+            };
+            draw();
+            // first option is correct; options are shuffled
+            [
+                [
+                    "Which sentence is correct?",
+                    [
+                        "Having finished the audit, we filed the report.",
+                        "Having finished the audit, the report was filed.",
+                        "Having finishing the audit, we filed the report.",
+                    ],
+                ],
+                [
+                    "Reduce: “The files that were deleted cannot be recovered.”",
+                    ["The files deleted cannot be recovered.", "The files deleting cannot be recovered.", "The files to delete cannot be recovered."],
+                ],
+                [
+                    "Reduce: “Because she had not received a reply, she wrote again.”",
+                    [
+                        "Not having received a reply, she wrote again.",
+                        "Having not reply received, she wrote again.",
+                        "Not receiving been a reply, she wrote again.",
+                    ],
+                ],
+                [
+                    "Reduce: “He was the last person who left the building.”",
+                    [
+                        "He was the last person to leave the building.",
+                        "He was the last person left to the building.",
+                        "He was the last person for leaving the building.",
+                    ],
+                ],
+                [
+                    "Which is an absolute construction?",
+                    ["The work completed, the crew departed.", "Completing the work, the crew departed.", "The crew, completing the work, departed."],
+                ],
+            ].forEach(([q, o], n) => {
+                const c = el("div", "card"),
+                    m = el("div");
+                c.append(el("b", "", n + 1 + ". " + q));
+                o.map((x) => [Math.random(), x])
+                    .sort((a, b) => a[0] - b[0])
+                    .forEach(([, x]) => {
+                        const b = el("button", "opt", x);
+                        b.onclick = () => {
+                            c.querySelectorAll(".opt").forEach((y) => {
+                                y.disabled = true;
+                                if (y.textContent === o[0]) y.classList.add("right");
+                            });
+                            const ok = x === o[0];
+                            if (!ok) b.classList.add("wrong");
+                            m.textContent = ok ? "Correct!" : "Not quite. The correct answer is highlighted.";
+                        };
+                        c.append(b);
+                    });
+                c.append(m);
+                $("#quiz").append(c);
+            });
+        </script>
+    </body>
+</html>

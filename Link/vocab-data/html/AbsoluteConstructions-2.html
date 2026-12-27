@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Absolute Constructions in English Grammar — Interactive Visual Explorer</title>
+        <style>
+            :root {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --border: #e2e8f0;
+                --text-main: #0f172a;
+                --text-muted: #475569;
+                --accent: #2563eb;
+                --accent-soft: #eff6ff;
+                --noun-bg: #fef3c7;
+                --noun-text: #92400e;
+                --noun-border: #f59e0b;
+                --mod-bg: #d1fae5;
+                --mod-text: #065f46;
+                --mod-border: #10b981;
+                --main-bg: #e0e7ff;
+                --main-text: #3730a3;
+                --main-border: #6366f1;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: var(--bg);
+                color: var(--text-main);
+                line-height: 1.6;
+                padding: 2rem 1rem;
+            }
+
+            .container {
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            header {
+                text-align: center;
+                margin-bottom: 2.5rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                margin-bottom: 0.5rem;
+                color: var(--text-main);
+            }
+
+            header p {
+                color: var(--text-muted);
+                max-width: 680px;
+                margin: 0 auto;
+                font-size: 1.05rem;
+            }
+
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                box-shadow:
+                    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+                    0 2px 4px -2px rgba(0, 0, 0, 0.05);
+                overflow: hidden;
+                margin-bottom: 2rem;
+            }
+
+            .tabs {
+                display: flex;
+                flex-wrap: wrap;
+                background: #f1f5f9;
+                border-bottom: 1px solid var(--border);
+                padding: 0.5rem;
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                flex: 1 1 auto;
+                padding: 0.65rem 1rem;
+                border: none;
+                border-radius: 10px;
+                background: transparent;
+                color: var(--text-muted);
+                font-weight: 600;
+                font-size: 0.9rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .tab-btn:hover {
+                background: rgba(255, 255, 255, 0.6);
+                color: var(--text-main);
+            }
+
+            .tab-btn.active {
+                background: var(--surface);
+                color: var(--accent);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .explorer-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0;
+            }
+
+            @media (max-width: 768px) {
+                .explorer-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .scene-pane {
+                background: #0f172a;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+                position: relative;
+                min-height: 320px;
+            }
+
+            .scene-pane svg {
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            }
+
+            .scene-caption {
+                color: #cbd5e1;
+                font-size: 0.85rem;
+                margin-top: 0.85rem;
+                text-align: center;
+            }
+
+            .details-pane {
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .badge {
+                display: inline-block;
+                background: var(--accent-soft);
+                color: var(--accent);
+                font-weight: 700;
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 0.25rem 0.65rem;
+                border-radius: 999px;
+                margin-bottom: 1rem;
+                width: fit-content;
+            }
+
+            .sentence-box {
+                font-size: 1.35rem;
+                font-weight: 600;
+                line-height: 1.7;
+                margin-bottom: 1.25rem;
+                padding: 1rem 1.25rem;
+                background: #f8fafc;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+            }
+
+            .part-noun {
+                background: var(--noun-bg);
+                color: var(--noun-text);
+                border-bottom: 2px solid var(--noun-border);
+                padding: 0.1rem 0.35rem;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: transform 0.15s ease;
+                display: inline-block;
+            }
+
+            .part-mod {
+                background: var(--mod-bg);
+                color: var(--mod-text);
+                border-bottom: 2px solid var(--mod-border);
+                padding: 0.1rem 0.35rem;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: transform 0.15s ease;
+                display: inline-block;
+            }
+
+            .part-main {
+                background: var(--main-bg);
+                color: var(--main-text);
+                border-bottom: 2px solid var(--main-border);
+                padding: 0.1rem 0.35rem;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: transform 0.15s ease;
+                display: inline-block;
+            }
+
+            .part-noun:hover,
+            .part-mod:hover,
+            .part-main:hover {
+                transform: translateY(-1px);
+                filter: brightness(0.97);
+            }
+
+            .legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .legend-item {
+                font-size: 0.8rem;
+                font-weight: 600;
+                padding: 0.25rem 0.6rem;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+            }
+
+            .dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+            }
+
+            .explanation-box {
+                background: #ffffff;
+                border-left: 4px solid var(--accent);
+                padding: 0.75rem 1rem;
+                font-size: 0.95rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+            }
+
+            .explanation-box strong {
+                color: var(--text-main);
+            }
+
+            .toggle-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 1rem;
+                border-top: 1px solid var(--border);
+                font-size: 0.9rem;
+            }
+
+            .toggle-btn {
+                background: var(--text-main);
+                color: #ffffff;
+                border: none;
+                padding: 0.45rem 0.9rem;
+                border-radius: 8px;
+                font-weight: 600;
+                font-size: 0.85rem;
+                cursor: pointer;
+            }
+
+            .toggle-btn:hover {
+                opacity: 0.9;
+            }
+
+            .guide-section {
+                padding: 2rem;
+            }
+
+            .guide-section h2 {
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+                color: var(--text-main);
+            }
+
+            .guide-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1.25rem;
+                margin-top: 1rem;
+            }
+
+            .guide-card {
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 1.25rem;
+            }
+
+            .guide-card h3 {
+                font-size: 1.05rem;
+                margin-bottom: 0.5rem;
+                color: var(--accent);
+            }
+
+            .guide-card p {
+                font-size: 0.92rem;
+                color: var(--text-muted);
+            }
+
+            .formula-banner {
+                background: var(--accent-soft);
+                border: 1px solid #bfdbfe;
+                border-radius: 12px;
+                padding: 1rem 1.25rem;
+                margin: 1rem 0 1.5rem 0;
+                font-weight: 600;
+                color: #1e3a8a;
+                text-align: center;
+                font-size: 1.05rem;
+            }
+
+            .quiz-section {
+                padding: 2rem;
+            }
+
+            .quiz-options {
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+                margin-top: 1rem;
+            }
+
+            .quiz-opt {
+                text-align: left;
+                padding: 0.85rem 1rem;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--surface);
+                font-size: 0.95rem;
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+
+            .quiz-opt:hover {
+                border-color: var(--accent);
+                background: var(--accent-soft);
+            }
+
+            .quiz-opt.correct {
+                background: #d1fae5;
+                border-color: #10b981;
+                color: #065f46;
+                font-weight: 600;
+            }
+
+            .quiz-opt.wrong {
+                background: #fee2e2;
+                border-color: #ef4444;
+                color: #991b1b;
+            }
+
+            .quiz-feedback {
+                margin-top: 1rem;
+                font-size: 0.92rem;
+                font-weight: 500;
+                color: var(--text-main);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Absolute Constructions in English Grammar</h1>
+                <p>
+                    An interactive visual guide to nominative absolutes—phrases that pair a noun with a modifier to add vivid context, cause, or
+                    background detail to an entire sentence.
+                </p>
+            </header>
+
+            <!-- Interactive Visual Explorer Card -->
+            <section class="card" aria-label="Interactive Scene Explorer">
+                <div class="tabs" id="sceneTabs">
+                    <button class="tab-btn active" data-index="0">1. Present Participle</button>
+                    <button class="tab-btn" data-index="1">2. Past Participle</button>
+                    <button class="tab-btn" data-index="2">3. Adjective Phrase</button>
+                    <button class="tab-btn" data-index="3">4. Prepositional Phrase</button>
+                </div>
+
+                <div class="explorer-grid">
+                    <div class="scene-pane">
+                        <div id="svgContainer"></div>
+                        <div class="scene-caption" id="sceneCaption"></div>
+                    </div>
+
+                    <div class="details-pane">
+                        <div>
+                            <span class="badge" id="patternBadge"></span>
+                            <div class="sentence-box" id="sentenceBox"></div>
+
+                            <div class="legend">
+                                <span class="legend-item" style="background: var(--noun-bg); color: var(--noun-text)">
+                                    <span class="dot" style="background: var(--noun-border)"></span> Noun / Pronoun
+                                </span>
+                                <span class="legend-item" style="background: var(--mod-bg); color: var(--mod-text)">
+                                    <span class="dot" style="background: var(--mod-border)"></span> Modifier
+                                </span>
+                                <span class="legend-item" style="background: var(--main-bg); color: var(--main-text)">
+                                    <span class="dot" style="background: var(--main-border)"></span> Independent Clause
+                                </span>
+                            </div>
+
+                            <div class="explanation-box" id="explanationBox"></div>
+                        </div>
+
+                        <div class="toggle-row">
+                            <span id="impliedLabel" style="color: var(--text-muted)">View underlying full clause equivalent:</span>
+                            <button class="toggle-btn" id="toggleClauseBtn">Show Clause Equivalent</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grammar Rules & Descriptions Card -->
+            <section class="card guide-section">
+                <h2>How Absolute Constructions Work</h2>
+                <p style="color: var(--text-muted)">
+                    An <strong>absolute construction</strong> (also called a <em>nominative absolute</em>) is a grammatically independent phrase
+                    attached to a sentence by a comma. Unlike regular participial phrases that must describe the subject of the main clause, an
+                    absolute construction carries <strong>its own subject</strong> and modifies the <strong>entire main clause</strong>.
+                </p>
+
+                <div class="formula-banner">
+                    [ Noun / Pronoun + Modifier (Participle / Adjective / Prepositional Phrase) ] + , + [ Main Independent Clause ]
+                </div>
+
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <h3>1. Sentence-Wide Modification</h3>
+                        <p>
+                            Standard modifiers attach to a single noun. Absolute phrases zoom out like a camera lens, explaining <em>why</em>,
+                            <em>when</em>, or <em>under what conditions</em> the main action happens.
+                        </p>
+                    </div>
+                    <div class="guide-card">
+                        <h3>2. Omitted "Being" Verbs</h3>
+                        <p>
+                            When the participle is <em>being</em> or <em>having been</em>, English frequently drops it. For example:
+                            <em>"Her arms [being] full of books, she nudged the door open."</em>
+                        </p>
+                    </div>
+                    <div class="guide-card">
+                        <h3>3. Flexible Sentence Position</h3>
+                        <p>
+                            While often placed at the start of a sentence to set the scene, absolute constructions can also appear in the middle or at
+                            the end to zoom in on a specific visual detail.
+                        </p>
+                    </div>
+                    <div class="guide-card">
+                        <h3>4. Avoiding Dangling Modifiers</h3>
+                        <p>
+                            Because an absolute phrase supplies its own noun subject, it never "dangles"—even when its subject is completely different
+                            from the subject of the main clause.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Interactive Check Card -->
+            <section class="card quiz-section">
+                <h2>Quick Practice Check</h2>
+                <p style="color: var(--text-muted); margin-top: 0.25rem">
+                    Which sentence uses a true <strong>absolute construction</strong> (where the opening phrase has its own noun subject distinct from
+                    the main clause subject)?
+                </p>
+                <div class="quiz-options" id="quizOptions">
+                    <button class="quiz-opt" data-correct="false">A. Walking briskly through the park, Maya spotted a rare owl.</button>
+                    <button class="quiz-opt" data-correct="true">B. The wind howling through the pines, the hikers hurried back to camp.</button>
+                    <button class="quiz-opt" data-correct="false">C. Exhausted after the long climb, the summit finally came into view.</button>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+            </section>
+        </div>
+
+        <script>
+            const scenes = [
+                {
+                    badge: "Pattern 1: Noun + Present Participle (-ing)",
+                    noun: "The sun",
+                    mod: "dipping below the horizon",
+                    main: "the campers lit their lantern.",
+                    clauseEquivalent: "Because the sun was dipping below the horizon, the campers lit their lantern.",
+                    explanation:
+                        "<strong>Why it works:</strong> 'The sun' is the subject of the participle 'dipping,' while 'the campers' is the subject of the main clause. Together, the absolute phrase sets the time and mood for the entire scene.",
+                    caption: "Visualizing simultaneous background action: the setting sun + campers lighting a lantern.",
+                    svg: `
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="55%" stop-color="#9d174d"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="260" fill="url(#duskSky)"/>
+            <!-- Setting Sun -->
+            <circle cx="295" cy="175" r="38" fill="#fef08a" opacity="0.95"/>
+            <!-- Mountains -->
+            <polygon points="0,180 95,105 195,180" fill="#312e81"/>
+            <polygon points="140,180 245,115 360,180" fill="#1e1b4b"/>
+            <!-- Ground -->
+            <rect x="0" y="175" width="400" height="85" fill="#0f172a"/>
+            <!-- Tent -->
+            <polygon points="55,185 110,125 165,185" fill="#2563eb"/>
+            <polygon points="110,125 135,185 85,185" fill="#1d4ed8"/>
+            <!-- Glowing Lantern -->
+            <circle cx="205" cy="175" r="22" fill="#fde047" opacity="0.25"/>
+            <rect x="199" y="166" width="12" height="16" rx="3" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+            <!-- Labels -->
+            <rect x="242" y="114" width="110" height="22" rx="6" fill="#fef3c7"/>
+            <text x="297" y="129" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">The sun dipping</text>
+            <rect x="48" y="205" width="175" height="24" rx="6" fill="#e0e7ff"/>
+            <text x="135" y="221" font-size="11" font-weight="bold" fill="#3730a3" text-anchor="middle">Campers lit their lantern</text>
+          </svg>
+        `,
+                },
+                {
+                    badge: "Pattern 2: Noun + Past Participle (-ed / -en)",
+                    noun: "Her homework",
+                    mod: "finished ahead of schedule",
+                    main: "Elena closed her laptop and smiled.",
+                    clauseEquivalent: "Once her homework was finished ahead of schedule, Elena closed her laptop and smiled.",
+                    explanation:
+                        "<strong>Why it works:</strong> The past participle 'finished' shows a completed condition affecting 'her homework.' This completed state explains why Elena is free to close her laptop.",
+                    caption: "Visualizing a completed condition: finished notebook/laptop + relaxed student.",
+                    svg: `
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="260" fill="#1e293b"/>
+            <!-- Window -->
+            <rect x="250" y="30" width="110" height="90" rx="8" fill="#38bdf8" opacity="0.25" stroke="#64748b" stroke-width="3"/>
+            <line x1="305" y1="30" x2="305" y2="120" stroke="#64748b" stroke-width="2"/>
+            <line x1="250" y1="75" x2="360" y2="75" stroke="#64748b" stroke-width="2"/>
+            <!-- Desk -->
+            <rect x="30" y="185" width="340" height="14" rx="4" fill="#92400e"/>
+            <rect x="55" y="199" width="14" height="61" fill="#78350f"/>
+            <rect x="330" y="199" width="14" height="61" fill="#78350f"/>
+            <!-- Closed Laptop -->
+            <rect x="85" y="173" width="95" height="12" rx="4" fill="#94a3b8"/>
+            <rect x="92" y="169" width="80" height="4" rx="2" fill="#cbd5e1"/>
+            <!-- Stack of Finished Papers + Checkmark -->
+            <rect x="215" y="163" width="65" height="22" rx="3" fill="#f8fafc"/>
+            <circle cx="247" cy="142" r="16" fill="#10b981"/>
+            <polyline points="240,142 245,147 255,136" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <!-- Labels -->
+            <rect x="180" y="96" width="135" height="22" rx="6" fill="#d1fae5"/>
+            <text x="247" y="111" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Homework finished</text>
+            <rect x="52" y="215" width="165" height="24" rx="6" fill="#e0e7ff"/>
+            <text x="134" y="231" font-size="11" font-weight="bold" fill="#3730a3" text-anchor="middle">Elena closed her laptop</text>
+          </svg>
+        `,
+                },
+                {
+                    badge: "Pattern 3: Noun + Adjective (Omitted 'Being')",
+                    noun: "His face",
+                    mod: "pale with sudden surprise",
+                    main: "the magician stared at the empty hat.",
+                    clauseEquivalent: "With his face being pale with sudden surprise, the magician stared at the empty hat.",
+                    explanation:
+                        "<strong>Why it works:</strong> The participle <em>being</em> is omitted for conciseness, leaving the noun 'His face' paired directly with the adjective phrase 'pale with sudden surprise.'",
+                    caption: "Visualizing an omitted participle: 'His face [being] pale' + the magician's reaction.",
+                    svg: `
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="260" fill="#1e1b4b"/>
+            <!-- Stage Curtains -->
+            <path d="M0,0 L70,0 L45,260 L0,260 Z" fill="#991b1b"/>
+            <path d="M400,0 L330,0 L355,260 L400,260 Z" fill="#991b1b"/>
+            <!-- Spotlight -->
+            <polygon points="200,0 100,260 300,260" fill="#fef08a" opacity="0.1"/>
+            <!-- Table -->
+            <rect x="120" y="190" width="160" height="12" rx="4" fill="#475569"/>
+            <!-- Upside-down Empty Top Hat -->
+            <rect x="165" y="145" width="70" height="45" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <rect x="150" y="140" width="100" height="8" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <!-- Question Marks / Empty Sparkles -->
+            <text x="200" y="122" font-size="22" font-weight="bold" fill="#fde047" text-anchor="middle">?</text>
+            <!-- Labels -->
+            <rect x="115" y="45" width="170" height="24" rx="6" fill="#fef3c7"/>
+            <text x="200" y="61" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Face [being] pale with surprise</text>
+            <rect x="105" y="214" width="190" height="24" rx="6" fill="#e0e7ff"/>
+            <text x="200" y="230" font-size="11" font-weight="bold" fill="#3730a3" text-anchor="middle">Stared at the empty hat</text>
+          </svg>
+        `,
+                },
+                {
+                    badge: "Pattern 4: Noun + Prepositional Phrase",
+                    noun: "Coffee cup",
+                    mod: "in hand",
+                    main: "Marcus stepped onto the misty balcony.",
+                    clauseEquivalent: "With a coffee cup in his hand, Marcus stepped onto the misty balcony.",
+                    explanation:
+                        "<strong>Why it works:</strong> Notice how tight and cinematic this construction is. The noun 'Coffee cup' is modified directly by the prepositional phrase 'in hand'—no verb needed.",
+                    caption: "Visualizing compact detail: 'Coffee cup in hand' + stepping onto a misty balcony.",
+                    svg: `
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="260" fill="#334155"/>
+            <!-- Misty Horizon -->
+            <ellipse cx="140" cy="110" rx="110" ry="30" fill="#cbd5e1" opacity="0.25"/>
+            <ellipse cx="280" cy="95" rx="100" ry="25" fill="#e2e8f0" opacity="0.2"/>
+            <!-- Balcony Railing -->
+            <rect x="20" y="150" width="360" height="10" rx="3" fill="#0f172a"/>
+            <rect x="45" y="160" width="8" height="100" fill="#0f172a"/>
+            <rect x="115" y="160" width="8" height="100" fill="#0f172a"/>
+            <rect x="185" y="160" width="8" height="100" fill="#0f172a"/>
+            <rect x="255" y="160" width="8" height="100" fill="#0f172a"/>
+            <rect x="325" y="160" width="8" height="100" fill="#0f172a"/>
+            <!-- Coffee Mug on Railing -->
+            <rect x="182" y="122" width="24" height="28" rx="4" fill="#f97316"/>
+            <path d="M206,128 C216,128 216,144 206,144" fill="none" stroke="#f97316" stroke-width="3"/>
+            <!-- Steam -->
+            <path d="M190,115 Q186,105 192,96" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M199,115 Q203,105 197,96" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+            <!-- Labels -->
+            <rect x="130" y="55" width="130" height="24" rx="6" fill="#d1fae5"/>
+            <text x="195" y="71" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Coffee cup in hand</text>
+            <rect x="95" y="210" width="210" height="24" rx="6" fill="#e0e7ff"/>
+            <text x="200" y="226" font-size="11" font-weight="bold" fill="#3730a3" text-anchor="middle">Stepped onto the misty balcony</text>
+          </svg>
+        `,
+                },
+            ];
+
+            let currentIndex = 0;
+            let showingClause = false;
+
+            const tabs = document.querySelectorAll(".tab-btn");
+            const svgContainer = document.getElementById("svgContainer");
+            const sceneCaption = document.getElementById("sceneCaption");
+            const patternBadge = document.getElementById("patternBadge");
+            const sentenceBox = document.getElementById("sentenceBox");
+            const explanationBox = document.getElementById("explanationBox");
+            const toggleClauseBtn = document.getElementById("toggleClauseBtn");
+            const impliedLabel = document.getElementById("impliedLabel");
+
+            function renderScene(index) {
+                currentIndex = index;
+                showingClause = false;
+                const item = scenes[index];
+
+                tabs.forEach((btn, idx) => {
+                    btn.classList.toggle("active", idx === index);
+                });
+
+                svgContainer.innerHTML = item.svg;
+                sceneCaption.textContent = item.caption;
+                patternBadge.textContent = item.badge;
+                explanationBox.innerHTML = item.explanation;
+                toggleClauseBtn.textContent = "Show Clause Equivalent";
+                impliedLabel.textContent = "Compare with a standard dependent clause:";
+
+                renderSentenceText();
+            }
+
+            function renderSentenceText() {
+                const item = scenes[currentIndex];
+                if (!showingClause) {
+                    sentenceBox.innerHTML = `
+          <span class="part-noun" title="Noun / Pronoun Subject of Absolute Phrase">${item.noun}</span>
+          <span class="part-mod" title="Modifier">${item.mod}</span>,
+          <span class="part-main" title="Main Independent Clause">${item.main}</span>
+        `;
+                } else {
+                    sentenceBox.innerHTML = `<span style="color: #0f172a;">${item.clauseEquivalent}</span>`;
+                }
+            }
+
+            tabs.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    renderScene(Number(btn.dataset.index));
+                });
+            });
+
+            toggleClauseBtn.addEventListener("click", () => {
+                showingClause = !showingClause;
+                renderSentenceText();
+                if (showingClause) {
+                    toggleClauseBtn.textContent = "Back to Absolute Construction";
+                    impliedLabel.textContent = "Showing full subordinate clause:";
+                } else {
+                    toggleClauseBtn.textContent = "Show Clause Equivalent";
+                    impliedLabel.textContent = "Compare with a standard dependent clause:";
+                }
+            });
+
+            // Quiz interactivity
+            const quizOpts = document.querySelectorAll(".quiz-opt");
+            const quizFeedback = document.getElementById("quizFeedback");
+
+            quizOpts.forEach((opt) => {
+                opt.addEventListener("click", () => {
+                    quizOpts.forEach((b) => b.classList.remove("correct", "wrong"));
+                    const isCorrect = opt.dataset.correct === "true";
+                    if (isCorrect) {
+                        opt.classList.add("correct");
+                        quizFeedback.textContent =
+                            "Correct! 'The wind' is the noun subject of 'howling,' while 'the hikers' is the subject of the main clause.";
+                    } else {
+                        opt.classList.add("wrong");
+                        quizFeedback.textContent =
+                            "Not quite. Option A is a standard participial phrase modifying Maya, and Option C is a dangling modifier. Look for the phrase with its own noun subject!";
+                    }
+                });
+            });
+
+            renderScene(0);
+        </script>
+    </body>
+</html>
