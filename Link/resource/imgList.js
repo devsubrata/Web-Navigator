@@ -3,6 +3,7 @@ const categoryList = ["ReadingArticle", "ArticleNotes", "GRA", "GrammarCards", "
 const ReadingArticle = [
     "DailyReadingTips.png",
     "How to read in English.png",
+    "Read History Article.png",
     "ReadingLongSentences.png",
     "Rule out reading constraint.png",
     "Read ➜ Analysis ➜ Write.png",
@@ -11,6 +12,13 @@ const ReadingArticle = [
     "ExtractPattern.png",
     "IELTS Reading Topics.png",
     "Reading IELTS Articles.png",
+    "CohesiveDevice ➜ CheatSheet-1.png",
+    "CohesiveDevice ➜ CheatSheet-2.png",
+    "CohesiveDevice ➜ CheatSheet(Full).png",
+    "CohesiveDevice ➜ Grammar.png",
+    "Conjunctions and Linking Words.png",
+    "CorrelativeConjunction.png",
+    "HANDNOTES ★ Linking Words and Phrases in English Grammar.png",
 ];
 const ArticleNotes = ["The NewScientist ➜ Why we buy.png"];
 
@@ -28,6 +36,7 @@ const GRA = [
     "Liz(Relative Clause).png",
     "Noun Phrases.png",
     "Sentence Structure.png",
+    "Ideas to paragraph.png",
     "ParagraphDevelopment.png",
     "Writing improvement.png",
     "Task 1 ➜ Before & After + ing.png",
